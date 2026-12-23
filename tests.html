@@ -28,6 +28,8 @@
     import { validateLesson, exerciseErrors } from './js/validate.js';
     import * as W from './js/words.js';
     import * as gen from './js/practice-gen.js';
+    import * as cards from './js/flashcards.js';
+    import * as sound from './js/sound.js';
 
     const results = [];
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -206,11 +208,34 @@
       eq('daily questions from every word are well formed', bad, []);
       eq('every daily set has at least 11 questions', short, 0);
       for (const t of ['quiz', 'tone', 'gap', 'translate']) eq(`practice "${t}" from five words gives 10 questions`, gen.fromWords(five, t, 10).length, t === 'tone' ? gen.fromWords(five, t, 10).length : 10);
+      // --- flashcards ---
+      eq('a note named in English gets that painting', cards.noteArt('thả diều', 'to fly a kite', 'b_1', words), 'watercolour-kite');
+      eq('a note with nothing to go on always gets the same painting', cards.noteArt('xyz', '', 'b_1', words), cards.noteArt('xyz', '', 'b_1', words));
+      eq('that painting exists', arts.includes(cards.noteArt('xyz', '', 'b_1', words)), true);
       eq('practice still works with a single word', gen.fromWords(five.slice(0, 1), 'quiz', 5).length > 0, true);
       eq('artFor picks the telling word', W.artFor('Anh uống cà phê không?', words, 'x'), 'watercolour-coffee');
       eq('artFor falls back', W.artFor('Ừ!', words, 'ink-birds'), 'ink-birds');
     } catch (err) {
       eq('daily words load', String(err), 'ok');
+    }
+
+    // --- sound: every effect plays, stays in key, never clips ---
+    {
+      const inKey = new Set([2, 4, 6, 7, 9, 11, 1]); // D major
+      const put = {};
+      for (const n of sound.SOUND_NAMES) put[n] = (c, out) => sound.schedule(c, out, n);
+      put['done after a rough round'] = (c, out) => sound.schedule(c, out, 'done', 0.2);
+      for (const t of vi.TONES) put[`tone ${t}`] = (c, out) => sound.scheduleTone(c, out, t);
+      put['ten at once'] = (c, out) => { for (let k = 0; k < 10; k++) sound.schedule(c, out, 'right', 0, k * 0.02); };
+      const peaks = await Promise.all(Object.entries(put).map(async ([n, f]) => {
+        const c = new OfflineAudioContext(2, 22050 * 2, 22050);
+        f(c, sound.makeRoom(c));
+        const d = (await c.startRendering()).getChannelData(0);
+        return [n, d.reduce((m, x) => Math.max(m, Math.abs(x)), 0)];
+      }));
+      eq('every sound makes a sound', peaks.filter(([, x]) => !(x > 0.01)), []);
+      eq('no sound clips', peaks.filter(([, x]) => x >= 0.95), []);
+      eq('every note is in D major', sound.SOUND_NAMES.filter((n) => sound.notesOf(n).some((m) => !inKey.has(m % 12))), []);
     }
 
     // --- render ---

@@ -3,6 +3,7 @@
 import { el, applySettings } from './ui.js';
 import { getSettings, setSettings } from './store.js';
 import { icon } from './icons.js';
+import { play } from './sound.js';
 
 // Compact "EN" toggle: highlighted while English is shown.
 export function enToggle() {
@@ -46,6 +47,7 @@ export function slideshow({ title, back, slides, draw, locked = () => false, ski
   function go(step) {
     const to = idx + step;
     if (to < 0 || to >= slides.length || (step > 0 && locked())) return;
+    play(step > 0 ? 'next' : 'back');
     show(to, step);
   }
 

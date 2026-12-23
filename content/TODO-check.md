@@ -21,6 +21,10 @@ Format: **lesson id**: phrase. What I'm unsure about.
 - [ ] **cầu**: `Cầu Rồng phun lửa tối thứ bảy.` Are the days still right?
 - [ ] **đợi / chờ**: listed as the same. Any difference in Da Nang?
 
+## Tone sounds
+
+- [ ] Tap a word with each tone and listen to the glide. Do the six shapes sound right to you (they're the Northern ones)? In Da Nang, hỏi and ngã may be closer to each other than they are here.
+
 ## Unit 0: Sound check
 
 - [ ] **u00-l01**: `Dạ, anh chờ một chút ạ.` Is `chờ` natural here, or would staff say `đợi`? (Both are standard; I'm not sure which sounds more natural from café staff.)

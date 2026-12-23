@@ -9,6 +9,7 @@ import { loadWords, artFor, artURL, unitArt } from '../words.js';
 import { slideshow, slideArt } from '../slides.js';
 import { saveButton } from '../save-button.js';
 import { icon } from '../icons.js';
+import { play } from '../sound.js';
 
 export async function render(container, id) {
   let lesson;
@@ -118,6 +119,7 @@ export async function render(container, id) {
       writingEx.render(area, lesson.writing, { forms }).then(() => {
         writingDone = true;
         setDaily('writing', true);
+        play('done');
         if (area.isConnected) show.go(1);
       });
     },

@@ -1,6 +1,7 @@
 // Small DOM helpers shared by every page.
 import { nfc, toneOf, TONE_INFO } from './vi.js';
 import { getSettings } from './store.js';
+import { playTone } from './sound.js';
 
 // el('button', { class: 'btn', onclick: fn }, 'Save') → <button class="btn">Save</button>
 // Attributes starting with "on" become event listeners; null/false are skipped.
@@ -35,14 +36,16 @@ export function renderVi(text, tag = 'span', extraClass = '') {
   return wrap;
 }
 
-// Brief message in the corner. type: 'info' | 'ok' | 'warn' | 'error'
-export function toast(message, type = 'info', ms = 3500) {
+// Brief message at the bottom. type: 'info' | 'ok' | 'warn' | 'error'
+// action: { label, run } adds a button, e.g. Undo.
+export function toast(message, type = 'info', ms = 3500, action = null) {
   let box = document.getElementById('toasts');
   if (!box) {
     box = el('div', { id: 'toasts', 'aria-live': 'polite' });
     document.body.append(box);
   }
-  const t = el('div', { class: `toast toast-${type}`, role: type === 'error' ? 'alert' : 'status' }, message);
+  const t = el('div', { class: `toast toast-${type}`, role: type === 'error' ? 'alert' : 'status' }, el('span', {}, message),
+    action && el('button', { type: 'button', class: 'toast-action', onclick: () => { t.remove(); action.run(); } }, action.label));
   box.append(t);
   setTimeout(() => {
     t.classList.add('leaving');
@@ -133,6 +136,7 @@ function showPop(syl) {
   );
   pop.hidden = false;
   popFor = syl;
+  playTone(tone);
   const r = syl.getBoundingClientRect();
   const w = pop.offsetWidth;
   const maxLeft = document.documentElement.clientWidth - w - 8;

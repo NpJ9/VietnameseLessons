@@ -5,13 +5,13 @@ Update the "Where I left off" and "Next up" sections whenever you stop.
 
 ## Where I left off
 
-- **24 Dec: visual overhaul + five daily words. Built and tested.**
-  - **Five daily words**: Today shows 5 random words from [data/words.txt](data/words.txt) (500 common words, 2 example sentences each). Start → meet the words → 12 activities → writing → recap. The shuffle button draws a new five.
-  - **New look**: blue-and-white ceramic palette, Be Vietnam Pro font, side rail on desktop, bottom tabs on phones, light and dark.
-  - **42 paintings** in `img/`, made with the claude-drawing skill in five styles (ink wash, watercolour, Jiangnan garden, sunlit greenery, cyanotype). Each word names the painting that fits it.
-  - **Charts** on Progress: activity calendar, words met over time, accuracy by question type, unit meters.
+- **24 Dec (second round)**: the Bank is now flashcards, the whole site has a cleaner look, and there are sound effects.
+  - **Bank**: a wall of painted cards that turn over, in three decks (Saved, Daily words, Shaky). **Study** goes through a deck one card at a time: Got it / Still shaky, by button, arrow keys or swipe.
+  - **Look**: white surfaces, hairline borders, one cobalt accent, a labelled side bar. The painted card is the one shape used everywhere.
+  - **Sound**: sine-wave chords with reverb. On/off in the side bar (top bar on phones) and in Settings.
+- **24 Dec (first round)**: five daily words ([data/words.txt](data/words.txt), 500 words), 42 paintings in `img/`, charts on Progress.
 - **33 lessons**: Units 0-10, 3 lessons each. Lessons and daily words are all written by Claude, **none checked by a native speaker yet**.
-- `tests.html`: **143/143 passing**.
+- `tests.html`: **149/149 passing**.
 
 ## Next up
 
@@ -37,11 +37,12 @@ python server.py                # site + SQLite progress (data/progress.db, git-
 - **Minimal UI.** No helper text, intros or explanations unless they're essential. Fewest controls possible.
 - **Vietnamese is the star.** Big (lesson slides up to about 77px on desktop, 35px on phone); English and notes small and grey.
 - **Use the full page width.** No narrow centred column. Multi-column layouts on wide screens, one column on phones.
-- **Look**: one cobalt accent on porcelain. Vermilion (`--seal`) only marks today / next. The paintings bring the colour, so keep everything around them plain.
+- **Look**: white surfaces, hairline borders, one cobalt accent; sleek and professional. Vermilion (`--seal`) only marks today / next. The paintings bring the colour, so keep everything around them plain.
 - **Lessons are a slideshow**, one big card at a time, not a list of cards.
 - **Exercises fill the card**: big tiles, big words, big inputs.
-- **The bank is one free-text note per entry**, not a form with fields.
-- No frameworks, no npm, no build step, no audio, no accounts (PLAN.md §0–1 still apply).
+- **The bank is one free-text note per entry**, not a form with fields, shown as flashcards.
+- **Sounds are soft, reverby sine chords**, never harsh, all in one key so they can overlap.
+- No frameworks, no npm, no build step, no audio files, no accounts (PLAN.md §0–1 still apply).
 
 ## Changes from the plan
 
@@ -54,6 +55,8 @@ python server.py                # site + SQLite progress (data/progress.db, git-
 | Lessons page: units with lesson cards                                              | A path: big "Continue" card plus collapsible units with progress dots; only the current unit is open.                                                                                                                         |
 | Build Units 0–1, then pause for review                                             | User asked for all units at once. Units 2–10 were written without review.                                                                                                                                                     |
 | Today: 5 quick questions from finished lessons                                     | Replaced by the five daily words. Lesson questions are still in Practice → Lessons.                                                                                                                                           |
+| Review bank flip cards live on the Practice page                                   | They're the Bank page itself now (`#/bank`, `#/bank/study/<deck>`). Practice links to them.                                                                                                                                   |
+| No audio                                                                           | Sound effects, made in the browser with Web Audio (no files). Still no recorded speech.                                                                                                                                       |
 | Bank page has export/import                                                        | Export/import only in Settings (covers bank + progress + settings).                                                                                                                                                           |
 
 Small extras not in the plan:
@@ -61,6 +64,8 @@ Small extras not in the plan:
 - **My test**: starred questions, stored as the exact exercise item in `vd.saved.v1` (`{ key, item, from, added }`, de-duped by `JSON.stringify(item)`). The toggle lives in the runner (`saveToggle` in `js/exercises/index.js`), so any new place that uses `runSet` gets it for free. Included in Export/Import (merged).
 - **Writing in My test**: `writingEx.toItem(lesson.writing)` gives `{ type: 'writing', prompt, model, hint? }`. `writing` is in the runner's `TYPES`; it resolves `{ ungraded: true }`, so `runSet` counts it in `written` (not the score) and skips the extra Next press. `scoreText` shows "… · 2 written". Writing loads `knownForms()` itself when `ctx.forms` isn't passed. Not allowed in lesson `exercises` (validator still rejects it there).
 - **Module tests**: `js/pages/test.js`, route `#/test/<unit n>`. All exercises from the unit's lessons, shuffled; results per lesson at the end. Stored in `progress.units[n] = { bestScore, lastScore, lastDone }` via `recordUnitTest` (ticks Practice). Pass = `TEST_PASS` (0.8) in `store.js`. `unitProgress(unit, progress)` in `content.js`. Shown on the Lessons path (last row in each unit, ◆ dot), on the last lesson's summary, and on Progress.
+- **Flashcards**: `js/flashcards.js`. `deckCards(deck, words)` builds the Saved, Daily words and Shaky decks; `flipCard` is one card; `study` runs a deck (shaky cards first). Saved cards set the note's `shaky` flag; daily words add to `progress.words.seen` through `recordCard`, so they also feed "Shaky words" in Practice. `noteArt` picks the painting: an English name first ("kite"), then the Vietnamese words.
+- **Sound**: `js/sound.js`. `play(name)` for effects, `playTone(tone)` when you tap a syllable (a glide in the shape of that tone, Northern). `initSounds` gives every ordinary press a quiet sound unless something else just played. To add one, add a line to `SOUNDS`; `tests.html` checks it's in key and doesn't clip. Setting: `sound` in `vd.settings.v1`.
 - **Daily words**: `js/words.js`. A word's id is the word itself. `getDay(words, { redraw })` keeps today's five in `progress.words.day = { date, ids, score }`; `pickWords` prefers words not met yet. `progress.words.seen[word] = { first, last, right, wrong }` feeds "Words met" and "Words to go over". The activities come from `dailySet` in `practice-gen.js`.
 - **Chart data**: `progress.log[date]` is how many of that day's checklist items were ticked, `progress.types[type] = { right, total }`. Both start from this version, so older days show as active but light.
 - **Charts**: `js/charts.js` has `ring`, `calendar`, `lineChart`, `accuracyBars`, with one shared tooltip. The calendar's four blues were checked for contrast and colour blindness in light and dark; re-check if you change them.
@@ -81,6 +86,8 @@ js/words.js                  daily words: parse, pick, today's five, met / shaky
 js/slides.js                 the slideshow shared by lessons and daily words
 js/vi.js                     NFC, stripTones, stripAll, toneOf, grade, diff, didYouMean
 js/ui.js                     el(), renderVi(), tone popover, toasts, applySettings
+js/flashcards.js             flashcard decks, the turning card, study mode
+js/sound.js                  sound effects and reverb (Web Audio)
 js/icons.js, save-button.js  line icons; the + button that saves a line to the bank
 js/content.js                loads units/lessons (NFC), knownForms() for writing checks
 js/validate.js               lesson file validator (used by tests.html)
@@ -124,3 +131,4 @@ Data is kept in the browser and synced to Supabase when `js/config.js` is filled
 | `8fc3975` | Module tests, progress charts, writing in My test                              |
 | `b9c8d68` | Progress sync: local SQLite server and Supabase backend                        |
 | `8869c58` | Supabase connected for cross-device sync                                       |
+| `84b1699` | Five daily words, first visual overhaul, paintings, progress charts            |

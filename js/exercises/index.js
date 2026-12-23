@@ -1,6 +1,7 @@
 // Exercise registry and a runner that steps through a list of exercises.
 import { el, toast } from '../ui.js';
 import { icon } from '../icons.js';
+import { play } from '../sound.js';
 import { isSaved, toggleSaved, recordAnswers } from '../store.js';
 import * as choose from './choose.js';
 import * as gap from './gap.js';
@@ -35,6 +36,7 @@ export function saveToggle(item, from = '') {
   btn.addEventListener('click', () => {
     const now = toggleSaved(item, from);
     if (now === null) return toast("Couldn't save.", 'error');
+    play(now ? 'save' : 'off');
     draw(now);
     toast(now ? 'Added to My test.' : 'Removed from My test.', 'ok', 1500);
   });
@@ -61,6 +63,7 @@ export async function runSet(container, items, ctx) {
     );
     const res = await renderExercise(area, items[i], ctx);
     if (res.ungraded) { written++; continue; } // its own Done button already moved on
+    if (!res.skipped) play(res.correct ? 'right' : 'wrong');
 
     const next = el('button', { class: 'btn', type: 'button' }, i === items.length - 1 ? 'Finish' : 'Next');
     area.append(el('div', { class: 'row ex-next' }, next));
@@ -72,7 +75,9 @@ export async function runSet(container, items, ctx) {
   recordAnswers(results);
   const correct = results.filter((r) => r.correct).length;
   const total = results.length;
-  return { correct, total, score: total ? correct / total : 1, results, written };
+  const score = total ? correct / total : 1;
+  if (container.isConnected) play('done', score);
+  return { correct, total, score, results, written };
 }
 
 // One-line description of a question, for the My test list.

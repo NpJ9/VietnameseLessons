@@ -1,9 +1,10 @@
 // Hash router: #/bank → pages/bank.js, #/lesson/u01-l01 → pages/lesson.js with "u01-l01".
 // Each page module exports render(container, ...params) and may return a cleanup function.
-import { storageWorks } from './store.js';
+import { storageWorks, getSettings, setSettings } from './store.js';
 import { initSync } from './sync.js';
 import { applySettings, initTonePopover } from './ui.js';
 import { icon } from './icons.js';
+import { initSounds, play } from './sound.js';
 
 const PAGES = {
   today: { title: 'Today', load: () => import('./pages/today.js') },
@@ -53,6 +54,7 @@ async function route() {
     const undo = await mod.render(main, ...params);
     if (token !== current) return typeof undo === 'function' && undo();
     cleanup = undo;
+    main.firstElementChild?.classList.add('page-in');
     // Move focus to the new page's heading so screen readers announce it
     // (not on first load, where focus should stay at the top of the page).
     if (token > 1 && !main.contains(document.activeElement)) {
@@ -77,6 +79,25 @@ if (!storageWorks()) document.getElementById('storage-warning').hidden = false;
 applySettings();
 for (const a of document.querySelectorAll('[data-nav]')) a.prepend(icon(a.dataset.nav));
 initTonePopover();
+initSounds();
+
+// Sound on/off, always in reach. Settings has the same switch.
+const soundBtn = document.getElementById('sound-btn');
+function drawSound() {
+  const on = getSettings().sound;
+  soundBtn.querySelector('.icon')?.remove();
+  soundBtn.prepend(icon(on ? 'sound' : 'mute'));
+  soundBtn.setAttribute('aria-pressed', String(on));
+  soundBtn.title = on ? 'Sound is on' : 'Sound is off';
+}
+soundBtn.addEventListener('click', () => {
+  setSettings({ sound: !getSettings().sound });
+  drawSound();
+  play('on');
+  window.dispatchEvent(new Event('soundchange'));
+});
+window.addEventListener('soundchange', drawSound);
+drawSound();
 
 // The skip link can't use a plain #app href: the router would treat it as a route.
 document.querySelector('.skip').addEventListener('click', (e) => {

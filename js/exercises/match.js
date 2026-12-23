@@ -1,6 +1,7 @@
 // Match pairs. { pairs: [[left, right], ...], leftLang?, rightLang? }
 // Tap one item on each side. Correct only if there were no mistakes.
 import { el, shuffle } from '../ui.js';
+import { play } from '../sound.js';
 
 export function render(container, item) {
   return new Promise((resolve) => {
@@ -40,6 +41,7 @@ export function render(container, item) {
       // Compare by text, so two pairs with the same English both work.
       if (pairs[left.i][1] === pairs[right.i][1]) {
         matched++;
+        if (matched < pairs.length) play('step', matched);
         for (const b of [left.btn, right.btn]) {
           b.disabled = true;
           b.classList.add('is-matched');
@@ -49,6 +51,7 @@ export function render(container, item) {
         if (matched === pairs.length) finish();
       } else {
         mistakes++;
+        play('miss');
         status.textContent = `✗ ${mistakes}`;
         for (const b of [left.btn, right.btn]) {
           b.classList.add('is-wrong');

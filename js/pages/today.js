@@ -5,6 +5,7 @@ import { getProgress, getDaily, setDaily, DAILY, streak, today, addDays } from '
 import { loadWords, getDay, wordsOf, artURL, unitArt } from '../words.js';
 import { ring } from '../charts.js';
 import { icon } from '../icons.js';
+import { play } from '../sound.js';
 
 const LABELS = { words: 'Five words', lesson: 'Lesson', practice: 'Practice', writing: 'Writing' };
 const LINKS = { words: '#/words', practice: '#/practice', writing: '#/practice' };
@@ -38,6 +39,7 @@ export async function render(container) {
       el('button', {
         class: 'icon-btn', type: 'button', title: 'Five different words', 'aria-label': 'Five different words',
         onclick: () => {
+          play('deal');
           getDay(words, { redraw: true });
           drawWords(true);
           toast('Five new words.', 'ok', 1500);
@@ -96,7 +98,7 @@ export async function render(container) {
   drawDay();
 
   container.append(el('section', { class: 'wrap today' },
-    el('header', { class: 'today-head' },
+    el('header', { class: 'page-head today-head' },
       el('h1', { lang: 'vi' }, `${WEEKDAYS[now.getDay()]}, ngày ${now.getDate()} tháng ${now.getMonth() + 1}`),
       actions),
     panels,

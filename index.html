@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>Tiếng Việt Daily</title>
-    <meta name="theme-color" content="#eef3f7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d1626" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317408b'/%3E%3Ctext x='16' y='25' font-family='system-ui,sans-serif' font-size='21' font-weight='700' text-anchor='middle' fill='white'%3Eế%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="css/fonts.css" />
     <link rel="stylesheet" href="css/style.css" />
     <script type="module" src="js/app.js"></script>
@@ -14,7 +15,7 @@
   <body>
     <a class="skip" href="#app">Skip to content</a>
     <header class="side">
-      <a class="brand" href="#/today" lang="vi" aria-label="Tiếng Việt Daily">Tiếng Việt</a>
+      <a class="brand" href="#/today" aria-label="Tiếng Việt Daily"><span class="brand-mark" lang="vi" aria-hidden="true">ế</span><span class="brand-name" lang="vi">Tiếng Việt</span></a>
       <nav aria-label="Main">
         <a href="#/today" data-nav="today"><span>Today</span></a>
         <a href="#/lessons" data-nav="lessons"><span>Lessons</span></a>
@@ -22,7 +23,10 @@
         <a href="#/bank" data-nav="bank"><span>Bank</span></a>
         <a href="#/progress" data-nav="progress"><span>Progress</span></a>
       </nav>
-      <a class="side-settings" href="#/settings" data-nav="settings"><span>Settings</span></a>
+      <div class="side-foot">
+        <button id="sound-btn" type="button"><span>Sound</span></button>
+        <a href="#/settings" data-nav="settings"><span>Settings</span></a>
+      </div>
     </header>
     <div id="sync-warning" class="banner banner-warn" hidden>
       Can't reach the progress database, so changes are only saved in this

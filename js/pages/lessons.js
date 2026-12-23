@@ -72,7 +72,7 @@ export async function render(container) {
   }
 
   container.append(el('section', { class: 'wrap stack' },
-    el('div', { class: 'page-head' },
+    el('header', { class: 'page-head' },
       el('h1', {}, 'Lessons'),
       el('span', { class: 'muted' }, `${doneCount} of ${order.length} done`)),
     el('div', { class: 'lessons-layout' }, hero, list)));

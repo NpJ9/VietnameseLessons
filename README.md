@@ -25,12 +25,12 @@ Then open:
 | **Five daily words** | Five random words from a list of 500 common ones: meet each in real sentences, then 12 activities and a short writing task using them. The shuffle button on Today draws a different five. |
 | **Lessons** | A path: the next lesson up top, units below. Tap a unit to open it. |
 | **Lesson** | Dialogue → Key phrases → Grammar → Exercises → Writing → Summary. **+** saves that line to your bank. Nothing goes in unless you tap it. |
-| **Practice** | Quiz, tones, gaps, translate or writing, from today's words, words you've met, words to go over, finished lessons or your bank. **My test** runs the questions you've starred (tap ☆ on any question, anywhere). **Review bank** gives flip cards with *Got it* / *Still shaky*. |
-| **Bank** | One free-text note per entry. Write `Vietnamese = meaning` (or put the meaning on the next line) and practice uses the part before `=` as the front of the card. Search works without tones (`di dau` finds `Đi đâu đấy?`). Ctrl+Enter adds. |
+| **Practice** | Quiz, tones, gaps, translate or writing, from today's words, words you've met, words to go over, finished lessons or your bank. **My test** runs the questions you've starred (tap ☆ on any question, anywhere). **Flashcards** opens your bank cards. |
+| **Bank** | Your notes as flashcards. Write `Vietnamese = meaning` and press Enter (Shift+Enter for a second line of notes). Tap a card to turn it over; star, edit or delete it from the back. Decks: Saved, Daily words, Shaky. **Study** goes through a deck: Space turns the card, → is *Got it*, ← is *Still shaky*, or swipe. Search works without tones (`di dau` finds `Đi đâu đấy?`). |
 | **Progress** | Streaks, an activity calendar, words met, accuracy by question type, words to go over, and scores per unit. |
-| **Settings** | Grading mode, show English, tone colours, export/import, reset progress. |
+| **Settings** | Grading mode, sound effects, show English, tone colours, export/import, reset progress. |
 
-Tap any Vietnamese word to see its tone and how to say it.
+Tap any Vietnamese word to see its tone and how to say it, and to hear the tone's shape.
 
 **Grading modes.** *Strict*: tones and marks must be right. *Tone-lenient*: a wrong tone passes, with a warning. *Ignore all marks*: only letters count. Answers are checked when you press Enter or **Check**, never while you type, so Telex/VNI input works normally.
 
@@ -130,6 +130,8 @@ js/words.js           the five daily words
 js/slides.js          slideshow used by lessons and daily words
 js/vi.js              Vietnamese text helpers (NFC, tones, grading, diff)
 js/ui.js              DOM helpers, renderVi, tone popover, toasts
+js/flashcards.js      flashcard decks and study mode
+js/sound.js           sound effects (Web Audio, no files)
 js/charts.js          progress charts
 js/content.js         loads units and lessons
 js/validate.js        lesson file validator

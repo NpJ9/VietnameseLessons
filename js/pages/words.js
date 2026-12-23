@@ -10,6 +10,7 @@ import * as writingEx from '../exercises/writing.js';
 import { slideshow, slideArt } from '../slides.js';
 import { saveButton } from '../save-button.js';
 import { icon } from '../icons.js';
+import { play } from '../sound.js';
 
 // A sentence with the day's word picked out.
 function sentenceWith(s, word) {
@@ -85,6 +86,7 @@ export async function render(container, nParam) {
       writingEx.render(area, writing, { forms }).then(() => {
         writingDone = true;
         setDaily('writing', true);
+        play('done');
         if (area.isConnected) show.go(1);
       });
     },

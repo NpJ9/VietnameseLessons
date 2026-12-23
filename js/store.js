@@ -18,7 +18,7 @@ export const GRADE_MODES = ['strict', 'tone-lenient', 'ignore-marks'];
 export const DAILY = ['words', 'lesson', 'practice', 'writing'];
 const freshDaily = (date) => ({ date, ...Object.fromEntries(DAILY.map((k) => [k, false])) });
 
-const DEFAULT_SETTINGS = { gradeMode: 'strict', showEnglish: true, toneColours: false };
+const DEFAULT_SETTINGS = { gradeMode: 'strict', showEnglish: true, toneColours: false, sound: true };
 const emptyProgress = () => ({
   lessons: {},
   units: {}, // module tests: { [unit n]: { bestScore, lastScore, lastDone } }
@@ -152,6 +152,15 @@ export function recordWords(perWord, score) {
   if (p.words.day?.date === t) p.words.day.score = Math.max(p.words.day.score ?? 0, score);
   saveProgress(p);
   return setDaily('words', true);
+}
+
+// One flashcard answer for a daily word.
+export function recordCard(id, ok) {
+  const p = getProgress();
+  const t = today();
+  const s = p.words.seen[id] ?? { first: t, right: 0, wrong: 0 };
+  p.words.seen[id] = { first: s.first, last: t, right: s.right + (ok ? 1 : 0), wrong: s.wrong + (ok ? 0 : 1) };
+  return saveProgress(p);
 }
 
 // A module test counts as passed at this score or better.

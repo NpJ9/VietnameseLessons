@@ -92,8 +92,8 @@ export async function render(container) {
   }));
 
   container.append(el('section', { class: 'wrap stack' },
-    el('h1', {}, 'Progress'),
-    el('div', { class: 'stats' },
+    el('header', { class: 'page-head' }, el('h1', {}, 'Progress')),
+    el('div', { class: 'card stats' },
       stat(String(streak(p.days)), 'days in a row'),
       stat(String(longestStreak(p.days)), 'longest run of days'),
       stat(String(met.length), `of ${words.length} words met`),

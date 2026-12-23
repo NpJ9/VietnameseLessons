@@ -1,12 +1,14 @@
-// Practice: pick a source and type, run a session. Also "Review bank" flip cards.
-import { el, renderVi, toast, shuffle } from '../ui.js';
+// Practice: pick where questions come from and what kind, then run a session.
+import { el, shuffle } from '../ui.js';
 import { loadAllLessons, knownForms } from '../content.js';
-import { getBank, getProgress, getSettings, updateEntry, setDaily, splitNote, getSaved, removeSaved } from '../store.js';
+import { getBank, getProgress, getSettings, setDaily, getSaved, removeSaved } from '../store.js';
 import { runSet, scoreText, summarize, saveToggle, TYPE_LABELS } from '../exercises/index.js';
 import * as writingEx from '../exercises/writing.js';
 import { fromLessons, fromBank, fromWords, writingFromLessons, writingFromBank, writingFromWords } from '../practice-gen.js';
 import { loadWords, getDay, wordsOf, metWords, shakyWords, artURL } from '../words.js';
+import { deckCards } from '../flashcards.js';
 import { icon } from '../icons.js';
+import { play } from '../sound.js';
 
 const TYPES = [
   ['quiz', 'Quiz', 'cyanotype-compass'],
@@ -16,7 +18,7 @@ const TYPES = [
   ['writing', 'Writing', 'cyanotype-letter'],
 ];
 // Remembered while the app is open.
-const choice = { source: 'today', type: 'quiz', n: 5, reviewWhich: 'all' };
+const choice = { source: 'today', type: 'quiz', n: 5, testN: 10 };
 
 // #/practice/shaky opens with that source picked.
 export async function render(container, source) {
@@ -33,7 +35,7 @@ export async function render(container, source) {
   const SOURCES = {
     today: ["Today's words", five.length, (t, n) => fromWords(five, t, n), () => writingFromWords(five), ''],
     met: ['Words met', met.length, (t, n) => fromWords(met, t, n), () => writingFromWords(met), "Finish today's five words first."],
-    shaky: ['Words to go over', shakyMet.length, (t, n) => fromWords(shakyMet, t, n), () => writingFromWords(shakyMet), 'Nothing to go over.'],
+    shaky: ['Shaky words', shakyMet.length, (t, n) => fromWords(shakyMet, t, n), () => writingFromWords(shakyMet), 'Nothing to go over.'],
     lessons: ['Lessons', lessons.length, (t, n) => fromLessons(lessons, t, n), () => writingFromLessons(lessons), 'Finish a lesson first.'],
     bank: ['Bank', bank.length, (t, n) => fromBank(bank, t, n), () => writingFromBank(bank), 'Your bank is empty.'],
   };
@@ -44,38 +46,33 @@ export async function render(container, source) {
   const session = el('div', { class: 'card session', hidden: true });
   const msg = el('p', { class: 'warn-text', 'aria-live': 'polite' });
 
-  const radio = (name, value, label, checked, onchange) => el('label', { class: 'pill' },
-    el('input', { type: 'radio', name, value, checked, onchange: () => { msg.textContent = ''; onchange(); } }), ' ', label);
+  // A row of choices; one is always picked.
+  const seg = (name, label, options, picked, onpick, cls = 'seg') => el('div', { class: cls, role: 'radiogroup', 'aria-label': label },
+    options.map(([value, text, n]) => el('label', {},
+      el('input', { type: 'radio', name, value: String(value), checked: value === picked, onchange: () => { msg.textContent = ''; onpick(value); } }),
+      el('span', {}, text, n != null && el('span', { class: 'seg-n' }, ` ${n}`)))));
 
   const chooser = el('section', { class: 'card stack' },
-    el('div', { class: 'pills', role: 'radiogroup', 'aria-label': 'From' },
-      Object.entries(SOURCES).filter(([k, [, n]]) => n || k !== 'shaky').map(([k, [label, n]]) => radio('source', k, `${label} (${n})`, choice.source === k, () => { choice.source = k; })),
-    ),
+    seg('source', 'From', Object.entries(SOURCES).filter(([k, [, n]]) => n || k !== 'shaky').map(([k, [label, n]]) => [k, label, n]),
+      choice.source, (v) => { choice.source = v; }, 'chips-row'),
     el('div', { class: 'type-tiles', role: 'radiogroup', 'aria-label': 'Type' },
       TYPES.map(([v, label, art]) => el('label', { class: 'type-tile' },
         el('input', { type: 'radio', name: 'ptype', value: v, checked: choice.type === v, onchange: () => { msg.textContent = ''; choice.type = v; } }),
-        el('img', { src: artURL(art, true), alt: '', width: '240', height: '320' }),
+        el('img', { src: artURL(art), alt: '', width: '900', height: '1200' }),
         el('span', {}, label))),
     ),
-    el('div', { class: 'row' },
-      el('select', { id: 'p-n', class: 'select-inline', 'aria-label': 'Number of questions', value: String(choice.n), onchange: (e) => { choice.n = Number(e.target.value); } },
-        ['5', '10', '20'].map((n) => el('option', { value: n }, `${n} questions`))),
+    el('div', { class: 'start-row' },
+      seg('n', 'Number of questions', [[5, '5'], [10, '10'], [20, '20']], choice.n, (v) => { choice.n = v; }),
       el('button', { class: 'btn btn-big', type: 'button', onclick: start }, 'Start'),
     ),
     msg,
   );
 
-  const reviewMsg = el('p', { class: 'warn-text', 'aria-live': 'polite' });
-  const review = el('section', { class: 'card stack-sm' },
-    el('h2', {}, 'Review bank'),
-    el('div', { class: 'row' },
-      el('select', { id: 'r-which', class: 'select-inline', 'aria-label': 'Which cards', value: choice.reviewWhich, onchange: (e) => { choice.reviewWhich = e.target.value; } },
-        el('option', { value: 'all' }, `All (${bank.length})`),
-        el('option', { value: 'shaky' }, `Shaky (${bank.filter((e) => e.shaky).length})`)),
-      el('button', { class: 'btn', type: 'button', onclick: startReview }, 'Start'),
-    ),
-    reviewMsg,
-  );
+  // ---------- Flashcards live on the Bank page; this is the short way in ----------
+  const deck = deckCards(bank.length ? 'saved' : 'daily', allWords);
+  const flashcards = el('a', { class: 'card fan-card', href: `#/bank/study/${bank.length ? 'saved' : 'daily'}` },
+    el('span', { class: 'fan', 'aria-hidden': 'true' }, [...new Set(deck.map((c) => c.art))].slice(0, 3).map((a) => el('img', { src: artURL(a, true), alt: '', width: '240', height: '320' }))),
+    el('span', {}, el('span', { class: 'fan-title' }, 'Flashcards'), el('span', { class: 'muted' }, `${deck.length} cards`)));
 
   // ---------- My test: questions I've starred ----------
   const saved = getSaved();
@@ -95,15 +92,14 @@ export async function render(container, source) {
     el('h2', {}, 'My test ', testCount),
     saved.length
       ? el('div', { class: 'row' },
-          el('select', { class: 'select-inline', 'aria-label': 'Number of questions', value: String(choice.testN ?? 10), onchange: (e) => { choice.testN = Number(e.target.value); } },
-            ['5', '10', '20'].map((n) => el('option', { value: n }, n)), el('option', { value: '0' }, 'All')),
+          seg('testn', 'Number of questions', [[5, '5'], [10, '10'], [0, 'All']], choice.testN, (v) => { choice.testN = v; }),
           el('button', { class: 'btn', type: 'button', onclick: startTest }, 'Start'))
       : el('p', { class: 'muted' }, 'Tap “Add to My test” on any question.'),
     saved.length > 0 && el('details', { class: 'saved-details' }, el('summary', {}, 'Questions'), testList),
   );
 
-  const menu = el('div', { class: 'practice-menu' }, chooser, el('div', { class: 'stack' }, myTest, review));
-  container.append(el('section', { class: 'wrap stack' }, el('h1', {}, 'Practice'), menu, session));
+  const menu = el('div', { class: 'practice-menu' }, chooser, el('div', { class: 'practice-side' }, flashcards, myTest));
+  container.append(el('section', { class: 'wrap stack' }, el('header', { class: 'page-head' }, el('h1', {}, 'Practice')), menu, session));
 
   function openSession() {
     menu.hidden = true;
@@ -111,7 +107,7 @@ export async function render(container, source) {
     session.replaceChildren();
   }
   function closeSession() {
-    // Counts may have changed (shaky flags), so redraw the page.
+    // Counts may have changed, so redraw the page.
     container.replaceChildren();
     render(container);
   }
@@ -122,7 +118,7 @@ export async function render(container, source) {
 
   async function startTest() {
     const all = shuffle(getSaved().map((s) => s.item));
-    const n = choice.testN ?? 10;
+    const n = choice.testN;
     const items = n ? all.slice(0, n) : all;
     if (!items.length) return;
     openSession();
@@ -150,6 +146,7 @@ export async function render(container, source) {
       await writingEx.render(session, w, { forms });
       if (!session.isConnected) return;
       setDaily('writing', true);
+      play('done');
       session.replaceChildren(el('div', { class: 'slide-center' }, el('span', { class: 'done-mark' }, icon('check'))), endButtons(start));
       return;
     }
@@ -167,55 +164,5 @@ export async function render(container, source) {
     setDaily('practice', true);
     session.replaceChildren(el('p', { class: 'big-score' }, scoreText(r)), endButtons(start));
     session.querySelector('.btn').focus();
-  }
-
-  function startReview() {
-    const cards = shuffle(choice.reviewWhich === 'shaky' ? bank.filter((e) => e.shaky) : bank);
-    if (!cards.length) return (reviewMsg.textContent = bank.length ? 'No shaky entries.' : 'Bank is empty.');
-    openSession();
-    let i = 0, got = 0, shaky = 0;
-
-    const showCard = () => {
-      if (i >= cards.length) {
-        setDaily('practice', true);
-        session.replaceChildren(el('p', { class: 'big-score' }, `${got} got, ${shaky} still shaky`), endButtons(startReview));
-        session.querySelector('.btn').focus();
-        return;
-      }
-      const e = cards[i];
-      const { front, back } = splitNote(e.text);
-      const backEl = el('p', { class: 'flip-back', hidden: true }, back || '');
-      const answerBtns = el('div', { class: 'row', hidden: true },
-        el('button', { class: 'btn', type: 'button', onclick: () => mark(false) }, 'Got it'),
-        el('button', { class: 'btn btn-secondary', type: 'button', onclick: () => mark(true) }, 'Still shaky'),
-      );
-      const showBtn = el('button', {
-        class: 'btn', type: 'button',
-        onclick: () => {
-          backEl.hidden = false;
-          answerBtns.hidden = false;
-          showBtn.hidden = true;
-          answerBtns.querySelector('button').focus();
-        },
-      }, 'Show');
-
-      session.replaceChildren(
-        el('div', { class: 'row space-between' },
-          el('span', { class: 'muted small' }, `${i + 1} / ${cards.length}`),
-          el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Stop', title: 'Stop', onclick: closeSession }, icon('close'))),
-        el('div', { class: 'flip-card', 'aria-live': 'polite' }, renderVi(front, 'p', 'flip-vi'), backEl),
-        el('div', { class: 'row' }, showBtn),
-        answerBtns,
-      );
-      showBtn.focus();
-
-      function mark(isShaky) {
-        if (!updateEntry(e.id, { shaky: isShaky })) toast("Couldn't save.", 'error');
-        if (isShaky) shaky++; else got++;
-        i++;
-        showCard();
-      }
-    };
-    showCard();
   }
 }
