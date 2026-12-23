@@ -20,7 +20,7 @@ export function render(container) {
     MODES.map(([value, label, help]) =>
       el('label', { class: 'radio' },
         el('input', { type: 'radio', name: 'gradeMode', value, checked: settings.gradeMode === value, onchange: () => save({ gradeMode: value }) }),
-        el('span', {}, el('strong', {}, label), el('span', { class: 'muted' }, ` · ${help}`)),
+        el('span', {}, el('strong', {}, label), el('span', { class: 'muted radio-help' }, help)),
       )),
   );
 
@@ -42,7 +42,7 @@ export function render(container) {
       el('button', { class: 'btn', onclick: () => downloadJSON(`tieng-viet-daily-${today()}.json`, exportAll()) }, 'Export'),
       el('button', { class: 'btn btn-secondary', onclick: onImport }, 'Import…'),
       el('button', { class: 'btn btn-danger-quiet', onclick: () => {
-        if (!confirm('Reset lesson progress and streak? Your bank stays.')) return;
+        if (!confirm('Reset lessons, words and streak? Your bank stays.')) return;
         if (resetProgress()) toast('Progress reset.', 'ok');
       } }, 'Reset progress'),
     ),

@@ -4,6 +4,23 @@ Every lesson is `verified: false` until checked. Tick items off here, fix the le
 
 Format: **lesson id**: phrase. What I'm unsure about.
 
+## Daily words
+
+`data/words.txt` has 500 words and 1,000 example sentences, all written by Claude and **not checked by a native speaker**. Read a theme at a time and correct the file directly; there's nothing else to update. Start with these:
+
+- [ ] **Northern words**: the list uses `bố`, `bát`, `cốc`, `hoa quả`, `mũ`, `ô`, `to`, `đắt`, `muộn`, `bẩn`, `ốm`, `nghìn`, `đỗ xe`, `rẽ`, `điều hoà`, `vâng`. Which would sound odd every day in Da Nang? (e.g. `ba`, `tô`, `ly`, `trái cây`, `nón`, `dù`, `mắc`, `trễ`, `dơ`, `ngàn`, `đậu xe`, `quẹo`, `máy lạnh`, `dạ`)
+- [ ] **dừng**: `Mưa dừng rồi.` Or only `Mưa tạnh rồi`?
+- [ ] **đường**: `Em không uống đường.` for "I don't take sugar". Natural, or `Em không lấy đường`?
+- [ ] **bỏ**: `Đừng bỏ đường nhé.` for "don't put sugar in". Clear, or could it mean "don't leave it out"?
+- [ ] **mạnh**: `Cà phê này hơi mạnh.` Or `hơi đậm`?
+- [ ] **thuê**: `Nhà này thuê bao nhiêu một tháng?` Natural?
+- [ ] **đang**: `Anh đang trên đường đến.` for "I'm on my way". Natural?
+- [ ] **bay**: `Máy bay bay lúc mấy giờ?` Or `cất cánh` / `mấy giờ bay`?
+- [ ] **như**: `Trời nóng như lửa.` Do people say this, or `nóng như đổ lửa`?
+- [ ] **giới thiệu**: `Em giới thiệu quán nào ngon đi.` for "recommend a good place". Natural?
+- [ ] **cầu**: `Cầu Rồng phun lửa tối thứ bảy.` Are the days still right?
+- [ ] **đợi / chờ**: listed as the same. Any difference in Da Nang?
+
 ## Unit 0: Sound check
 
 - [ ] **u00-l01**: `Dạ, anh chờ một chút ạ.` Is `chờ` natural here, or would staff say `đợi`? (Both are standard; I'm not sure which sounds more natural from café staff.)

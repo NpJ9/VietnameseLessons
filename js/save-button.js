@@ -1,0 +1,24 @@
+// "+" saves "Vietnamese = English" to the bank as one note. Only on click, never automatically.
+import { el, toast } from './ui.js';
+import { getBank, addEntry, splitNote } from './store.js';
+import { norm } from './vi.js';
+import { icon } from './icons.js';
+
+export function saveButton(item) {
+  const inBank = () => getBank().some((e) => norm(splitNote(e.text).front) === norm(item.vi));
+  const btn = el('button', { type: 'button', class: 'icon-btn save-btn' });
+  const draw = () => {
+    const has = inBank();
+    btn.replaceChildren(icon(has ? 'check' : 'plus'));
+    btn.disabled = has;
+    btn.title = has ? 'In your bank' : 'Save to bank';
+    btn.setAttribute('aria-label', btn.title);
+  };
+  btn.addEventListener('click', () => {
+    if (!addEntry(`${item.vi} = ${item.en}`)) return toast("Couldn't save.", 'error');
+    toast('Saved to bank.', 'ok', 1800);
+    draw();
+  });
+  draw();
+  return btn;
+}

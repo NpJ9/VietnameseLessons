@@ -94,9 +94,14 @@ class Handler(SimpleHTTPRequestHandler):
         super().log_message(fmt, *args)
 
 
+class Server(ThreadingHTTPServer):
+    # A page asks for dozens of small files at once; the default queue of 5 drops some.
+    request_queue_size = 128
+
+
 if __name__ == '__main__':
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     db().close()
     print(f'http://localhost:{port}  (data: {os.path.relpath(DB_PATH, ROOT)})')
-    ThreadingHTTPServer(('127.0.0.1', port), Handler).serve_forever()
+    Server(('127.0.0.1', port), Handler).serve_forever()

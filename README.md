@@ -21,12 +21,13 @@ Then open:
 
 | Page | What it's for |
 |---|---|
-| **Today** | Next lesson, 5 quick questions from finished lessons, the daily checklist (Lesson / Practice / Writing) and your streak. The checklist ticks itself, and you can tick it by hand for practice done elsewhere. It resets each day. |
+| **Today** | Your five daily words, the next lesson, the daily checklist (Five words / Lesson / Practice / Writing) and your streak. The checklist ticks itself, and you can tick it by hand for practice done elsewhere. It resets each day. |
+| **Five daily words** | Five random words from a list of 500 common ones: meet each in real sentences, then 12 activities and a short writing task using them. The shuffle button on Today draws a different five. |
 | **Lessons** | A path: the next lesson up top, units below. Tap a unit to open it. |
 | **Lesson** | Dialogue → Key phrases → Grammar → Exercises → Writing → Summary. **+** saves that line to your bank. Nothing goes in unless you tap it. |
-| **Practice** | Quiz, tones, gaps, translate or writing, from finished lessons or from your bank. **My test** runs the questions you've starred (tap ☆ on any question, anywhere). **Review bank** gives flip cards with *Got it* / *Still shaky*. |
+| **Practice** | Quiz, tones, gaps, translate or writing, from today's words, words you've met, words to go over, finished lessons or your bank. **My test** runs the questions you've starred (tap ☆ on any question, anywhere). **Review bank** gives flip cards with *Got it* / *Still shaky*. |
 | **Bank** | One free-text note per entry. Write `Vietnamese = meaning` (or put the meaning on the next line) and practice uses the part before `=` as the front of the card. Search works without tones (`di dau` finds `Đi đâu đấy?`). Ctrl+Enter adds. |
-| **Progress** | Lessons done, scores, streaks, last 30 days. |
+| **Progress** | Streaks, an activity calendar, words met, accuracy by question type, words to go over, and scores per unit. |
 | **Settings** | Grading mode, show English, tone colours, export/import, reset progress. |
 
 Tap any Vietnamese word to see its tone and how to say it.
@@ -41,6 +42,24 @@ Everything lives in this browser's `localStorage`: `vd.bank.v2`, `vd.saved.v1` (
 - **Settings → Import…** merges the bank by entry id (entries you already have are skipped). If the file also has progress and settings, it asks whether to replace yours.
 
 Data is per site address: `localhost:8000`, `localhost:8765` and your deployed URL each have their own separate storage. Export from one and import into the other to move data.
+
+## Adding a word
+
+Add a line to [data/words.txt](data/words.txt) under any `# Theme`:
+
+```
+word | English | painting | Vietnamese sentence. = English. | Second sentence. = English.
+```
+
+`painting` is a file name from `img/` without `.webp`. Both sentences must contain the word. Then check the file:
+
+```sh
+python tools/check_words.py
+```
+
+The app reads the file directly, so there's nothing to build. Changing the spelling of a word starts its history again.
+
+**Repainting pictures.** `python tools/art/build.py` repaints everything in `img/`; add a style or `style/scene` to do only some. It needs the [claude-drawing skill](https://github.com/cloveric/claude-drawing-skill) in `~/.claude/skills/claude-drawing`, or set `CLAUDE_DRAWING` to its folder. The app itself doesn't need it.
 
 ## Adding a lesson
 
@@ -103,17 +122,29 @@ Your data doesn't travel with the deploy unless sync is set up (above); otherwis
 ```
 index.html            app shell
 tests.html            tests + lesson validator
-css/style.css         all styles (light/dark tokens at the top)
+css/                  all styles (light/dark tokens at the top of style.css), font faces
+fonts/, img/          self-hosted font, paintings
 js/app.js             hash router
 js/store.js           localStorage wrapper, export/import, progress and streak
+js/words.js           the five daily words
+js/slides.js          slideshow used by lessons and daily words
 js/vi.js              Vietnamese text helpers (NFC, tones, grading, diff)
 js/ui.js              DOM helpers, renderVi, tone popover, toasts
+js/charts.js          progress charts
 js/content.js         loads units and lessons
 js/validate.js        lesson file validator
-js/practice-gen.js    builds practice questions from lessons or the bank
+js/practice-gen.js    builds practice questions from words, lessons or the bank
 js/pages/*.js         one module per page
 js/exercises/*.js     one module per exercise type, plus the runner
+data/words.txt        the daily words
 data/units.json       unit order and lesson ids
 data/lessons/*.json   lesson content
+tools/                word list checker, painting scripts
 content/TODO-check.md things to verify with a native speaker
 ```
+
+## Credits
+
+- Font: [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro), SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)).
+- Word choice was checked against the Vietnamese frequency list in [FrequencyWords](https://github.com/hermitdave/FrequencyWords).
+- Paintings made with the [claude-drawing skill](https://github.com/cloveric/claude-drawing-skill).

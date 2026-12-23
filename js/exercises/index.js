@@ -1,6 +1,7 @@
 // Exercise registry and a runner that steps through a list of exercises.
 import { el, toast } from '../ui.js';
-import { isSaved, toggleSaved } from '../store.js';
+import { icon } from '../icons.js';
+import { isSaved, toggleSaved, recordAnswers } from '../store.js';
 import * as choose from './choose.js';
 import * as gap from './gap.js';
 import * as reorder from './reorder.js';
@@ -26,7 +27,7 @@ export function saveToggle(item, from = '') {
   const btn = el('button', { type: 'button', class: 'save-q' });
   const draw = (on) => {
     btn.replaceChildren(
-      el('span', { class: 'save-q-star', 'aria-hidden': 'true' }, on ? '★' : '☆'),
+      icon(on ? 'star-on' : 'star'),
       el('span', {}, on ? 'In My test' : 'Add to My test'));
     btn.setAttribute('aria-pressed', String(on));
     btn.title = on ? 'Tap to remove from My test' : 'Add this question to My test';
@@ -68,6 +69,7 @@ export async function runSet(container, items, ctx) {
     // Read res.correct now: some exercises let me overrule the grade before moving on.
     if (!res.skipped) results.push({ item: items[i], correct: !!res.correct, tonesOff: !!res.tonesOff });
   }
+  recordAnswers(results);
   const correct = results.filter((r) => r.correct).length;
   const total = results.length;
   return { correct, total, score: total ? correct / total : 1, results, written };

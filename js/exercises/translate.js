@@ -1,4 +1,4 @@
-// Translate. { direction: "en-vi" | "vi-en", prompt, answers }
+// Translate. { direction: "en-vi" | "vi-en", prompt, answers, free? }
 import { el, renderVi } from '../ui.js';
 import { answerInput, gradeOnSubmit } from './common.js';
 
@@ -27,9 +27,9 @@ export function render(container, item, ctx) {
     mode: toVi ? ctx.gradeMode : 'strict',
     lang: toVi ? 'vi' : 'en',
     onGraded: (res) => {
-      // English can be phrased many ways, so let me overrule a "wrong" here.
+      // English (and any item marked `free`) can be phrased many ways, so let me overrule a "wrong" here.
       // The runner reads res.correct when I press Next.
-      if (!toVi && !res.correct) {
+      if ((!toVi || item.free) && !res.correct) {
         const btn = el('button', {
           type: 'button', class: 'btn btn-small btn-secondary',
           onclick: () => {

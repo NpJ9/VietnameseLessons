@@ -1,20 +1,21 @@
 # Project state
 
-Snapshot so you (or Claude) can pick this up cold. **Last updated: 17 Nov 2026.**
+Snapshot so you (or Claude) can pick this up cold. **Last updated: 24 Dec 2026.**
 Update the "Where I left off" and "Next up" sections whenever you stop.
 
 ## Where I left off
 
-- All 5 phases from [PLAN.md](PLAN.md) are built, plus a round of redesign based on daily use (see "Changes from the plan").
-- **33 lessons**: Units 0–10, 3 lessons each. All written by Claude, **none checked by a native speaker yet**.
-- **My test** (16 Nov): ☆ on every question (lessons, practice, Today) saves it; the Practice page has a My test card to run them, list them and remove them.
-- **17 Nov (not yet committed, not yet checked in a browser)**: writing prompts can be added to My test; Today has a Progress card (rings); every unit has a Module test (`#/test/<n>`).
-- `tests.html`: **120/120 passing** (text helpers, streaks, bank notes, validator on every lesson).
-- See History below for the latest commit. The working tree was clean.
+- **24 Dec: visual overhaul + five daily words. Built and tested.**
+  - **Five daily words**: Today shows 5 random words from [data/words.txt](data/words.txt) (500 common words, 2 example sentences each). Start → meet the words → 12 activities → writing → recap. The shuffle button draws a new five.
+  - **New look**: blue-and-white ceramic palette, Be Vietnam Pro font, side rail on desktop, bottom tabs on phones, light and dark.
+  - **42 paintings** in `img/`, made with the claude-drawing skill in five styles (ink wash, watercolour, Jiangnan garden, sunlit greenery, cyanotype). Each word names the painting that fits it.
+  - **Charts** on Progress: activity calendar, words met over time, accuracy by question type, unit meters.
+- **33 lessons**: Units 0-10, 3 lessons each. Lessons and daily words are all written by Claude, **none checked by a native speaker yet**.
+- `tests.html`: **143/143 passing**.
 
 ## Next up
 
-1. Go through [content/TODO-check.md](content/TODO-check.md) with my partner (50 questions; Unit 10 Da Nang words and Unit 9 texting matter most). Fix the lesson files, then set `"verified": true` in each one checked.
+1. Go through [content/TODO-check.md](content/TODO-check.md) with my partner (the daily words section first, since I see those every day; Unit 10 Da Nang words and Unit 9 texting matter most). Fix the lesson files, then set `"verified": true` in each one checked.
 2. Use it daily for a week and note what's annoying.
 3. Ideas not started (ask before building; see PLAN.md §11 for things deliberately out of scope):
    - a tiny `serve.py` that turns off browser caching during development (stale CSS/JS kept causing confusion)
@@ -36,6 +37,7 @@ python server.py                # site + SQLite progress (data/progress.db, git-
 - **Minimal UI.** No helper text, intros or explanations unless they're essential. Fewest controls possible.
 - **Vietnamese is the star.** Big (lesson slides up to about 77px on desktop, 35px on phone); English and notes small and grey.
 - **Use the full page width.** No narrow centred column. Multi-column layouts on wide screens, one column on phones.
+- **Look**: one cobalt accent on porcelain. Vermilion (`--seal`) only marks today / next. The paintings bring the colour, so keep everything around them plain.
 - **Lessons are a slideshow**, one big card at a time, not a list of cards.
 - **Exercises fill the card**: big tiles, big words, big inputs.
 - **The bank is one free-text note per entry**, not a form with fields.
@@ -51,14 +53,18 @@ python server.py                # site + SQLite progress (data/progress.db, git-
 | "unverified" badge on lessons                                                      | Removed from the UI. `verified` stays in the JSON just for tracking.                                                                                                                                                          |
 | Lessons page: units with lesson cards                                              | A path: big "Continue" card plus collapsible units with progress dots; only the current unit is open.                                                                                                                         |
 | Build Units 0–1, then pause for review                                             | User asked for all units at once. Units 2–10 were written without review.                                                                                                                                                     |
+| Today: 5 quick questions from finished lessons                                     | Replaced by the five daily words. Lesson questions are still in Practice → Lessons.                                                                                                                                           |
 | Bank page has export/import                                                        | Export/import only in Settings (covers bank + progress + settings).                                                                                                                                                           |
 
 Small extras not in the plan:
 
 - **My test**: starred questions, stored as the exact exercise item in `vd.saved.v1` (`{ key, item, from, added }`, de-duped by `JSON.stringify(item)`). The toggle lives in the runner (`saveToggle` in `js/exercises/index.js`), so any new place that uses `runSet` gets it for free. Included in Export/Import (merged).
 - **Writing in My test**: `writingEx.toItem(lesson.writing)` gives `{ type: 'writing', prompt, model, hint? }`. `writing` is in the runner's `TYPES`; it resolves `{ ungraded: true }`, so `runSet` counts it in `written` (not the score) and skips the extra Next press. `scoreText` shows "… · 2 written". Writing loads `knownForms()` itself when `ctx.forms` isn't passed. Not allowed in lesson `exercises` (validator still rejects it there).
-- **Module tests**: `js/pages/test.js`, route `#/test/<unit n>`. All exercises from the unit's lessons, shuffled; results per lesson at the end. Stored in `progress.units[n] = { bestScore, lastScore, lastDone }` via `recordUnitTest` (ticks Practice). Pass = `TEST_PASS` (0.8) in `store.js`. `unitProgress(unit, progress)` in `content.js`. Shown on the Lessons path (last row in each unit, ◆ dot), on the last lesson's summary, and on Today's unit rings.
-- **Today progress card**: `js/charts.js` `ring()` draws SVG rings (one arc, or segments with gaps). Course %, average best score, today's checklist, one ring per unit (a piece per lesson + one for the test), last 7 days.
+- **Module tests**: `js/pages/test.js`, route `#/test/<unit n>`. All exercises from the unit's lessons, shuffled; results per lesson at the end. Stored in `progress.units[n] = { bestScore, lastScore, lastDone }` via `recordUnitTest` (ticks Practice). Pass = `TEST_PASS` (0.8) in `store.js`. `unitProgress(unit, progress)` in `content.js`. Shown on the Lessons path (last row in each unit, ◆ dot), on the last lesson's summary, and on Progress.
+- **Daily words**: `js/words.js`. A word's id is the word itself. `getDay(words, { redraw })` keeps today's five in `progress.words.day = { date, ids, score }`; `pickWords` prefers words not met yet. `progress.words.seen[word] = { first, last, right, wrong }` feeds "Words met" and "Words to go over". The activities come from `dailySet` in `practice-gen.js`.
+- **Chart data**: `progress.log[date]` is how many of that day's checklist items were ticked, `progress.types[type] = { right, total }`. Both start from this version, so older days show as active but light.
+- **Charts**: `js/charts.js` has `ring`, `calendar`, `lineChart`, `accuracyBars`, with one shared tooltip. The calendar's four blues were checked for contrast and colour blindness in light and dark; re-check if you change them.
+- **Paintings**: `artFor(text, words, fallback)` picks a painting for any phrase from the words in it; `unitArt(n)` gives one per unit. Scripts are in `tools/art/`.
 - vi→en translate questions have a "Mine is right too" button (English answers vary).
 - Optional lesson fields: `tags`; `optionsLang` and `vi` on `choose`; `leftLang` and `rightLang` on `match`.
 - Lessons tagged `texting` (Unit 9) are excluded from the writing check's word list, because their unmarked words would hide real mistakes.
@@ -67,26 +73,31 @@ Small extras not in the plan:
 
 ```
 index.html, tests.html       app shell; tests + lesson validator
-css/style.css                all styles; later blocks override earlier ones
-                             (sections: tokens → base → pages → "Full-width layout" →
-                              "Lesson slideshow" → "Exercises fill the big card")
+css/style.css, fonts.css     all styles in one layer (tokens at the top); self-hosted font
 js/app.js                    hash router; pages export render() and may return a cleanup fn
 js/store.js                  localStorage (try/catch), bank notes + splitNote, progress,
                              daily checklist, streaks, export/import
+js/words.js                  daily words: parse, pick, today's five, met / shaky, paintings
+js/slides.js                 the slideshow shared by lessons and daily words
 js/vi.js                     NFC, stripTones, stripAll, toneOf, grade, diff, didYouMean
 js/ui.js                     el(), renderVi(), tone popover, toasts, applySettings
+js/icons.js, save-button.js  line icons; the + button that saves a line to the bank
 js/content.js                loads units/lessons (NFC), knownForms() for writing checks
 js/validate.js               lesson file validator (used by tests.html)
-js/charts.js                 SVG progress rings (Today)
-js/practice-gen.js           builds practice questions from lessons or bank notes
-js/pages/*.js                today, lessons, lesson (slideshow), test (module test), practice, bank, progress, settings
+js/charts.js                 ring, calendar, line chart, accuracy bars
+js/practice-gen.js           builds questions from words, lessons or bank notes
+js/pages/*.js                today, words, lessons, lesson, test (module test), practice, bank, progress, settings
 js/exercises/*.js            choose, gap, translate, reorder, match, tone, writing, common, index (runner)
+data/words.txt               the 500 daily words (format: README "Adding a word")
 data/units.json              unit order + lesson ids
 data/lessons/uXX-lYY.json    lesson content (format: README "Adding a lesson")
+img/, img/thumb/             paintings, full size and small
+tools/check_words.py         checks data/words.txt
+tools/art/                   scripts that paint img/
 content/TODO-check.md        everything to verify with a native speaker
 ```
 
-Data lives only in the browser: `vd.bank.v2`, `vd.saved.v1` (My test), `vd.progress.v1`, `vd.settings.v1`. Back up with Settings → Export.
+Data is kept in the browser and synced to Supabase when `js/config.js` is filled in: `vd.bank.v2`, `vd.saved.v1` (My test), `vd.progress.v1`, `vd.settings.v1`. Back up with Settings → Export.
 
 ## Gotchas
 
@@ -110,3 +121,6 @@ Data lives only in the browser: `vd.bank.v2`, `vd.saved.v1` (My test), `vd.progr
 | `6dee044` | PROJECT-STATE.md                                                               |
 | `d551b02` | My test: ☆ on questions, My test card in Practice                              |
 | `a35149c` | Prominent "Add to My test" pill on every question                              |
+| `8fc3975` | Module tests, progress charts, writing in My test                              |
+| `b9c8d68` | Progress sync: local SQLite server and Supabase backend                        |
+| `8869c58` | Supabase connected for cross-device sync                                       |

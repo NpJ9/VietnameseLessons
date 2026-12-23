@@ -1,9 +1,10 @@
-// Builds practice exercises from completed lessons or from my bank.
+// Builds practice exercises from the daily words, completed lessons or my bank.
 // Types: quiz, tone, gap, translate, mixed. Writing prompts are built separately.
 import { shuffle } from './ui.js';
 import { syllables, wordKey, toneOf, norm } from './vi.js';
 import { lessonTexts } from './content.js';
 import { splitNote } from './store.js';
+import { findWord } from './words.js';
 
 const pickN = (arr, n) => shuffle(arr).slice(0, n);
 
@@ -146,5 +147,100 @@ export function writingFromBank(rawBank) {
   return {
     prompt: `Write 2–3 sentences using: ${picks.map((e) => e.vi).join(' · ')}`,
     model: picks.map((e) => e.vi).join(' / '),
+  };
+}
+
+// ---------- From common words (words.js): every question uses one of the word's own sentences ----------
+
+// The sentence split into chips, keeping a word like "cà phê" in one piece.
+function chips(sentence, word) {
+  const parts = syllables(sentence);
+  const at = findWord(sentence, word);
+  if (at) parts.splice(at[0], at[1], parts.slice(at[0], at[0] + at[1]).join(' '));
+  // A capital would give away the first chip (but keep names: "Đà Nẵng", "Tết").
+  const name = /^\p{Lu}/u;
+  if (parts[0] !== 'Tết' && !(parts[1] && name.test(parts[1])) && !/ \p{Lu}/u.test(parts[0])) {
+    parts[0] = parts[0].charAt(0).toLocaleLowerCase('vi') + parts[0].slice(1);
+  }
+  return parts;
+}
+
+export function wordGap(w, s) {
+  const at = findWord(s.vi, w.vi);
+  if (!at) return null;
+  const parts = syllables(s.vi);
+  const found = parts.slice(at[0], at[0] + at[1]).join(' ');
+  const [, lead, answer, trail] = found.match(/^([^\p{L}]*)(.*?)([^\p{L}]*)$/u);
+  parts.splice(at[0], at[1], `${lead}___${trail}`);
+  return parts.length > 1 ? { type: 'gap', text: parts.join(' '), en: s.en, answers: [answer], hint: w.en } : null;
+}
+
+export function wordReorder(w, s) {
+  const words = chips(s.vi, w.vi);
+  return words.length >= 3 && words.length <= 9 ? { type: 'reorder', en: s.en, words } : null;
+}
+
+// free: there's usually more than one natural way to say it, so I can overrule the grade.
+const wordTranslate = (w, s) => ({ type: 'translate', direction: 'en-vi', prompt: s.en, answers: [s.vi], free: true });
+
+function wordChoose(w, s, pool) {
+  const wrong = pickN(uniqueBy(pool.filter((x) => x !== w).map((x) => pickN(x.sentences, 1)[0].en).filter((en) => en !== s.en), (en) => en), 2);
+  if (wrong.length < 2) return null;
+  const options = shuffle([s.en, ...wrong]);
+  return { type: 'choose', prompt: 'What does this mean?', vi: s.vi, options, optionsLang: 'en', answer: options.indexOf(s.en) };
+}
+
+const wordMatch = (words) => ({ type: 'match', pairs: words.map((w) => [w.vi, w.en]) });
+
+const BUILD = { choose: wordChoose, gap: wordGap, reorder: wordReorder, translate: wordTranslate };
+
+// The daily session. Each word comes up twice, in two different sentences:
+// first to recognise it, then to use it. Returns { items, wordOf: Map(item → word) }.
+export function dailySet(five) {
+  const wordOf = new Map();
+  const make = (types, w, s) => {
+    for (const t of types) {
+      const item = BUILD[t](w, s, five);
+      if (item) { wordOf.set(item, w); return item; }
+    }
+    return null;
+  };
+  const words = shuffle(five);
+  const first = [['choose'], ['gap'], ['choose'], ['gap'], ['choose']];
+  const second = [['gap'], ['reorder', 'gap'], ['reorder', 'gap'], ['translate'], ['gap']];
+  const items = [
+    wordMatch(five),
+    ...words.map((w, i) => make(first[i % 5], w, w.sentences[0])),
+    ...toneItems(five.map((w) => w.vi), 1),
+    // Same words in a different order, with their other sentence.
+    ...shuffle(words.map((w, i) => make(second[i % 5], w, w.sentences[1]))),
+  ].filter(Boolean);
+  return { items, wordOf };
+}
+
+// Practice page: questions from any set of words (today's five, or all I've met).
+export function fromWords(words, type, n = 5) {
+  if (!words.length) return [];
+  if (type === 'tone') return toneItems(words.map((w) => w.vi), n);
+  const build = { quiz: ['choose', 'reorder'], gap: ['gap'], translate: ['translate'] }[type] ?? ['choose', 'gap', 'reorder', 'translate'];
+  const pairs = shuffle(words.flatMap((w) => w.sentences.map((s) => [w, s])));
+  const items = [];
+  for (const [w, s] of pairs) {
+    if (items.length >= n) break;
+    // With only one or two words there's nothing to choose between, so fall back to a gap.
+    const item = BUILD[build[items.length % build.length]](w, s, words) ?? wordGap(w, s);
+    if (item) items.push(item);
+  }
+  if (type === 'quiz' && n >= 5 && words.length >= 4) items.splice(0, 1, wordMatch(pickN(uniqueBy(words, (w) => w.en), 5)));
+  return items;
+}
+
+export function writingFromWords(words) {
+  const three = pickN(words, 3);
+  if (!three.length) return null;
+  return {
+    prompt: `Write 2–3 sentences about your day using: ${three.map((w) => w.vi).join(', ')}`,
+    model: three.map((w) => w.sentences[1].vi).join('\n'),
+    hint: three.map((w) => `${w.vi} = ${w.en}`).join(', '),
   };
 }

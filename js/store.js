@@ -14,12 +14,19 @@ const KEYS = {
 export const REGIONS = ['all', 'north', 'central', 'south'];
 export const GRADE_MODES = ['strict', 'tone-lenient', 'ignore-marks'];
 
+// What counts as a day's work, in the order shown on Today.
+export const DAILY = ['words', 'lesson', 'practice', 'writing'];
+const freshDaily = (date) => ({ date, ...Object.fromEntries(DAILY.map((k) => [k, false])) });
+
 const DEFAULT_SETTINGS = { gradeMode: 'strict', showEnglish: true, toneColours: false };
 const emptyProgress = () => ({
   lessons: {},
   units: {}, // module tests: { [unit n]: { bestScore, lastScore, lastDone } }
   days: [],
-  daily: { date: '', lesson: false, practice: false, writing: false },
+  daily: freshDaily(''),
+  log: {}, // { [date]: how many of the day's activities I ticked }, for the calendar
+  words: { day: null, seen: {} }, // see words.js; seen: { [word]: { first, last, right, wrong } }
+  types: {}, // answers per question type: { [type]: { right, total } }
 });
 
 function read(key, fallback) {
@@ -60,7 +67,9 @@ export function setSettings(patch) {
 export function getProgress() {
   const p = read(KEYS.progress, null);
   if (!p || typeof p !== 'object') return emptyProgress();
-  return { ...emptyProgress(), ...p };
+  const full = { ...emptyProgress(), ...p };
+  full.words = { ...emptyProgress().words, ...p.words };
+  return full;
 }
 
 export function saveProgress(p) {
@@ -82,8 +91,6 @@ export function addDays(dateStr, n) {
   return today(new Date(y, m - 1, d + n));
 }
 
-const freshDaily = (date) => ({ date, lesson: false, practice: false, writing: false });
-
 // Today's checklist. If the stored one is from another day, it starts fresh.
 export function getDaily() {
   const p = getProgress();
@@ -95,16 +102,19 @@ export function getDaily() {
   return p.daily;
 }
 
-// Tick (or untick) lesson / practice / writing for today. Ticking also marks today active.
+// Tick (or untick) one of today's activities. Ticking also marks today active.
 export function setDaily(kind, value = true) {
   const p = getProgress();
   const t = today();
   if (p.daily?.date !== t) p.daily = freshDaily(t);
   p.daily[kind] = !!value;
+  const ticked = DAILY.filter((k) => p.daily[k]).length;
   const days = new Set(p.days);
   if (value) days.add(t);
-  else if (!p.daily.lesson && !p.daily.practice && !p.daily.writing) days.delete(t);
+  else if (!ticked) days.delete(t);
   p.days = [...days].sort();
+  p.log = { ...p.log, [t]: ticked };
+  if (!ticked) delete p.log[t];
   return saveProgress(p);
 }
 
@@ -118,6 +128,30 @@ export function recordLesson(id, score) {
   };
   saveProgress(p);
   return setDaily('lesson', true);
+}
+
+// Count answers per question type, for the accuracy chart. results: [{ item, correct }]
+export function recordAnswers(results) {
+  if (!results.length) return true;
+  const p = getProgress();
+  for (const { item, correct } of results) {
+    const t = p.types[item.type] ?? { right: 0, total: 0 };
+    p.types[item.type] = { right: t.right + (correct ? 1 : 0), total: t.total + 1 };
+  }
+  return saveProgress(p);
+}
+
+// Finish today's words. perWord: { [word]: { right, wrong } }
+export function recordWords(perWord, score) {
+  const p = getProgress();
+  const t = today();
+  for (const [id, { right, wrong }] of Object.entries(perWord)) {
+    const s = p.words.seen[id] ?? { first: t, right: 0, wrong: 0 };
+    p.words.seen[id] = { first: s.first, last: t, right: s.right + right, wrong: s.wrong + wrong };
+  }
+  if (p.words.day?.date === t) p.words.day.score = Math.max(p.words.day.score ?? 0, score);
+  saveProgress(p);
+  return setDaily('words', true);
 }
 
 // A module test counts as passed at this score or better.

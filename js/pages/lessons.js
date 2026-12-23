@@ -3,6 +3,8 @@
 import { el } from '../ui.js';
 import { loadUnits, loadAllLessons, unitProgress } from '../content.js';
 import { getProgress } from '../store.js';
+import { artURL, unitArt } from '../words.js';
+import { icon } from '../icons.js';
 
 export async function render(container) {
   const { units } = await loadUnits();
@@ -20,16 +22,18 @@ export async function render(container) {
   if (nextId) {
     const lesson = byId.get(nextId);
     const k = currentUnit.lessons.indexOf(nextId) + 1;
-    hero = el('a', { class: 'card continue-card', href: `#/lesson/${nextId}` },
-      el('span', { class: 'continue-kicker' }, `Unit ${currentUnit.n} · ${currentUnit.title}`),
-      el('span', { class: 'continue-title' }, lesson.title),
-      el('span', { class: 'continue-foot' },
-        el('span', { class: 'btn' }, doneCount ? 'Continue' : 'Start'),
-        el('span', { class: 'muted' }, `Lesson ${k} of ${currentUnit.lessons.length}`)));
+    hero = el('a', { class: 'card art-card art-card-tall', href: `#/lesson/${nextId}` },
+      el('img', { src: artURL(unitArt(currentUnit.n)), alt: '', width: '900', height: '1200' }),
+      el('span', { class: 'art-card-text' },
+        el('span', { class: 'muted' }, `Unit ${currentUnit.n}, lesson ${k} of ${currentUnit.lessons.length}`),
+        el('span', { class: 'art-card-title' }, lesson.title),
+        el('span', { class: 'btn btn-big' }, doneCount ? 'Continue' : 'Start')));
   } else {
-    hero = el('a', { class: 'card continue-card', href: '#/practice' },
-      el('span', { class: 'continue-title' }, 'All lessons done ✓'),
-      el('span', { class: 'continue-foot' }, el('span', { class: 'btn' }, 'Practice')));
+    hero = el('a', { class: 'card art-card art-card-tall', href: '#/practice' },
+      el('img', { src: artURL('jiangnan-lotus'), alt: '', width: '900', height: '1200' }),
+      el('span', { class: 'art-card-text' },
+        el('span', { class: 'art-card-title' }, 'All lessons done'),
+        el('span', { class: 'btn btn-big' }, 'Practice')));
   }
 
   // ---------- Units ----------
@@ -43,7 +47,7 @@ export async function render(container) {
 
     list.append(el('details', { class: `unit-row ${unitDone === ids.length ? 'is-complete' : ''}`, open: unit === currentUnit },
       el('summary', {},
-        el('span', { class: 'unit-num' }, String(unit.n)),
+        el('img', { class: 'unit-art', src: artURL(unitArt(unit.n), true), alt: '', width: '240', height: '320', loading: 'lazy' }),
         el('span', { class: 'unit-name' }, unit.title),
         el('span', { class: 'unit-dots', 'aria-label': `${unitDone} of ${ids.length} done${st.passed ? ', test passed' : ''}` },
           ids.map((id) => el('span', { class: `udot ${done(id) ? 'on' : ''} ${id === nextId ? 'next' : ''}` })),
@@ -52,7 +56,7 @@ export async function render(container) {
         const r = progress.lessons[id];
         return el('li', {},
           el('a', { class: `lesson-row ${id === nextId ? 'is-next' : ''}`, href: `#/lesson/${id}` },
-            el('span', { class: 'lesson-num' }, r?.done ? '✓' : String(i + 1)),
+            el('span', { class: `lesson-num ${r?.done ? 'is-ok' : ''}` }, r?.done ? icon('check') : String(i + 1)),
             el('span', { class: 'lesson-name' }, byId.get(id).title),
             r?.done
               ? el('span', { class: 'muted small' }, `${Math.round(r.bestScore * 100)}%`)
@@ -60,7 +64,7 @@ export async function render(container) {
       }),
       el('li', {},
         el('a', { class: `lesson-row test-row ${testReady ? 'is-next' : ''}`, href: `#/test/${unit.n}` },
-          el('span', { class: `lesson-num ${st.passed ? 'is-ok' : ''}` }, st.passed ? '✓' : '◆'),
+          el('span', { class: `lesson-num ${st.passed ? 'is-ok' : ''}` }, icon(st.passed ? 'check' : 'flag')),
           el('span', { class: 'lesson-name' }, 'Module test'),
           st.test
             ? el('span', { class: 'muted small' }, `${Math.round(st.test.bestScore * 100)}%`)
@@ -70,6 +74,6 @@ export async function render(container) {
   container.append(el('section', { class: 'wrap stack' },
     el('div', { class: 'page-head' },
       el('h1', {}, 'Lessons'),
-      el('span', { class: 'muted' }, `${doneCount} / ${order.length}`)),
+      el('span', { class: 'muted' }, `${doneCount} of ${order.length} done`)),
     el('div', { class: 'lessons-layout' }, hero, list)));
 }

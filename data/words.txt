@@ -1,0 +1,523 @@
+# Verbs
+ăn | to eat | watercolour-pho | Em ăn cơm chưa? = Have you eaten yet? | Tối nay mình ăn phở nhé. = Let's eat phở tonight.
+uống | to drink | watercolour-coffee | Anh uống gì ạ? = What would you like to drink? | Sáng nào anh cũng uống cà phê. = I drink coffee every morning.
+đi | to go | ink-path | Mình đi thôi! = Let's go! | Cuối tuần này em đi đâu? = Where are you going this weekend?
+đến | to arrive, to come | ink-path | Mấy giờ em đến? = What time are you coming? | Anh đến rồi đây. = I've arrived.
+về | to go back, to go home | ink-boat | Anh về nhà đây. = I'm going home now. | Khi nào em về? = When are you coming back?
+làm | to do, to make | sunlit-desk | Em đang làm gì đấy? = What are you doing? | Anh làm ở văn phòng. = I work in an office.
+có | to have, there is | cyanotype-key | Em có anh chị em không? = Do you have brothers or sisters? | Ở đây có wifi không? = Is there wifi here?
+là | to be (someone, something) | ink-circle | Đây là bạn anh. = This is my friend. | Anh là người Anh. = I'm British.
+ở | to be at, to live in | jiangnan-house | Em đang ở đâu? = Where are you? | Anh ở Đà Nẵng hai năm rồi. = I've lived in Da Nang for two years.
+biết | to know | cyanotype-glasses | Anh không biết. = I don't know. | Em biết quán này không? = Do you know this place?
+nói | to speak, to say | ink-birds | Em nói chậm thôi nhé. = Please speak slowly. | Anh nói được một ít tiếng Việt. = I can speak a little Vietnamese.
+muốn | to want | cyanotype-dandelion | Em muốn ăn gì? = What do you want to eat? | Anh muốn học tiếng Việt. = I want to learn Vietnamese.
+thích | to like | watercolour-flowers | Em thích màu gì? = What colour do you like? | Anh rất thích món này. = I really like this dish.
+yêu | to love | watercolour-flowers | Anh yêu em. = I love you. | Cô ấy yêu công việc của mình. = She loves her job.
+thấy | to see, to feel, to find | cyanotype-glasses | Em thấy thế nào? = How do you feel? | Anh thấy bộ phim này hay. = I find this film good.
+nhìn | to look | cyanotype-glasses | Nhìn kìa, đẹp quá! = Look, so beautiful! | Em nhìn gì thế? = What are you looking at?
+xem | to watch | cyanotype-glasses | Tối nay mình xem phim nhé. = Let's watch a film tonight. | Cho anh xem thực đơn với. = Let me see the menu, please.
+nghe | to listen, to hear | ink-birds | Anh nghe không rõ. = I can't hear clearly. | Em hay nghe nhạc gì? = What music do you usually listen to?
+hỏi | to ask | cyanotype-letter | Cho em hỏi một chút ạ. = May I ask something? | Anh hỏi đường rồi. = I've asked for directions.
+trả lời | to answer | cyanotype-letter | Sao em không trả lời anh? = Why don't you answer me? | Câu này khó trả lời quá. = This question is so hard to answer.
+hiểu | to understand | sunlit-desk | Anh không hiểu. = I don't understand. | Em hiểu ý anh không? = Do you get what I mean?
+nghĩ | to think | cyanotype-dandelion | Em nghĩ sao? = What do you think? | Anh nghĩ là được. = I think it's OK.
+nhớ | to remember, to miss | ink-boat | Anh nhớ em. = I miss you. | Em có nhớ tên anh không? = Do you remember my name?
+quên | to forget | cyanotype-key | Anh quên mang ví rồi. = I forgot to bring my wallet. | Đừng quên nhé! = Don't forget!
+học | to study, to learn | sunlit-desk | Anh đang học tiếng Việt. = I'm learning Vietnamese. | Hôm nay em học gì? = What are you studying today?
+đọc | to read | cyanotype-glasses | Em đang đọc sách gì đấy? = What book are you reading? | Anh đọc tin nhắn rồi. = I've read the message.
+viết | to write | cyanotype-letter | Em viết tên vào đây nhé. = Write your name here. | Chữ này viết thế nào? = How do you write this word?
+mua | to buy | watercolour-market | Em mua gì thế? = What are you buying? | Anh đi mua hoa quả. = I'm going to buy fruit.
+bán | to sell | watercolour-market | Ở đây có bán nước không ạ? = Do you sell water here? | Cô ấy bán bánh mì. = She sells bánh mì.
+trả | to pay, to give back | cyanotype-coins | Để anh trả tiền. = Let me pay. | Mai em trả sách cho anh nhé. = I'll give your book back tomorrow.
+lấy | to take, to get | watercolour-market | Cho anh lấy cái này. = I'll take this one. | Em lấy giúp anh cốc nước nhé. = Get me a glass of water, please.
+cho | to give, for | watercolour-tea | Cho anh một ly cà phê. = Give me a coffee, please. | Quà này cho em. = This present is for you.
+đưa | to hand, to take (someone) | cyanotype-bicycle | Đưa anh cái điện thoại. = Hand me the phone. | Để anh đưa em về. = Let me take you home.
+mang | to bring, to carry | cyanotype-bicycle | Nhớ mang áo mưa nhé. = Remember to bring a raincoat. | Em mang gì đến đấy? = What are you bringing?
+gửi | to send | cyanotype-letter | Em gửi địa chỉ cho anh nhé. = Send me the address. | Anh gửi tin nhắn rồi. = I've sent the message.
+nhận | to receive | cyanotype-letter | Em nhận được tin nhắn chưa? = Have you received the message? | Anh vừa nhận quà của em. = I've just received your present.
+gọi | to call, to order | cyanotype-phone | Tối anh gọi cho em nhé. = I'll call you this evening. | Mình gọi món đi. = Let's order.
+gặp | to meet | jiangnan-bridge | Mai gặp nhé! = See you tomorrow! | Rất vui được gặp em. = Very happy to meet you.
+chờ | to wait | ink-rain | Chờ anh một chút. = Wait for me a moment. | Em chờ lâu chưa? = Have you been waiting long?
+đợi | to wait (same as chờ) | ink-rain | Anh đợi em ở quán cà phê. = I'll wait for you at the café. | Đợi tí, anh ra ngay. = Hang on, I'm coming out now.
+tìm | to look for | cyanotype-compass | Em tìm gì đấy? = What are you looking for? | Anh đang tìm nhà thuê. = I'm looking for a house to rent.
+giúp | to help | jiangnan-bridge | Em giúp anh với! = Help me! | Để anh giúp em. = Let me help you.
+dùng | to use | cyanotype-cutlery | Cái này dùng thế nào? = How do you use this? | Em dùng xe của anh đi. = Use my motorbike.
+chơi | to play, to hang out | watercolour-kite | Cuối tuần sang nhà anh chơi nhé. = Come and hang out at my place this weekend. | Em có chơi thể thao không? = Do you play any sport?
+ngủ | to sleep | ink-boat | Đêm qua em ngủ ngon không? = Did you sleep well last night? | Anh buồn ngủ quá. = I'm so sleepy.
+dậy | to get up, to wake up | watercolour-sunrise | Mấy giờ em dậy? = What time do you get up? | Dậy đi, muộn rồi! = Get up, it's late!
+ngồi | to sit | watercolour-tea | Mời chị ngồi. = Please have a seat. | Anh ngồi đây được không? = Can I sit here?
+đứng | to stand | ink-bamboo | Sao em đứng đấy? = Why are you standing there? | Đứng lên đi! = Stand up!
+nằm | to lie down | sunlit-sky | Anh muốn nằm nghỉ một lát. = I want to lie down for a while. | Con mèo nằm trên ghế. = The cat is lying on the chair.
+chạy | to run | ink-path | Sáng nào anh cũng chạy bộ. = I go running every morning. | Đừng chạy nhanh quá! = Don't run too fast!
+mở | to open | jiangnan-gate | Em mở cửa giúp anh. = Open the door for me. | Mấy giờ quán mở cửa? = What time does the shop open?
+đóng | to close | jiangnan-gate | Nhớ đóng cửa nhé. = Remember to close the door. | Chợ đóng cửa lúc sáu giờ. = The market closes at six.
+bắt đầu | to begin | watercolour-sunrise | Mình bắt đầu nhé! = Let's begin! | Phim bắt đầu lúc mấy giờ? = What time does the film start?
+xong | finished, done | ink-circle | Em làm xong chưa? = Are you done yet? | Anh ăn xong rồi. = I've finished eating.
+dừng | to stop | cyanotype-bicycle | Dừng ở đây giúp anh. = Stop here, please. | Mưa dừng rồi. = The rain has stopped.
+thử | to try | cyanotype-shirt | Anh thử món này đi. = Try this dish. | Em mặc thử áo này được không? = Can I try this shirt on?
+chọn | to choose | watercolour-fruit | Em chọn cái nào? = Which one do you choose? | Khó chọn quá! = So hard to choose!
+đổi | to change, to exchange | cyanotype-butterfly | Anh muốn đổi tiền. = I want to change money. | Em đổi số điện thoại rồi. = I've changed my phone number.
+mặc | to wear | cyanotype-shirt | Hôm nay em mặc đẹp thế! = You're dressed so nicely today! | Trời lạnh, mặc áo ấm vào. = It's cold, put on something warm.
+rửa | to wash | sunlit-stream | Em rửa tay chưa? = Have you washed your hands? | Để anh rửa bát. = Let me wash the dishes.
+nấu | to cook | watercolour-pho | Mẹ đang nấu cơm. = Mum is cooking. | Em nấu ăn ngon lắm. = You cook very well.
+sống | to live | jiangnan-house | Anh sống ở đây lâu chưa? = Have you lived here long? | Bà sống một mình. = Grandma lives alone.
+chết | to die | ink-pine | Cây này chết rồi. = This plant is dead. | Chết, anh quên mất! = Oh no, I forgot!
+nghỉ | to rest, to take time off | sunlit-window | Em nghỉ một chút đi. = Take a little rest. | Mai anh được nghỉ. = I have tomorrow off.
+giữ | to keep, to hold | cyanotype-key | Em giữ chìa khoá nhé. = You keep the key. | Giữ sức khoẻ nhé! = Take care of your health!
+mất | to lose, to take (time) | cyanotype-key | Anh mất điện thoại rồi. = I've lost my phone. | Đi bộ mất mười phút. = Walking takes ten minutes.
+tin | to believe, to trust | jiangnan-bridge | Anh tin em. = I trust you. | Em không tin à? = You don't believe it?
+cười | to laugh, to smile | watercolour-kite | Em cười đẹp lắm. = You have a beautiful smile. | Sao anh cười thế? = Why are you laughing?
+khóc | to cry | ink-rain | Đừng khóc nữa. = Don't cry any more. | Em bé đang khóc. = The baby is crying.
+sợ | to be afraid | ink-rain | Em sợ ma lắm. = I'm really scared of ghosts. | Đừng sợ, có anh đây. = Don't be afraid, I'm here.
+lo | to worry | ink-rain | Đừng lo nhé. = Don't worry. | Mẹ lo cho con lắm. = Mum worries about you a lot.
+giận | to be angry (with someone) | ink-rain | Em giận anh à? = Are you angry with me? | Đừng giận nữa mà. = Don't be angry any more.
+hy vọng | to hope | cyanotype-dandelion | Anh hy vọng mai trời đẹp. = I hope the weather is nice tomorrow. | Hy vọng sớm gặp lại em. = Hope to see you again soon.
+cần | to need | cyanotype-cutlery | Em cần gì không? = Do you need anything? | Anh cần ngủ thêm. = I need more sleep.
+phải | must, to have to | cyanotype-clock | Anh phải đi rồi. = I have to go now. | Em phải uống nhiều nước. = You must drink a lot of water.
+nên | should, so | cyanotype-compass | Em nên nghỉ sớm. = You should rest early. | Trời mưa nên anh ở nhà. = It's raining, so I'm staying home.
+được | can, OK, to get to | jiangnan-bridge | Được rồi! = All right! | Anh ngồi đây được không? = Can I sit here?
+bị | to suffer (something bad) | cyanotype-medicine | Em bị ốm rồi. = I've fallen ill. | Xe anh bị hỏng. = My motorbike has broken down.
+để | to put, in order to, let | cyanotype-key | Em để chìa khoá ở đâu? = Where did you put the key? | Để anh xem nào. = Let me see.
+thêm | to add, more | watercolour-tea | Cho anh thêm đá. = More ice, please. | Em ăn thêm đi. = Have some more.
+bỏ | to put in, to quit | cyanotype-cutlery | Đừng bỏ đường nhé. = Don't put sugar in. | Anh bỏ thuốc lá rồi. = I've quit smoking.
+lái | to drive | cyanotype-bicycle | Em biết lái xe không? = Do you know how to drive? | Anh lái cẩn thận nhé. = Drive carefully.
+thuê | to rent | cyanotype-key | Anh muốn thuê xe máy. = I want to rent a motorbike. | Nhà này thuê bao nhiêu một tháng? = How much is the rent for this house per month?
+mời | to invite | watercolour-tea | Hôm nay anh mời. = It's on me today. | Em mời bạn đến nhà ăn cơm. = I invited friends home for a meal.
+cảm ơn | to thank | jiangnan-lotus | Cảm ơn em nhé. = Thank you. | Anh cảm ơn mọi người nhiều. = Thank you all very much.
+xin lỗi | sorry, to apologise | jiangnan-lotus | Xin lỗi, anh đến muộn. = Sorry I'm late. | Anh phải xin lỗi em ấy. = You have to apologise to her.
+chào | to greet, hello | ink-birds | Em chào anh ạ. = Hello (to an older man). | Chào cả nhà, con về rồi! = Hi everyone, I'm home!
+hẹn | to arrange to meet | cyanotype-clock | Mình hẹn bảy giờ nhé. = Let's say seven o'clock. | Hẹn gặp lại! = See you again!
+kể | to tell (a story) | ink-birds | Em kể anh nghe đi. = Tell me about it. | Bà hay kể chuyện ngày xưa. = Grandma often tells old stories.
+dạy | to teach | sunlit-desk | Em dạy anh tiếng Việt nhé. = Teach me Vietnamese. | Cô ấy dạy ở trường gần đây. = She teaches at a school near here.
+sửa | to fix | cyanotype-bicycle | Anh sửa xe ở đâu? = Where do you get your bike fixed? | Em sửa giúp anh câu này. = Correct this sentence for me.
+bay | to fly | cyanotype-butterfly | Máy bay bay lúc mấy giờ? = What time does the plane fly? | Ngày mai anh bay ra Hà Nội. = I'm flying to Hanoi tomorrow.
+bơi | to swim | watercolour-fish | Em biết bơi không? = Can you swim? | Sáng nay anh đi bơi ở biển. = I went swimming in the sea this morning.
+leo | to climb | ink-mountain | Cuối tuần mình đi leo núi nhé. = Let's go mountain climbing this weekend. | Con mèo leo lên cây rồi. = The cat has climbed up the tree.
+hát | to sing | ink-birds | Em hát hay quá! = You sing so well! | Tối nay mình đi hát karaoke. = We're going to karaoke tonight.
+nhảy | to jump, to dance | watercolour-kite | Em thích nhảy lắm. = I really like dancing. | Con cá nhảy lên khỏi nước. = The fish jumped out of the water.
+lên | to go up | ink-mountain | Mình lên tầng hai nhé. = Let's go up to the second floor. | Giá xăng lại lên rồi. = The petrol price has gone up again.
+xuống | to go down, to get off | sunlit-stream | Cho anh xuống đây. = Let me get off here. | Em xuống nhà đi. = Come downstairs.
+vào | to go in | jiangnan-gate | Mời anh vào nhà. = Please come in. | Em vào đây ngồi đi. = Come in and sit here.
+ra | to go out | jiangnan-gate | Anh ấy vừa ra ngoài. = He has just gone out. | Mình ra biển chơi đi. = Let's go out to the beach.
+qua | to cross, to pass, last | jiangnan-bridge | Qua cầu rồi rẽ phải. = Cross the bridge, then turn right. | Tuần qua anh bận lắm. = I was very busy last week.
+rẽ | to turn (a corner) | cyanotype-compass | Đến ngã tư thì rẽ trái. = Turn left at the crossroads. | Rẽ vào đường này nhé anh. = Turn into this street, please.
+trở lại | to come back | ink-boat | Anh sẽ trở lại Việt Nam. = I will come back to Vietnam. | Em trở lại sau nhé. = Come back later.
+thay | to replace, to change | cyanotype-shirt | Anh đi thay quần áo đã. = Let me go and change first. | Cần thay pin rồi. = The battery needs replacing.
+nhờ | to ask a favour | jiangnan-bridge | Anh nhờ em một việc nhé. = Can I ask you a favour? | Nhờ em mà anh hiểu. = Thanks to you, I understand.
+cố gắng | to try hard | ink-mountain | Cố gắng lên! = Keep going! | Anh sẽ cố gắng học mỗi ngày. = I'll try hard to study every day.
+quyết định | to decide | cyanotype-compass | Em quyết định chưa? = Have you decided? | Anh quyết định ở lại Đà Nẵng. = I've decided to stay in Da Nang.
+chuẩn bị | to prepare | cyanotype-cutlery | Em chuẩn bị xong chưa? = Are you ready? | Mẹ đang chuẩn bị bữa tối. = Mum is preparing dinner.
+đồng ý | to agree | jiangnan-bridge | Anh đồng ý! = I agree! | Mẹ em đồng ý rồi. = My mum has agreed.
+giới thiệu | to introduce | ink-birds | Để anh giới thiệu bạn anh. = Let me introduce my friend. | Em giới thiệu quán nào ngon đi. = Recommend a good place to eat.
+kiểm tra | to check, a test | cyanotype-glasses | Em kiểm tra lại đi. = Check it again. | Mai em có bài kiểm tra. = I have a test tomorrow.
+sử dụng | to use (formal) | cyanotype-phone | Không sử dụng điện thoại ở đây. = Do not use phones here. | Em biết sử dụng máy này không? = Do you know how to use this machine?
+tập | to practise, to exercise | ink-bamboo | Anh tập thể dục mỗi sáng. = I exercise every morning. | Em phải tập nói nhiều hơn. = You need to practise speaking more.
+nghĩa là | to mean | sunlit-desk | Từ này nghĩa là gì? = What does this word mean? | Thế nghĩa là em không đi à? = So that means you're not going?
+
+# People
+người | person, people | ink-path | Người Việt rất thân thiện. = Vietnamese people are very friendly. | Nhà em có mấy người? = How many people are in your family?
+bạn | friend, you (same age) | ink-birds | Đây là bạn của anh. = This is a friend of mine. | Em có nhiều bạn ở đây không? = Do you have many friends here?
+anh | older brother, you or I (man) | ink-pine | Anh tên là gì ạ? = What's your name? | Anh trai em sống ở Huế. = My older brother lives in Hue.
+chị | older sister, you or I (woman) | watercolour-flowers | Chị ơi, cho em hỏi. = Excuse me, may I ask? | Chị gái em là bác sĩ. = My older sister is a doctor.
+em | younger sibling, you or I (younger) | watercolour-kite | Em ơi, tính tiền! = Excuse me, the bill please! | Em gái anh đang học ở Anh. = My younger sister is studying in the UK.
+con | child (son or daughter) | watercolour-kite | Chị có mấy con rồi? = How many children do you have? | Con ăn cơm đi! = Eat your meal, child!
+cháu | grandchild, niece, nephew | watercolour-kite | Cháu chào bà ạ. = Hello, Grandma. | Bà có năm cháu. = Grandma has five grandchildren.
+bố | father (North) | ink-pine | Bố anh năm nay sáu mươi tuổi. = My father is sixty this year. | Bố ơi, con về rồi! = Dad, I'm home!
+mẹ | mother | watercolour-tea | Mẹ em nấu ăn rất ngon. = My mum cooks very well. | Tối nay anh gọi cho mẹ. = I'll call Mum this evening.
+ông | grandfather, elderly man | ink-pine | Ông em thích uống trà. = My grandfather likes drinking tea. | Ông có khoẻ không ạ? = How are you, sir?
+bà | grandmother, elderly woman | watercolour-tea | Bà đang ngồi ngoài sân. = Grandma is sitting in the yard. | Cháu mời bà ăn cơm ạ. = Please eat, Grandma.
+cô | aunt, Miss, female teacher | watercolour-flowers | Cô ơi, bao nhiêu tiền ạ? = Excuse me, how much is it? | Cô giáo em rất vui tính. = My teacher is very funny.
+chú | uncle (father's younger brother) | ink-path | Chú ơi, cho cháu xuống đây ạ. = Excuse me, please let me off here. | Chú em lái xe tắc-xi. = My uncle drives a taxi.
+bác | older uncle or aunt | ink-pine | Cháu chào bác ạ. = Hello (to someone older than your parents). | Bác ấy bán hoa ở chợ. = He sells flowers at the market.
+vợ | wife | watercolour-flowers | Vợ anh là người Đà Nẵng. = My wife is from Da Nang. | Hai vợ chồng cùng đi chợ. = The couple go to the market together.
+chồng | husband | ink-birds | Chồng chị làm nghề gì? = What does your husband do? | Chồng em đang trông con. = My husband is looking after the kids.
+gia đình | family | jiangnan-house | Gia đình em có bốn người. = There are four people in my family. | Tết là dịp cả gia đình về nhà. = Tết is when the whole family comes home.
+trẻ em | children | watercolour-kite | Trẻ em thích thả diều. = Children like flying kites. | Phim này không dành cho trẻ em. = This film isn't for children.
+đàn ông | man, men | ink-path | Người đàn ông kia là ai? = Who is that man? | Đàn ông ở đây hay uống bia. = Men here often drink beer.
+phụ nữ | woman, women | watercolour-flowers | Mùng tám tháng ba là ngày Quốc tế Phụ nữ. = The eighth of March is International Women's Day. | Phụ nữ Việt Nam rất chăm chỉ. = Vietnamese women are very hard-working.
+khách | guest, customer | watercolour-tea | Hôm nay nhà em có khách. = We have guests at home today. | Quán này đông khách lắm. = This place is very busy.
+bác sĩ | doctor | cyanotype-medicine | Em nên đi gặp bác sĩ. = You should see a doctor. | Bác sĩ nói anh cần nghỉ ngơi. = The doctor says I need rest.
+giáo viên | teacher (job) | sunlit-desk | Chị ấy là giáo viên tiếng Anh. = She is an English teacher. | Giáo viên của em rất tốt. = My teacher is very good.
+học sinh | school pupil | sunlit-desk | Lớp em có ba mươi học sinh. = There are thirty pupils in my class. | Học sinh được nghỉ hè ba tháng. = Pupils get three months off in summer.
+hàng xóm | neighbour | jiangnan-gate | Hàng xóm của anh rất tốt. = My neighbours are very kind. | Em chào hàng xóm chưa? = Have you said hello to the neighbours?
+tên | name | cyanotype-letter | Em tên là gì? = What's your name? | Tên quán này là gì? = What's the name of this place?
+tuổi | age, years old | cyanotype-clock | Em bao nhiêu tuổi? = How old are you? | Con anh năm tuổi. = My child is five years old.
+mình | we (you and I), oneself, I (friendly) | ink-birds | Mình đi ăn nhé! = Shall we go and eat? | Bà thích ở một mình. = Grandma likes being on her own.
+mọi người | everyone | watercolour-market | Chào mọi người! = Hello everyone! | Mọi người đang đợi mình đấy. = Everyone is waiting for us.
+ai | who | ink-path | Ai đấy? = Who is it? | Em đi với ai? = Who are you going with?
+họ | they, surname | ink-birds | Họ là bạn anh. = They are my friends. | Họ của em là Nguyễn. = My surname is Nguyễn.
+
+# Food and drink
+cơm | cooked rice, a meal | watercolour-pho | Mẹ gọi về ăn cơm. = Mum is calling us home to eat. | Cho anh một đĩa cơm gà. = A plate of chicken rice, please.
+nước | water, country | sunlit-stream | Cho em xin cốc nước. = May I have a glass of water? | Anh đến từ nước nào? = Which country are you from?
+cà phê | coffee | watercolour-coffee | Cho anh một cà phê sữa đá. = One iced milk coffee, please. | Mình đi cà phê không? = Fancy going for a coffee?
+trà | tea | watercolour-tea | Trà này thơm quá. = This tea smells so good. | Em uống trà hay cà phê? = Do you want tea or coffee?
+bia | beer | watercolour-sea | Cho anh hai chai bia. = Two bottles of beer, please. | Bia này lạnh lắm. = This beer is really cold.
+sữa | milk | watercolour-coffee | Cà phê không sữa nhé. = Coffee without milk, please. | Em bé uống sữa rồi. = The baby has had milk.
+đá | ice, stone | sunlit-stream | Cho anh ít đá thôi. = Just a little ice, please. | Đường này nhiều đá lắm. = This road has a lot of stones.
+đường | sugar, road | ink-path | Em không uống đường. = I don't take sugar. | Đường này đi đâu? = Where does this road go?
+bánh mì | bread, bánh mì sandwich | watercolour-market | Cho anh một bánh mì trứng. = One egg bánh mì, please. | Sáng nay em ăn bánh mì. = I had bánh mì this morning.
+phở | phở (noodle soup) | watercolour-pho | Cho em một tô phở bò. = One bowl of beef phở, please. | Quán phở này ngon nhất phố. = This phở place is the best on the street.
+bún | rice vermicelli | watercolour-pho | Em thích bún bò Huế. = I like Huế beef noodle soup. | Trưa nay mình ăn bún chả nhé. = Let's have bún chả for lunch.
+thịt | meat | watercolour-pho | Em không ăn thịt. = I don't eat meat. | Thịt này tươi lắm chị. = This meat is very fresh.
+gà | chicken | watercolour-pho | Cho anh nửa con gà. = Half a chicken, please. | Nhà bà nuôi nhiều gà. = Grandma keeps a lot of chickens.
+bò | beef, cow | watercolour-pho | Phở bò hay phở gà ạ? = Beef or chicken phở? | Con bò đang ăn cỏ. = The cow is eating grass.
+cá | fish | watercolour-fish | Cá ở đây tươi lắm. = The fish here is very fresh. | Trong hồ có nhiều cá. = There are many fish in the lake.
+tôm | prawn | watercolour-fish | Em bị dị ứng tôm. = I'm allergic to prawns. | Tôm này bao nhiêu một cân? = How much are these prawns per kilo?
+trứng | egg | watercolour-market | Cho anh hai quả trứng ốp la. = Two fried eggs, please. | Nhà hết trứng rồi. = We've run out of eggs.
+rau | vegetables, greens | watercolour-market | Em nên ăn nhiều rau. = You should eat lots of vegetables. | Cho thêm rau nhé cô. = More greens, please.
+hoa quả | fruit (North) | watercolour-fruit | Mẹ mua hoa quả ở chợ. = Mum buys fruit at the market. | Em thích hoa quả gì? = What fruit do you like?
+xoài | mango | watercolour-fruit | Xoài này ngọt lắm. = This mango is very sweet. | Cho em một ly sinh tố xoài. = One mango smoothie, please.
+chuối | banana | watercolour-fruit | Chuối này chín rồi. = These bananas are ripe. | Cô ơi, bán cho em nải chuối. = I'd like a bunch of bananas, please.
+dừa | coconut | watercolour-sea | Cho anh một quả dừa. = One coconut, please. | Nước dừa mát lắm. = Coconut water is so refreshing.
+muối | salt | cyanotype-cutlery | Canh này thiếu muối. = This soup needs salt. | Em lấy giúp anh lọ muối. = Pass me the salt, please.
+ớt | chilli | watercolour-pho | Đừng cho ớt nhé. = No chilli, please. | Anh ăn được ớt không? = Can you eat chilli?
+nước mắm | fish sauce | cyanotype-cutlery | Cho anh thêm nước mắm. = More fish sauce, please. | Nước mắm Phú Quốc rất nổi tiếng. = Phú Quốc fish sauce is very famous.
+canh | soup (with rice) | watercolour-pho | Canh chua mẹ nấu ngon lắm. = Mum's sour soup is delicious. | Em ăn thêm canh đi. = Have some more soup.
+món | dish, item | cyanotype-cutlery | Món này là món gì? = What dish is this? | Em gọi mấy món rồi? = How many dishes have you ordered?
+đồ ăn | food | watercolour-market | Đồ ăn ở đây rẻ mà ngon. = The food here is cheap and tasty. | Anh đặt đồ ăn rồi. = I've ordered the food.
+nhà hàng | restaurant | jiangnan-lantern | Nhà hàng này đắt lắm. = This restaurant is very expensive. | Anh đặt bàn ở nhà hàng rồi. = I've booked a table at the restaurant.
+quán | small shop, café, eatery | watercolour-coffee | Quán này đông quá. = This place is so crowded. | Em biết quán nào ngon không? = Do you know a good place to eat?
+bữa sáng | breakfast | watercolour-sunrise | Em ăn bữa sáng chưa? = Have you had breakfast? | Bữa sáng của anh là phở. = My breakfast is phở.
+bữa tối | dinner | sunlit-evening | Bữa tối có gì hả mẹ? = What's for dinner, Mum? | Anh nấu bữa tối nhé. = I'll cook dinner.
+đói | hungry | watercolour-pho | Anh đói quá rồi! = I'm so hungry! | Em có đói không? = Are you hungry?
+khát | thirsty | watercolour-coffee | Trời nóng, anh khát nước quá. = It's hot, I'm so thirsty. | Em khát thì uống đi. = If you're thirsty, drink.
+no | full (of food) | watercolour-pho | Em no rồi, cảm ơn chị. = I'm full, thank you. | Ăn no chưa? = Have you had enough to eat?
+ngon | delicious | watercolour-pho | Món này ngon quá! = This is delicious! | Chúc mọi người ăn ngon miệng! = Enjoy your meal, everyone!
+ngọt | sweet | watercolour-fruit | Cà phê này ngọt quá. = This coffee is too sweet. | Quả này ngọt không cô? = Is this fruit sweet?
+cay | spicy | watercolour-pho | Em ăn cay được không? = Can you eat spicy food? | Món này cay lắm đấy. = This dish is really spicy.
+mặn | salty | watercolour-sea | Nước biển mặn lắm. = Sea water is very salty. | Hôm nay mẹ nấu hơi mặn. = Mum's cooking is a bit salty today.
+chua | sour | watercolour-fruit | Quả chanh này chua quá! = This lime is so sour! | Em thích ăn chua. = I like sour food.
+đắng | bitter | watercolour-coffee | Cà phê đen đắng lắm. = Black coffee is very bitter. | Thuốc này đắng quá. = This medicine is so bitter.
+
+# Home and things
+nhà | house, home | jiangnan-house | Nhà em ở đâu? = Where is your house? | Tối nay anh ở nhà. = I'm staying home tonight.
+phòng | room | sunlit-window | Phòng này bao nhiêu một đêm? = How much is this room per night? | Em dọn phòng chưa? = Have you tidied your room?
+cửa | door | jiangnan-gate | Ai gõ cửa đấy? = Who's knocking at the door? | Khoá cửa lại nhé. = Lock the door.
+cửa sổ | window | sunlit-window | Mở cửa sổ cho mát. = Open the window to cool down. | Con mèo ngồi bên cửa sổ. = The cat is sitting by the window.
+giường | bed | sunlit-window | Em vẫn còn trên giường à? = Are you still in bed? | Phòng có hai giường. = The room has two beds.
+bàn | table | sunlit-desk | Sách ở trên bàn. = The book is on the table. | Cho anh bàn hai người. = A table for two, please.
+ghế | chair | sunlit-window | Ghế này có ai ngồi không? = Is anyone sitting here? | Lấy thêm ghế đi em. = Get another chair.
+bếp | kitchen, stove | cyanotype-cutlery | Mẹ đang ở trong bếp. = Mum is in the kitchen. | Nhớ tắt bếp nhé. = Remember to turn off the stove.
+nhà vệ sinh | toilet | cyanotype-compass | Nhà vệ sinh ở đâu ạ? = Where is the toilet? | Nhà vệ sinh ở tầng hai. = The toilet is on the second floor.
+đèn | lamp, light | jiangnan-lantern | Bật đèn lên đi. = Turn on the light. | Phố cổ Hội An có nhiều đèn lồng. = Hội An old town has many lanterns.
+chìa khoá | key | cyanotype-key | Chìa khoá của anh đâu rồi? = Where are my keys? | Em cầm chìa khoá phòng nhé. = You take the room key.
+điện thoại | phone | cyanotype-phone | Điện thoại của anh hết pin rồi. = My phone is out of battery. | Số điện thoại của em là gì? = What's your phone number?
+máy tính | computer, calculator | sunlit-desk | Máy tính của em hỏng rồi. = My computer is broken. | Anh làm việc với máy tính cả ngày. = I work on a computer all day.
+sách | book | cyanotype-glasses | Em thích đọc sách. = I like reading books. | Sách này của ai? = Whose book is this?
+bút | pen | cyanotype-letter | Cho anh mượn cái bút. = Lend me a pen. | Bút này hết mực rồi. = This pen has run out of ink.
+giấy | paper | cyanotype-letter | Em có tờ giấy nào không? = Do you have a piece of paper? | Cho thêm giấy ăn nhé. = More napkins, please.
+kính | glasses, glass | cyanotype-glasses | Anh để kính ở đâu rồi? = Where did I leave my glasses? | Em đeo kính đẹp đấy. = Glasses suit you.
+đồng hồ | clock, watch | cyanotype-clock | Đồng hồ này chạy nhanh năm phút. = This clock is five minutes fast. | Bố tặng anh cái đồng hồ. = Dad gave me a watch.
+áo | shirt, top | cyanotype-shirt | Áo này đẹp quá! = This shirt is so nice! | Em mua áo dài ở đâu? = Where did you buy your áo dài?
+quần | trousers | cyanotype-shirt | Quần này hơi dài. = These trousers are a bit long. | Anh cần mua quần mới. = I need to buy new trousers.
+giày | shoes | ink-path | Bỏ giày ở ngoài nhé. = Leave your shoes outside. | Đôi giày này rất êm. = These shoes are very comfortable.
+mũ | hat, helmet (North) | watercolour-market | Nhớ đội mũ bảo hiểm. = Remember to wear a helmet. | Trời nắng, đội mũ vào. = It's sunny, put your hat on.
+ô | umbrella (North) | ink-rain | Em có mang ô không? = Did you bring an umbrella? | Cho anh mượn cái ô. = Lend me an umbrella.
+túi | bag, pocket | watercolour-market | Cho em xin cái túi. = May I have a bag? | Điện thoại ở trong túi anh. = The phone is in my pocket.
+ví | wallet | cyanotype-coins | Anh để quên ví ở nhà. = I left my wallet at home. | Ví em màu đen. = My wallet is black.
+cốc | cup, glass (North) | watercolour-coffee | Cho em xin cái cốc. = May I have a glass? | Uống cốc trà nóng đi. = Drink a cup of hot tea.
+bát | bowl (North) | watercolour-pho | Cho anh một bát phở. = One bowl of phở, please. | Ai rửa bát hôm nay? = Who's washing the dishes today?
+đũa | chopsticks | cyanotype-cutlery | Anh dùng đũa giỏi thế! = You're so good with chopsticks! | Thiếu một đôi đũa. = We're one pair of chopsticks short.
+quà | present, gift | jiangnan-lantern | Anh có quà cho em. = I have a present for you. | Mua quà gì cho mẹ bây giờ? = What present should I buy for Mum?
+ảnh | photo | cyanotype-butterfly | Chụp ảnh cho anh với. = Take a photo of me. | Ảnh này đẹp quá! = This photo is so beautiful!
+đồ | stuff, things | cyanotype-key | Em mang nhiều đồ thế! = You're carrying so much stuff! | Anh đi mua đồ đây. = I'm off to do some shopping.
+
+# Places and travel
+đường phố | street | jiangnan-lantern | Đường phố hôm nay vắng quá. = The streets are so quiet today. | Em thích ăn đồ ăn đường phố. = I like street food.
+phố | street, town | jiangnan-lantern | Nhà anh ở phố nào? = Which street do you live on? | Tối nay mình ra phố chơi. = Let's go into town tonight.
+thành phố | city | jiangnan-lantern | Đà Nẵng là thành phố đẹp. = Da Nang is a beautiful city. | Anh thích sống ở thành phố. = I like living in the city.
+quê | hometown, countryside | watercolour-sunrise | Quê em ở đâu? = Where is your hometown? | Tết này anh về quê. = I'm going to my hometown this Tết.
+chợ | market | watercolour-market | Bà đi chợ từ sớm. = Grandma went to the market early. | Chợ Hàn ở gần đây. = Hàn Market is near here.
+trường | school | sunlit-desk | Con đi học ở trường nào? = Which school do you go to? | Trường em ở gần sông. = My school is near the river.
+bệnh viện | hospital | cyanotype-medicine | Bệnh viện gần nhất ở đâu? = Where is the nearest hospital? | Bà đang nằm bệnh viện. = Grandma is in hospital.
+ngân hàng | bank (money) | cyanotype-coins | Ngân hàng mở cửa lúc tám giờ. = The bank opens at eight. | Anh phải ra ngân hàng. = I have to go to the bank.
+khách sạn | hotel | sunlit-window | Khách sạn này gần biển. = This hotel is near the beach. | Anh đặt khách sạn chưa? = Have you booked a hotel?
+sân bay | airport | ink-birds | Anh ra sân bay đón em. = I'll pick you up at the airport. | Từ đây đến sân bay bao xa? = How far is it from here to the airport?
+văn phòng | office | sunlit-desk | Văn phòng anh ở tầng năm. = My office is on the fifth floor. | Hôm nay em không đến văn phòng. = I'm not going to the office today.
+chùa | pagoda | ink-path | Mẹ hay đi chùa. = Mum often goes to the pagoda. | Chùa Linh Ứng ở trên núi. = Linh Ứng Pagoda is on the mountain.
+cầu | bridge | jiangnan-bridge | Cầu Rồng phun lửa tối thứ bảy. = The Dragon Bridge breathes fire on Saturday nights. | Đi qua cầu là đến. = It's just across the bridge.
+xe | vehicle | cyanotype-bicycle | Xe anh để ở đâu? = Where did you park? | Đường nhiều xe quá. = There's so much traffic.
+xe máy | motorbike | cyanotype-bicycle | Anh đi làm bằng xe máy. = I go to work by motorbike. | Thuê xe máy bao nhiêu một ngày? = How much is it to rent a motorbike per day?
+xe đạp | bicycle | cyanotype-bicycle | Em đi xe đạp đến trường. = I cycle to school. | Chiếc xe đạp này cũ rồi. = This bicycle is old.
+ô tô | car | cyanotype-compass | Nhà em không có ô tô. = My family doesn't have a car. | Đi ô tô mất hai tiếng. = It takes two hours by car.
+máy bay | aeroplane | sunlit-sky | Vé máy bay đắt quá. = Plane tickets are so expensive. | Máy bay đến muộn một tiếng. = The plane is an hour late.
+tàu | train, ship | ink-boat | Tàu chạy lúc chín giờ. = The train leaves at nine. | Anh thích đi tàu đến Huế. = I like taking the train to Huế.
+thuyền | boat | ink-boat | Mình đi thuyền trên sông nhé. = Let's take a boat on the river. | Thuyền về rồi, nhiều cá lắm! = The boats are back with lots of fish!
+vé | ticket | cyanotype-letter | Cho anh hai vé. = Two tickets, please. | Em mua vé chưa? = Have you bought the tickets?
+bản đồ | map | cyanotype-compass | Em xem bản đồ đi. = Look at the map. | Bản đồ này cũ rồi. = This map is out of date.
+địa chỉ | address | cyanotype-letter | Địa chỉ nhà em là gì? = What's your address? | Anh đến đúng địa chỉ rồi. = You've come to the right address.
+du lịch | travel, tourism | cyanotype-compass | Anh thích đi du lịch. = I like travelling. | Mùa hè nhiều khách du lịch lắm. = There are lots of tourists in summer.
+bên trái | on the left | cyanotype-compass | Quán ở bên trái. = The café is on the left. | Nhà anh ở bên trái ngân hàng. = My house is to the left of the bank.
+bên phải | on the right | cyanotype-compass | Đi thẳng, chợ ở bên phải. = Go straight, the market is on the right. | Đỗ xe bên phải nhé. = Park on the right.
+thẳng | straight | ink-bamboo | Cứ đi thẳng là đến. = Just keep going straight. | Ngồi thẳng lưng lên! = Sit up straight!
+gần | near | jiangnan-gate | Chợ có gần đây không? = Is the market near here? | Nhà em gần biển lắm. = My house is very near the beach.
+xa | far | ink-mountain | Từ đây đến đó có xa không? = Is it far from here? | Anh đang ở xa nhà. = I'm far from home.
+trong | in, inside | jiangnan-gate | Trong nhà mát hơn. = It's cooler inside. | Trong tủ lạnh có gì? = What's in the fridge?
+ngoài | outside | jiangnan-gate | Ngoài trời đang mưa. = It's raining outside. | Mình ngồi ngoài nhé. = Let's sit outside.
+trên | on, above | ink-mountain | Mèo ngủ trên giường. = The cat sleeps on the bed. | Trên trời nhiều sao quá. = There are so many stars in the sky.
+dưới | under, below | sunlit-stream | Dép ở dưới bàn. = The sandals are under the table. | Mình ngồi dưới gốc cây nhé. = Let's sit under the tree.
+trước | before, in front of | jiangnan-gate | Em đi trước đi. = You go first. | Trước nhà có cây xoài. = There's a mango tree in front of the house.
+sau | after, behind | jiangnan-gate | Hẹn em tuần sau. = See you next week. | Sau nhà có vườn. = There's a garden behind the house.
+giữa | between, middle | jiangnan-lotus | Nhà em ở giữa hai quán cà phê. = My house is between two cafés. | Giữa hồ có hoa sen. = There are lotuses in the middle of the lake.
+đây | here, this | cyanotype-compass | Đây là nhà anh. = This is my house. | Lại đây em. = Come here.
+đâu | where | cyanotype-compass | Em đi đâu đấy? = Where are you going? | Chợ ở đâu ạ? = Where is the market?
+
+# Nature and weather
+biển | sea, beach | watercolour-sea | Biển Mỹ Khê đẹp lắm. = Mỹ Khê beach is very beautiful. | Chiều nay mình đi biển nhé. = Let's go to the beach this afternoon.
+sông | river | ink-boat | Buổi tối, đi dạo bên sông Hàn rất vui. = In the evening, a walk by the Hàn River is lovely. | Sông này sâu lắm. = This river is very deep.
+núi | mountain | ink-mountain | Núi Bà Nà rất cao. = Bà Nà mountain is very high. | Trên núi lạnh hơn. = It's colder in the mountains.
+hồ | lake | jiangnan-lotus | Sáng nào ông cũng đi bộ quanh hồ. = Grandpa walks around the lake every morning. | Hồ này có nhiều sen. = This lake has lots of lotus.
+cây | tree, plant | ink-pine | Cây này cao quá. = This tree is so tall. | Em nhớ tưới cây nhé. = Remember to water the plants.
+hoa | flower | watercolour-flowers | Anh mua hoa tặng mẹ. = I bought flowers for Mum. | Hoa này tên là gì? = What's this flower called?
+lá | leaf | cyanotype-fern | Mùa này lá vàng rất đẹp. = The yellow leaves are beautiful this season. | Bánh gói trong lá chuối. = The cake is wrapped in banana leaf.
+rừng | forest | cyanotype-fern | Trong rừng có nhiều chim. = There are many birds in the forest. | Đừng đi vào rừng một mình. = Don't go into the forest alone.
+trời | sky, weather | sunlit-sky | Hôm nay trời đẹp quá! = The weather is so nice today! | Trời sắp mưa rồi. = It's about to rain.
+mặt trời | sun | watercolour-sunrise | Mặt trời mọc lúc năm giờ rưỡi. = The sun rises at half past five. | Mình dậy sớm xem mặt trời mọc nhé. = Let's get up early to watch the sunrise.
+trăng | moon | ink-boat | Đêm nay trăng sáng quá. = The moon is so bright tonight. | Trung thu mình đi ngắm trăng. = We'll go moon-gazing at Mid-Autumn.
+sao | star, why | ink-boat | Tối nay nhiều sao lắm. = There are lots of stars tonight. | Sao em buồn thế? = Why are you so sad?
+mây | cloud | sunlit-sky | Trời nhiều mây, chắc sắp mưa. = It's cloudy, it'll probably rain. | Mây trắng trôi trên núi. = White clouds drift over the mountain.
+mưa | rain, to rain | ink-rain | Trời đang mưa to. = It's raining heavily. | Mùa mưa ở Huế rất dài. = The rainy season in Huế is very long.
+nắng | sunny, sunshine | sunlit-sky | Hôm nay nắng quá! = It's so sunny today! | Đừng đứng ngoài nắng lâu. = Don't stand in the sun for long.
+gió | wind | watercolour-kite | Gió mát quá! = The breeze is so nice and cool! | Hôm nay gió to, đi thả diều đi. = It's windy today, let's fly a kite.
+bão | typhoon, storm | ink-rain | Bão sắp vào Đà Nẵng. = A typhoon is about to hit Da Nang. | Có bão nên máy bay không bay. = There's a storm, so the planes aren't flying.
+nóng | hot | sunlit-sky | Hôm nay nóng quá! = It's so hot today! | Cẩn thận, canh còn nóng đấy. = Careful, the soup is still hot.
+lạnh | cold | ink-rain | Mùa đông Hà Nội lạnh lắm. = Hanoi winters are very cold. | Em có lạnh không? = Are you cold?
+mát | cool | sunlit-stream | Buổi tối trời mát hơn. = It's cooler in the evening. | Phòng này mát quá. = This room is nice and cool.
+mùa | season | cyanotype-fern | Em thích mùa nào nhất? = Which season do you like most? | Bây giờ là mùa xoài. = It's mango season now.
+mùa hè | summer | sunlit-sky | Mùa hè ở đây rất nóng. = Summer here is very hot. | Mùa hè này em đi đâu? = Where are you going this summer?
+mùa xuân | spring (season) | jiangnan-lantern | Mùa xuân hoa nở khắp nơi. = In spring, flowers bloom everywhere. | Tết là vào mùa xuân. = Tết is in spring.
+chó | dog | watercolour-kite | Nhà em nuôi một con chó. = We have a dog. | Con chó này hiền lắm. = This dog is very gentle.
+mèo | cat | sunlit-window | Con mèo đang ngủ. = The cat is sleeping. | Em thích mèo hơn chó. = I like cats more than dogs.
+chim | bird | ink-birds | Sáng nào anh cũng nghe chim hót. = I hear birds singing every morning. | Có hai con chim trên cây. = There are two birds in the tree.
+bướm | butterfly | cyanotype-butterfly | Trong vườn có nhiều bướm. = There are many butterflies in the garden. | Con bướm đậu trên hoa. = The butterfly landed on a flower.
+
+# Time
+thời gian | time | cyanotype-clock | Anh không có thời gian. = I don't have time. | Thời gian trôi nhanh quá. = Time flies.
+giờ | hour, o'clock | cyanotype-clock | Bây giờ là mấy giờ? = What time is it now? | Tám giờ anh đi làm. = I go to work at eight.
+phút | minute | cyanotype-clock | Đợi anh năm phút. = Wait five minutes for me. | Còn mười phút nữa thôi. = Just ten more minutes.
+ngày | day | watercolour-sunrise | Một ngày em ngủ mấy tiếng? = How many hours a day do you sleep? | Chúc em một ngày vui vẻ! = Have a nice day!
+hôm nay | today | watercolour-sunrise | Hôm nay là thứ mấy? = What day is it today? | Hôm nay anh bận quá. = I'm so busy today.
+ngày mai | tomorrow | watercolour-sunrise | Ngày mai em có rảnh không? = Are you free tomorrow? | Ngày mai trời có mưa không? = Will it rain tomorrow?
+hôm qua | yesterday | sunlit-evening | Hôm qua em đi đâu? = Where did you go yesterday? | Hôm qua anh ngủ muộn. = I went to bed late yesterday.
+tuần | week | cyanotype-clock | Tuần này anh bận. = I'm busy this week. | Em học ba buổi một tuần. = I have three classes a week.
+tháng | month | ink-boat | Tháng sau em về quê. = I'm going to my hometown next month. | Bây giờ là tháng mấy? = What month is it?
+năm | year, five | ink-pine | Năm nay em bao nhiêu tuổi? = How old are you this year? | Chúc mừng năm mới! = Happy New Year!
+buổi sáng | morning | watercolour-sunrise | Buổi sáng anh hay uống cà phê. = I usually drink coffee in the morning. | Buổi sáng ở đây rất yên tĩnh. = Mornings here are very quiet.
+buổi trưa | noon, midday | sunlit-window | Buổi trưa mọi người hay ngủ một chút. = At midday people often take a nap. | Buổi trưa em ăn ở đâu? = Where do you eat at lunchtime?
+buổi chiều | afternoon | sunlit-evening | Buổi chiều em có học không? = Do you have class in the afternoon? | Buổi chiều anh đi bơi. = I go swimming in the afternoon.
+buổi tối | evening | sunlit-evening | Buổi tối em thường làm gì? = What do you usually do in the evening? | Buổi tối phố rất đông. = The street is very busy in the evening.
+đêm | night | ink-boat | Đêm qua mưa to quá. = It rained so hard last night. | Anh ở hai đêm. = I'm staying two nights.
+bây giờ | now | cyanotype-clock | Bây giờ em rảnh không? = Are you free now? | Bây giờ mình đi đâu? = Where shall we go now?
+sớm | early, soon | watercolour-sunrise | Mai anh phải dậy sớm. = I have to get up early tomorrow. | Em đến sớm thế! = You're so early!
+muộn | late (North) | cyanotype-clock | Xin lỗi, em đến muộn. = Sorry, I'm late. | Muộn rồi, đi ngủ thôi. = It's late, let's go to bed.
+lâu | long (time) | ink-pine | Lâu rồi không gặp! = Long time no see! | Em ở đây lâu chưa? = Have you been here long?
+luôn | always, right away | ink-pine | Anh luôn nhớ em. = I always miss you. | Mình đi luôn nhé! = Let's go right now!
+thường | usually | cyanotype-clock | Anh thường dậy lúc sáu giờ. = I usually get up at six. | Em thường ăn trưa ở đâu? = Where do you usually have lunch?
+thỉnh thoảng | sometimes | cyanotype-dandelion | Thỉnh thoảng anh mới uống bia. = I only drink beer sometimes. | Thỉnh thoảng em về thăm bà. = I visit Grandma from time to time.
+đã | already (past) | ink-boat | Anh đã ăn rồi. = I've already eaten. | Em đã đến Huế chưa? = Have you been to Huế yet?
+đang | in the middle of doing | sunlit-desk | Em đang nấu cơm. = I'm cooking. | Anh đang trên đường đến. = I'm on my way.
+sẽ | will | cyanotype-dandelion | Anh sẽ gọi cho em. = I'll call you. | Năm sau em sẽ đi Anh. = Next year I'll go to the UK.
+sắp | about to, soon | ink-rain | Trời sắp mưa. = It's about to rain. | Em sắp về đến nhà rồi. = I'm nearly home.
+vừa | just (a moment ago) | cyanotype-clock | Anh vừa ăn xong. = I've just finished eating. | Em vừa về đến nhà. = I've just got home.
+mới | new, only just | cyanotype-butterfly | Em mua điện thoại mới à? = Did you buy a new phone? | Anh mới đến Việt Nam. = I've only just arrived in Vietnam.
+rồi | already, then | ink-circle | Em ăn rồi. = I've already eaten. | Ăn xong rồi mình đi chơi. = We'll eat, then go out.
+chưa | not yet | ink-circle | Anh chưa hiểu. = I don't understand yet. | Em có chồng chưa? = Are you married yet?
+ngày xưa | long ago, in the old days | ink-pine | Ngày xưa ở đây là rừng. = In the old days, this was forest. | Ngày xưa ông em là lính. = Long ago, my grandfather was a soldier.
+tương lai | future | cyanotype-dandelion | Tương lai em muốn làm gì? = What do you want to do in the future? | Không ai biết trước tương lai. = Nobody knows the future.
+
+# Numbers and money
+một | one | ink-circle | Cho anh một ly nước cam. = One orange juice, please. | Nhà em chỉ có một phòng ngủ. = My house has only one bedroom.
+hai | two | ink-birds | Cho em hai cái. = Two of these, please. | Hai người đi cùng nhau. = The two of them go together.
+ba | three, dad (South) | watercolour-market | Nhà em có ba người. = There are three people in my family. | Ba giờ chiều mình gặp nhé. = Let's meet at three in the afternoon.
+mười | ten | cyanotype-coins | Mười phút nữa anh đến. = I'll be there in ten minutes. | Em có mười ngày nghỉ. = I have ten days off.
+trăm | hundred | cyanotype-coins | Cái này hai trăm nghìn. = This is two hundred thousand. | Cả làng có mấy trăm người. = The whole village has a few hundred people.
+nghìn | thousand (North) | cyanotype-coins | Ba mươi nghìn một ly cà phê. = Thirty thousand for a coffee. | Em còn năm mươi nghìn. = I have fifty thousand left.
+triệu | million | cyanotype-coins | Tiền nhà năm triệu một tháng. = The rent is five million a month. | Xe này bao nhiêu triệu? = How many million is this bike?
+tiền | money | cyanotype-coins | Cái này bao nhiêu tiền? = How much is this? | Anh hết tiền rồi. = I've run out of money.
+bao nhiêu | how much, how many | cyanotype-coins | Bao nhiêu một cân hả cô? = How much per kilo? | Em bao nhiêu tuổi rồi? = How old are you?
+mấy | how many (small number) | cyanotype-coins | Em có mấy anh chị em? = How many siblings do you have? | Mấy giờ mình đi? = What time are we going?
+giá | price | cyanotype-coins | Giá này đắt quá. = This price is too high. | Giá vé là bao nhiêu? = What's the ticket price?
+đắt | expensive (North) | cyanotype-coins | Đắt quá, bớt đi cô! = Too expensive, please lower it! | Nhà ở đây rất đắt. = Houses here are very expensive.
+rẻ | cheap | watercolour-market | Hoa quả ở chợ rẻ hơn. = Fruit is cheaper at the market. | Phòng này vừa rẻ vừa đẹp. = This room is both cheap and nice.
+số | number | cyanotype-phone | Nhà anh số mấy? = What number is your house? | Cho anh số của em nhé. = Give me your number.
+nhiều | a lot, many | watercolour-market | Hôm nay có nhiều việc quá. = There's so much work today. | Cảm ơn em nhiều! = Thanks a lot!
+ít | a little, few | cyanotype-fern | Cho em ít đường thôi. = Just a little sugar, please. | Ở đây ít người lắm. = There are very few people here.
+hơn | more than | ink-mountain | Hôm nay nóng hơn hôm qua. = Today is hotter than yesterday. | Em thích cái này hơn. = I like this one more.
+nhất | most, first | ink-mountain | Ai cao nhất nhà? = Who is the tallest in the family? | Món nào ngon nhất ở đây? = Which dish is the best here?
+tất cả | all, everything | ink-circle | Tất cả bao nhiêu tiền? = How much is it altogether? | Tất cả mọi người đều vui. = Everyone is happy.
+mỗi | each, every | watercolour-sunrise | Mỗi ngày anh học năm từ. = I learn five words every day. | Mỗi người một món nhé. = One dish each.
+nửa | half | watercolour-fruit | Chia cho em một nửa. = Share half with me. | Nửa tiếng nữa anh về. = I'll be home in half an hour.
+lần | time (occasion) | cyanotype-clock | Em nói lại một lần nữa đi. = Say it one more time. | Đây là lần đầu anh đến đây. = This is my first time here.
+hết | used up, all gone | ink-circle | Hết phở rồi anh ạ. = We've run out of phở. | Anh hết pin rồi. = I'm out of battery.
+còn | still, to have left | cyanotype-dandelion | Quán còn mở cửa không? = Is the place still open? | Em còn đói không? = Are you still hungry?
+
+# Describing
+tốt | good | jiangnan-lotus | Sức khoẻ của bà rất tốt. = Grandma's health is very good. | Cái này tốt hơn. = This one is better.
+xấu | bad, ugly | ink-rain | Hôm nay thời tiết xấu quá. = The weather is so bad today. | Chữ anh xấu lắm. = My handwriting is awful.
+đẹp | beautiful | watercolour-flowers | Em đẹp quá! = You're so beautiful! | Việt Nam có nhiều cảnh đẹp. = Vietnam has many beautiful places.
+hay | good, interesting, often | watercolour-kite | Phim này hay lắm. = This film is really good. | Em hay đi biển không? = Do you often go to the beach?
+to | big (North) | ink-mountain | Con chó này to quá! = This dog is so big! | Em nói to lên một chút. = Speak up a little.
+lớn | big, grown-up | ink-mountain | Đà Nẵng là thành phố lớn. = Da Nang is a big city. | Con anh lớn rồi. = My child is grown up now.
+nhỏ | small | cyanotype-fern | Nhà em nhỏ thôi. = My house is just small. | Cho anh ly nhỏ. = A small glass, please.
+cao | tall, high | ink-mountain | Em cao bao nhiêu? = How tall are you? | Toà nhà này cao quá. = This building is so tall.
+thấp | low, short | cyanotype-fern | Cái ghế này hơi thấp. = This chair is a bit low. | Anh thấp hơn em trai anh. = I'm shorter than my younger brother.
+dài | long | ink-path | Tóc em dài quá. = Your hair is so long. | Đường này dài lắm. = This road is very long.
+ngắn | short (length) | ink-bamboo | Em thích để tóc ngắn. = I like having short hair. | Kỳ nghỉ này ngắn quá. = This holiday is too short.
+cũ | old (things) | cyanotype-key | Xe anh cũ rồi. = My motorbike is old. | Em thích nhà cũ hơn. = I prefer the old house.
+già | old (people) | ink-pine | Ông em già rồi nhưng vẫn khoẻ. = My grandfather is old but still well. | Cây này già lắm rồi. = This tree is very old.
+trẻ | young | ink-bamboo | Chị trông trẻ quá! = You look so young! | Hồi trẻ bố hay đi câu cá. = When he was young, Dad often went fishing.
+nhanh | fast | cyanotype-bicycle | Em nói nhanh quá, anh không hiểu. = You speak too fast, I don't understand. | Nhanh lên, muộn rồi! = Hurry up, it's late!
+chậm | slow | ink-boat | Nói chậm thôi nhé. = Speak slowly, please. | Mạng hôm nay chậm quá. = The internet is so slow today.
+dễ | easy | watercolour-kite | Món này dễ nấu lắm. = This dish is very easy to cook. | Tiếng Việt không dễ. = Vietnamese isn't easy.
+khó | difficult | ink-mountain | Tiếng Việt khó quá! = Vietnamese is so hard! | Bài này không khó đâu. = This exercise isn't hard at all.
+đúng | correct, right | cyanotype-compass | Đúng rồi! = That's right! | Anh nói thế có đúng không? = Is it correct to say that?
+sai | wrong | cyanotype-compass | Anh viết sai rồi. = I wrote it wrong. | Mình đi sai đường rồi. = We've gone the wrong way.
+đông | crowded, winter | watercolour-market | Chủ nhật chợ đông lắm. = The market is very crowded on Sundays. | Quán này lúc nào cũng đông. = This place is always busy.
+yên tĩnh | quiet, peaceful | jiangnan-lotus | Chỗ này yên tĩnh quá. = It's so quiet here. | Em thích quán nào yên tĩnh. = I like somewhere quiet.
+ồn | noisy | jiangnan-lantern | Ngoài đường ồn quá. = It's so noisy on the street. | Nhà hàng xóm ồn cả đêm. = The neighbours were noisy all night.
+sạch | clean | sunlit-stream | Phòng này sạch quá. = This room is so clean. | Nước này có sạch không? = Is this water clean?
+bẩn | dirty (North) | cyanotype-shirt | Tay con bẩn rồi, đi rửa đi. = Your hands are dirty, go and wash them. | Giày anh bẩn quá. = My shoes are so dirty.
+mạnh | strong | ink-bamboo | Gió hôm nay mạnh lắm. = The wind is very strong today. | Cà phê này hơi mạnh. = This coffee is a bit strong.
+yếu | weak | cyanotype-medicine | Bà còn yếu lắm. = Grandma is still very weak. | Tiếng Anh của em hơi yếu. = My English is a bit weak.
+nặng | heavy | cyanotype-key | Túi này nặng quá! = This bag is so heavy! | Em nặng bao nhiêu cân? = How many kilos do you weigh?
+nhẹ | light (weight), gentle | cyanotype-butterfly | Cái xe đạp này rất nhẹ. = This bicycle is very light. | Đóng cửa nhẹ thôi. = Close the door gently.
+sáng | bright, morning | sunlit-window | Phòng này sáng và đẹp. = This room is bright and nice. | Sáng nay em ăn gì? = What did you eat this morning?
+tối | dark, evening | jiangnan-lantern | Trời tối rồi, về thôi. = It's dark, let's go home. | Tối nay em rảnh không? = Are you free tonight?
+giống | similar, the same | cyanotype-butterfly | Em giống mẹ lắm. = You look a lot like your mum. | Hai cái này giống nhau. = These two are the same.
+khác | different, other | cyanotype-butterfly | Có màu khác không ạ? = Do you have another colour? | Tiếng Huế khác tiếng Hà Nội. = Huế speech is different from Hanoi speech.
+quan trọng | important | cyanotype-key | Việc này rất quan trọng. = This is very important. | Gia đình là quan trọng nhất. = Family is the most important thing.
+nổi tiếng | famous | jiangnan-lantern | Quán này nổi tiếng lắm. = This place is very famous. | Hội An nổi tiếng vì đèn lồng. = Hội An is famous for its lanterns.
+giàu | rich | cyanotype-coins | Nhà anh ấy giàu lắm. = His family is very rich. | Anh không giàu nhưng vui. = I'm not rich but I'm happy.
+nghèo | poor | cyanotype-coins | Ngày xưa nhà em nghèo lắm. = My family was very poor in the past. | Cô ấy hay giúp người nghèo. = She often helps poor people.
+giỏi | good at, skilled | sunlit-desk | Anh nói tiếng Việt giỏi quá! = You speak Vietnamese so well! | Em bơi giỏi lắm. = You're a very good swimmer.
+màu | colour | cyanotype-butterfly | Em thích màu gì? = What colour do you like? | Áo này có mấy màu? = How many colours does this shirt come in?
+đỏ | red | jiangnan-lantern | Đèn đỏ rồi, dừng lại! = The light is red, stop! | Tết mọi người thích mặc đồ đỏ. = At Tết people like to wear red.
+xanh | blue, green | sunlit-stream | Biển hôm nay xanh quá. = The sea is so blue today. | Em thích áo màu xanh kia. = I like that blue shirt.
+vàng | yellow, gold | watercolour-fruit | Mẹ mặc áo dài màu vàng. = Mum is wearing a yellow áo dài. | Giá vàng hôm nay bao nhiêu? = What's the price of gold today?
+trắng | white | sunlit-sky | Cô dâu mặc váy trắng. = The bride is wearing a white dress. | Nhà em sơn màu trắng. = My house is painted white.
+đen | black | watercolour-coffee | Cho anh một cà phê đen đá. = One iced black coffee, please. | Con mèo đen kia của ai? = Whose is that black cat?
+hồng | pink, rose | jiangnan-lotus | Em gái anh thích màu hồng. = My little sister likes pink. | Anh tặng em hoa hồng. = I'll give you roses.
+
+# Feelings and body
+vui | happy, fun | watercolour-kite | Hôm nay anh vui quá! = I'm so happy today! | Đi chơi với em rất vui. = It's fun going out with you.
+buồn | sad | ink-rain | Sao em buồn thế? = Why are you so sad? | Phim này buồn quá. = This film is so sad.
+mệt | tired | sunlit-window | Hôm nay em mệt quá. = I'm so tired today. | Anh có mệt không? = Are you tired?
+khoẻ | well, strong (health) | ink-bamboo | Em có khoẻ không? = How are you? | Dạo này bố mẹ anh vẫn khoẻ. = My parents are still well these days.
+ốm | ill (North), thin (South) | cyanotype-medicine | Hôm nay em ốm, em xin nghỉ. = I'm ill today, I'd like the day off. | Con anh bị ốm hai ngày rồi. = My child has been ill for two days.
+đau | to hurt, painful | cyanotype-medicine | Em đau ở đâu? = Where does it hurt? | Anh đau đầu quá. = I have a terrible headache.
+bận | busy | cyanotype-clock | Tuần này anh bận lắm. = I'm very busy this week. | Em có bận không? = Are you busy?
+rảnh | free (not busy) | sunlit-window | Tối nay em rảnh không? = Are you free tonight? | Khi nào rảnh thì gọi anh. = Call me when you're free.
+hạnh phúc | happy, happiness | watercolour-flowers | Chúc hai bạn hạnh phúc! = Wishing you both happiness! | Gia đình em rất hạnh phúc. = My family is very happy.
+ngạc nhiên | surprised | cyanotype-butterfly | Anh ngạc nhiên quá! = I'm so surprised! | Mẹ rất ngạc nhiên khi thấy quà. = Mum was very surprised to see the present.
+đầu | head, first | cyanotype-medicine | Em bị đau đầu. = I have a headache. | Đây là ngày đầu anh đi làm. = This is my first day at work.
+mắt | eye | cyanotype-glasses | Mắt em đẹp lắm. = Your eyes are very beautiful. | Nhắm mắt lại đi. = Close your eyes.
+tay | hand, arm | cyanotype-letter | Em rửa tay rồi. = I've washed my hands. | Hai người nắm tay nhau. = The two of them are holding hands.
+chân | leg, foot | ink-path | Đi bộ nhiều, đau chân quá. = My legs hurt from so much walking. | Anh bị đau chân trái. = My left leg hurts.
+tóc | hair | watercolour-flowers | Em mới cắt tóc à? = Have you just had a haircut? | Tóc bà bạc hết rồi. = Grandma's hair has all gone grey.
+mặt | face | watercolour-sunrise | Em đi rửa mặt đi. = Go and wash your face. | Sao mặt anh đỏ thế? = Why is your face so red?
+miệng | mouth | cyanotype-medicine | Há miệng ra nào. = Open your mouth. | Ăn xong nhớ lau miệng. = Wipe your mouth when you've finished eating.
+bụng | stomach, belly | cyanotype-medicine | Em đau bụng từ sáng. = My stomach has hurt since this morning. | Bụng anh đang kêu, đói quá! = My stomach is rumbling, I'm so hungry!
+tim | heart | watercolour-flowers | Tim em đập nhanh quá. = My heart is beating so fast. | Tập thể dục rất tốt cho tim. = Exercise is very good for the heart.
+sức khoẻ | health | ink-bamboo | Sức khoẻ là quan trọng nhất. = Health is the most important thing. | Chúc ông bà nhiều sức khoẻ! = Wishing you good health, Grandma and Grandpa!
+thuốc | medicine | cyanotype-medicine | Em uống thuốc chưa? = Have you taken your medicine? | Hiệu thuốc ở đâu ạ? = Where is the pharmacy?
+
+# Work, study, life
+việc | work, matter | sunlit-desk | Hôm nay anh nhiều việc lắm. = I have a lot of work today. | Có việc gì thế? = What's the matter?
+công việc | job, work | sunlit-desk | Công việc của em thế nào? = How is your job? | Anh thích công việc này. = I like this job.
+công ty | company | sunlit-desk | Công ty anh ở trung tâm. = My company is in the centre. | Em làm cho công ty nào? = Which company do you work for?
+tiếng Việt | Vietnamese (language) | sunlit-desk | Anh học tiếng Việt được một năm rồi. = I've been learning Vietnamese for a year. | Cái này tiếng Việt là gì? = What is this in Vietnamese?
+tiếng Anh | English (language) | cyanotype-letter | Em nói tiếng Anh tốt lắm. = You speak English very well. | Có ai nói được tiếng Anh không? = Does anyone speak English?
+từ | word, from | cyanotype-letter | Từ này đọc thế nào? = How do you pronounce this word? | Anh đến từ nước Anh. = I'm from the UK.
+câu | sentence | cyanotype-letter | Anh không hiểu câu này. = I don't understand this sentence. | Em đọc lại câu đó đi. = Read that sentence again.
+lớp | class | sunlit-desk | Lớp em bắt đầu lúc bảy giờ. = My class starts at seven. | Lớp này có mấy người? = How many people are in this class?
+bài | lesson, exercise | sunlit-desk | Em làm bài xong chưa? = Have you finished your exercise? | Hôm nay mình học bài mới. = Today we're learning a new lesson.
+câu hỏi | question | cyanotype-letter | Em có câu hỏi không? = Do you have a question? | Câu hỏi này khó quá. = This question is so hard.
+tin nhắn | text message | cyanotype-phone | Anh thấy tin nhắn của em rồi. = I've seen your message. | Sao em không đọc tin nhắn? = Why don't you read the messages?
+phim | film | cyanotype-glasses | Em xem phim này chưa? = Have you seen this film? | Cuối tuần mình đi xem phim nhé. = Let's go to the cinema this weekend.
+nhạc | music | ink-birds | Em thích nghe nhạc gì? = What music do you like? | Nhạc ở quán này to quá. = The music in this place is too loud.
+bóng đá | football | watercolour-kite | Tối nay có bóng đá đấy. = There's football on tonight. | Người Việt rất thích bóng đá. = Vietnamese people love football.
+chuyện | story, matter | ink-birds | Có chuyện gì thế? = What's going on? | Hai bà ngồi nói chuyện cả buổi sáng. = The two old ladies sat chatting all morning.
+cuộc sống | life | jiangnan-bridge | Cuộc sống ở đây rất thoải mái. = Life here is very comfortable. | Cuộc sống không dễ đâu. = Life isn't easy.
+Tết | Lunar New Year | jiangnan-lantern | Tết này em có về quê không? = Are you going home this Tết? | Tết ở Việt Nam vui lắm. = Tết in Vietnam is great fun.
+sinh nhật | birthday | jiangnan-lantern | Chúc mừng sinh nhật em! = Happy birthday! | Sinh nhật anh là ngày nào? = When is your birthday?
+đám cưới | wedding | watercolour-flowers | Cuối tháng anh đi đám cưới bạn. = I'm going to a friend's wedding at the end of the month. | Đám cưới có hơn hai trăm khách. = The wedding has more than two hundred guests.
+kế hoạch | plan | cyanotype-compass | Em có kế hoạch gì cho cuối tuần? = What are your plans for the weekend? | Kế hoạch của mình thay đổi rồi. = Our plans have changed.
+vấn đề | problem | ink-mountain | Không có vấn đề gì! = No problem! | Vấn đề là anh không có xe. = The problem is that I don't have a bike.
+giấc mơ | dream | cyanotype-dandelion | Đêm qua em có một giấc mơ lạ. = I had a strange dream last night. | Giấc mơ của anh là đi khắp Việt Nam. = My dream is to travel all over Vietnam.
+
+# Small words
+không | no, not | ink-circle | Anh không ăn cay được. = I can't eat spicy food. | Em có mệt không? = Are you tired?
+và | and | jiangnan-bridge | Anh và em là bạn. = You and I are friends. | Cho em một bánh mì và một cà phê. = A bánh mì and a coffee, please.
+nhưng | but | jiangnan-bridge | Nhà nhỏ nhưng đẹp. = The house is small but beautiful. | Anh muốn đi nhưng bận quá. = I want to go, but I'm too busy.
+vì | because | jiangnan-bridge | Em ở nhà vì trời mưa. = I'm staying home because it's raining. | Vì em mà anh học tiếng Việt. = I'm learning Vietnamese because of you.
+nếu | if | cyanotype-dandelion | Nếu trời đẹp thì mình đi biển. = If the weather is nice, we'll go to the beach. | Nếu cần gì thì gọi anh nhé. = Call me if you need anything.
+khi | when | cyanotype-clock | Khi nào em rảnh? = When are you free? | Khi anh đến, em đang ngủ. = When I arrived, you were sleeping.
+với | with | ink-birds | Đi chơi với anh nhé. = Come out with me. | Em sống với bố mẹ. = I live with my parents.
+của | of, belonging to | cyanotype-key | Cái này của ai? = Whose is this? | Đây là xe của anh. = This is my bike.
+cũng | also, too | ink-birds | Anh cũng thế. = Me too. | Em cũng thích cà phê. = I like coffee too.
+rất | very | ink-mountain | Hôm nay trời rất đẹp. = The weather is very nice today. | Anh rất vui được gặp mọi người. = I'm very happy to meet everyone.
+quá | too, so | sunlit-sky | Đẹp quá! = So beautiful! | Món này cay quá, em không ăn được. = This is too spicy, I can't eat it.
+lắm | very, a lot | watercolour-fruit | Ngon lắm chị ạ. = It's very tasty. | Anh không thích lắm. = I don't like it much.
+chỉ | only | ink-circle | Anh chỉ có năm phút. = I only have five minutes. | Em chỉ uống nước lọc. = I only drink plain water.
+đừng | don't | ink-circle | Đừng lo! = Don't worry! | Đừng quên gọi cho mẹ. = Don't forget to call Mum.
+hãy | please do, let's | ink-path | Hãy đợi anh ở đây. = Wait for me here. | Hãy nói với em sự thật. = Tell me the truth.
+gì | what | cyanotype-dandelion | Em muốn uống gì? = What do you want to drink? | Đây là cái gì? = What is this?
+nào | which | cyanotype-compass | Em thích cái nào? = Which one do you like? | Khi nào em đi? = When are you going?
+thế nào | how | cyanotype-compass | Hôm nay em thế nào? = How are you today? | Món này nấu thế nào? = How do you cook this dish?
+tại sao | why | cyanotype-dandelion | Tại sao em học tiếng Việt? = Why are you learning Vietnamese? | Tại sao quán đóng cửa? = Why is the place closed?
+này | this | cyanotype-key | Cái này bao nhiêu? = How much is this one? | Em ngồi bàn này nhé. = Sit at this table.
+kia | that (over there) | ink-mountain | Nhà kia đẹp quá. = That house over there is so nice. | Ai đang đứng kia? = Who's standing over there?
+đó | that, there | cyanotype-compass | Cái đó là của em. = That one is mine. | Từ đây đến đó mất bao lâu? = How long does it take to get there from here?
+hoặc | or (in statements) | jiangnan-bridge | Thứ bảy hoặc chủ nhật đều được. = Saturday or Sunday is fine. | Em gọi hoặc nhắn tin cho anh nhé. = Call or text me.
+cùng | together, with, same | ink-birds | Mình đi cùng nhau nhé. = Let's go together. | Hai anh em học cùng trường. = The two siblings go to the same school.
+nữa | more, again | watercolour-tea | Em ăn nữa không? = Do you want any more? | Cho anh một cốc nữa. = One more glass, please.
+lại | again | jiangnan-bridge | Em nói lại đi. = Say it again. | Hẹn gặp lại em! = See you again!
+vẫn | still | ink-pine | Bà vẫn khoẻ. = Grandma is still well. | Em vẫn chưa ăn à? = You still haven't eaten?
+ngay | right away | cyanotype-clock | Anh đến ngay đây. = I'm coming right away. | Em về nhà ngay nhé. = Come home right away.
+chắc | probably, sure | cyanotype-dandelion | Chắc mai trời mưa. = It'll probably rain tomorrow. | Em có chắc không? = Are you sure?
+có thể | can, maybe | cyanotype-dandelion | Em có thể giúp anh không? = Can you help me? | Có thể mai anh đến. = I might come tomorrow.
+tôi | I (neutral, formal) | ink-path | Tôi tên là John. = My name is John. | Tôi đến từ nước Anh. = I'm from the UK.
+chúng ta | we (including you) | jiangnan-bridge | Chúng ta đi thôi. = Let's go. | Chúng ta là bạn mà. = We're friends, after all.
+chúng tôi | we (not including you) | ink-birds | Chúng tôi là khách du lịch. = We are tourists. | Chúng tôi muốn gọi món. = We'd like to order.
+nó | it, he or she (child, animal) | sunlit-window | Con mèo đói, cho nó ăn đi. = The cat is hungry, feed it. | Nó đang ngủ. = It's sleeping.
+các | plural marker (all of a group) | ink-birds | Các bạn ăn gì? = What are you all eating? | Các quán ở đây đều ngon. = The places here are all good.
+những | plural marker (some) | watercolour-flowers | Những bông hoa này đẹp quá. = These flowers are so beautiful. | Anh nhớ những ngày ở Huế. = I miss the days in Huế.
+cái | general classifier (thing) | cyanotype-key | Cho em cái này. = I'll have this one. | Nhà có bốn cái ghế. = The house has four chairs.
+như | like, as | cyanotype-butterfly | Em nói tiếng Anh như người Anh. = You speak English like a Brit. | Trời nóng như lửa. = It's as hot as fire.
+thì | then, as for | jiangnan-bridge | Em mệt thì nghỉ đi. = If you're tired, then rest. | Rảnh thì gọi anh nhé. = If you're free, call me.
+thôi | only, let's, stop | ink-circle | Về nhà thôi! = Let's go home! | Anh ăn một ít thôi. = I'll just eat a little.
+vậy | so, like that | ink-circle | Vậy mai gặp nhé. = So, see you tomorrow. | Sao vậy? = Why is that?
+thật | real, really | cyanotype-glasses | Thật không? = Really? | Đẹp thật! = Truly beautiful!
+vâng | yes (polite, North) | ink-circle | Vâng, em hiểu rồi ạ. = Yes, I understand. | Vâng, cho em một cốc. = Yes, a glass for me please.
+chỗ | place, spot, seat | sunlit-window | Còn chỗ không ạ? = Are there any seats left? | Chỗ này đẹp quá. = This spot is so nice.
+nơi | place (formal) | sunlit-stream | Đây là nơi anh sinh ra. = This is the place where I was born. | Hoa nở ở khắp nơi. = Flowers are blooming everywhere.
+bằng | by means of, equal to | cyanotype-bicycle | Em đi làm bằng gì? = How do you get to work? | Bàn này làm bằng gỗ. = This table is made of wood.
+đủ | enough | watercolour-tea | Đủ rồi, cảm ơn em. = That's enough, thank you. | Anh không có đủ tiền. = I don't have enough money.
+theo | to follow, according to | ink-path | Đi theo anh. = Follow me. | Theo em thì cái nào đẹp? = In your opinion, which one is nice?
+về hưu | to retire | sunlit-evening | Bố anh về hưu rồi. = My father has retired. | Về hưu, ông thích trồng cây. = In retirement, Grandpa likes growing plants.
+con trai | son, boy | watercolour-kite | Con trai chị mấy tuổi? = How old is your son? | Con trai anh thích bóng đá. = My son likes football.
+con gái | daughter, girl | watercolour-flowers | Con gái anh đang học đại học. = My daughter is at university. | Chị ấy có hai con gái. = She has two daughters.
+giúp đỡ | to help out, support | jiangnan-bridge | Cảm ơn em đã giúp đỡ. = Thank you for your help. | Hàng xóm hay giúp đỡ nhau. = Neighbours often help each other.
+đánh răng | to brush your teeth | watercolour-sunrise | Con đánh răng chưa? = Have you brushed your teeth? | Đánh răng rồi đi ngủ nhé. = Brush your teeth, then go to bed.
+tắm | to have a shower, to bathe | sunlit-stream | Anh đi tắm đây. = I'm going for a shower. | Trời nóng, em tắm hai lần rồi. = It's hot, I've had two showers already.
+nói chuyện | to chat, to talk | ink-birds | Em nói chuyện với ai đấy? = Who are you talking to? | Anh thích nói chuyện với hàng xóm. = I like chatting with the neighbours.
+trồng | to plant, to grow | cyanotype-fern | Bà trồng rau sau nhà. = Grandma grows vegetables behind the house. | Mình trồng cây này ở đâu? = Where shall we plant this tree?
+cắt | to cut | cyanotype-cutlery | Anh muốn cắt tóc. = I'd like a haircut. | Em cắt quả xoài này nhé. = I'll cut this mango.
+bật | to turn on | jiangnan-lantern | Bật điều hoà đi em. = Turn on the air con. | Sao em không bật đèn? = Why don't you turn on the light?
+tắt | to turn off | jiangnan-lantern | Tắt đèn đi ngủ thôi. = Lights off, time for bed. | Em tắt bếp chưa? = Have you turned off the stove?
+đỗ xe | to park (North) | cyanotype-bicycle | Đỗ xe ở đâu ạ? = Where can I park? | Không được đỗ xe ở đây. = You can't park here.
+tính tiền | to work out the bill | cyanotype-coins | Em ơi, tính tiền nhé! = The bill, please! | Để chị tính tiền cho em. = Let me work out your bill.
+bớt | to reduce, to lower a price | watercolour-market | Bớt cho em một ít đi cô. = Knock a little off for me, please. | Cho anh bớt đường nhé. = Less sugar for me, please.
+thời tiết | weather | sunlit-sky | Thời tiết hôm nay thế nào? = What's the weather like today? | Thời tiết Đà Nẵng mùa này đẹp lắm. = Da Nang's weather is lovely this season.
+cuối tuần | weekend | watercolour-sea | Cuối tuần anh hay đi biển. = I usually go to the beach at the weekend. | Chúc em cuối tuần vui vẻ! = Have a nice weekend!
+chủ nhật | Sunday | watercolour-coffee | Chủ nhật em được nghỉ. = I have Sundays off. | Chủ nhật này mình đi đâu? = Where are we going this Sunday?
+thứ hai | Monday, second | cyanotype-clock | Thứ hai anh phải đi làm. = I have to work on Monday. | Đây là lần thứ hai em đến đây. = This is my second time here.
+bao giờ | when, ever | cyanotype-clock | Bao giờ em về? = When are you coming back? | Anh chưa bao giờ ăn món này. = I've never eaten this dish.
+bao lâu | how long | ink-pine | Em học tiếng Anh bao lâu rồi? = How long have you studied English? | Đi từ đây ra chợ mất bao lâu? = How long does it take to get to the market from here?
+đi bộ | to walk, to go on foot | ink-path | Đi bộ có xa không? = Is it far to walk? | Tối nào vợ chồng anh cũng đi bộ. = My wife and I go for a walk every evening.
+đi làm | to go to work | watercolour-sunrise | Mấy giờ em đi làm? = What time do you go to work? | Hôm nay anh không đi làm. = I'm not going to work today.
+điều hoà | air conditioning (North) | sunlit-window | Phòng có điều hoà không ạ? = Does the room have air con? | Điều hoà hỏng rồi em ơi. = The air con is broken.
+tủ lạnh | fridge | cyanotype-cutlery | Sữa ở trong tủ lạnh. = The milk is in the fridge. | Tủ lạnh trống rồi, đi chợ thôi. = The fridge is empty, let's go to the market.
+váy | dress, skirt | cyanotype-shirt | Váy này đẹp quá! = This dress is so pretty! | Em mặc váy màu xanh nhé. = Wear the blue dress.
+bia hơi | fresh draught beer | watercolour-sea | Chiều nay đi uống bia hơi không? = Fancy fresh beer this afternoon? | Bia hơi Hà Nội rẻ lắm. = Hanoi's fresh beer is very cheap.

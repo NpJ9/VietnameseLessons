@@ -3,9 +3,11 @@
 import { storageWorks } from './store.js';
 import { initSync } from './sync.js';
 import { applySettings, initTonePopover } from './ui.js';
+import { icon } from './icons.js';
 
 const PAGES = {
   today: { title: 'Today', load: () => import('./pages/today.js') },
+  words: { title: 'Five daily words', load: () => import('./pages/words.js'), nav: 'today' },
   lessons: { title: 'Lessons', load: () => import('./pages/lessons.js') },
   lesson: { title: 'Lesson', load: () => import('./pages/lesson.js'), nav: 'lessons' },
   test: { title: 'Module test', load: () => import('./pages/test.js'), nav: 'lessons' },
@@ -48,7 +50,9 @@ async function route() {
     const mod = await page.load();
     if (token !== current) return;
     main.replaceChildren();
-    cleanup = await mod.render(main, ...params);
+    const undo = await mod.render(main, ...params);
+    if (token !== current) return typeof undo === 'function' && undo();
+    cleanup = undo;
     // Move focus to the new page's heading so screen readers announce it
     // (not on first load, where focus should stay at the top of the page).
     if (token > 1 && !main.contains(document.activeElement)) {
@@ -71,6 +75,7 @@ async function route() {
 if ((await initSync()) === 'down') document.getElementById('sync-warning').hidden = false;
 if (!storageWorks()) document.getElementById('storage-warning').hidden = false;
 applySettings();
+for (const a of document.querySelectorAll('[data-nav]')) a.prepend(icon(a.dataset.nav));
 initTonePopover();
 
 // The skip link can't use a plain #app href: the router would treat it as a route.

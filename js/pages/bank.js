@@ -2,6 +2,7 @@
 import { el, renderVi, toast } from '../ui.js';
 import { getBank, addEntry, updateEntry, deleteEntry, findDuplicate, splitNote } from '../store.js';
 import { norm, stripAll } from '../vi.js';
+import { icon } from '../icons.js';
 
 let query = ''; // remembered while the app is open
 let editingId = null;
@@ -50,7 +51,7 @@ export function render(container) {
       .filter((e) => !q || stripAll(norm(e.text)).includes(q))
       .sort((a, b) => (a.added < b.added ? 1 : a.added > b.added ? -1 : 0));
 
-    if (!bank.length) return list.replaceChildren(el('li', { class: 'empty muted' }, 'Empty.'));
+    if (!bank.length) return list.replaceChildren(el('li', { class: 'empty muted' }, 'Nothing here yet. Write a phrase and its meaning to add it.'));
     if (!items.length) return list.replaceChildren(el('li', { class: 'empty muted' }, 'No matches.'));
     list.replaceChildren(...items.map((e) => (e.id === editingId ? editItem(e) : item(e))));
   }
@@ -66,9 +67,9 @@ export function render(container) {
         el('button', {
           type: 'button', class: 'icon-btn', 'data-action': 'shaky', 'aria-pressed': String(e.shaky),
           title: 'Shaky', 'aria-label': 'Shaky',
-        }, e.shaky ? '★' : '☆'),
-        el('button', { type: 'button', class: 'icon-btn', 'data-action': 'edit', title: 'Edit', 'aria-label': 'Edit' }, '✎'),
-        el('button', { type: 'button', class: 'icon-btn icon-danger', 'data-action': 'delete', title: 'Delete', 'aria-label': 'Delete' }, '×'),
+        }, icon(e.shaky ? 'star-on' : 'star')),
+        el('button', { type: 'button', class: 'icon-btn', 'data-action': 'edit', title: 'Edit', 'aria-label': 'Edit' }, icon('edit')),
+        el('button', { type: 'button', class: 'icon-btn icon-danger', 'data-action': 'delete', title: 'Delete', 'aria-label': 'Delete' }, icon('close')),
       ),
     );
   }

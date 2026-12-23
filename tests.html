@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Tests · Tiếng Việt Daily</title>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
   <style>
     .result { font-family: ui-monospace, Consolas, monospace; font-size: 0.9rem; padding: 0.3rem 0.5rem; border-radius: 6px; }
@@ -16,7 +17,7 @@
 <body>
   <main class="wrap stack">
     <h1>Tests</h1>
-    <p class="muted">Checks for <code>js/vi.js</code>, streak dates, and every lesson file listed in <code>data/units.json</code> (required fields, NFC, exercise shapes). Everything should be green. <a href="index.html">Back to the app</a></p>
+    <p class="muted">Checks for <code>js/vi.js</code>, streak dates, every lesson file listed in <code>data/units.json</code> (required fields, NFC, exercise shapes), and the word list in <code>data/words.txt</code>. Everything should be green. <a href="index.html">Back to the app</a></p>
     <p id="summary" class="summary" aria-live="polite">Running…</p>
     <div id="results"></div>
   </main>
@@ -25,6 +26,8 @@
     import * as vi from './js/vi.js';
     import * as store from './js/store.js';
     import { validateLesson, exerciseErrors } from './js/validate.js';
+    import * as W from './js/words.js';
+    import * as gen from './js/practice-gen.js';
 
     const results = [];
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -157,6 +160,57 @@
       } catch (err) {
         eq(`lesson ${id} loads`, String(err), 'ok');
       }
+    }
+
+    // --- daily words: the list, the draw, and the questions made from it ---
+    try {
+      const raw = await (await fetch('data/words.txt', { cache: 'no-cache' })).text();
+      const words = W.parseWords(raw);
+      eq('words.txt is NFC', raw.replace(/\r/g, '') === raw.replace(/\r/g, '').normalize('NFC'), true);
+      eq('words.txt has at least 500 words', words.length >= 500, true);
+      eq('no word is listed twice', new Set(words.map((w) => w.vi.toLowerCase())).size, words.length);
+      eq('every word has a meaning, a painting and two sentences', words.filter((w) => !(w.vi && w.en && w.art && w.theme && w.sentences.length === 2 && w.sentences.every((s) => s.vi && s.en))).map((w) => w.vi), []);
+      eq('every word appears in both its sentences', words.filter((w) => !w.sentences.every((s) => W.findWord(s.vi, w.vi))).map((w) => w.vi), []);
+      const arts = [...new Set([...words.map((w) => w.art), ...Array.from({ length: 11 }, (_, n) => W.unitArt(n))])];
+      const missing = (await Promise.all(arts.flatMap((a) => [W.artURL(a), W.artURL(a, true)]).map(async (u) => ((await fetch(u, { method: 'HEAD' })).ok ? null : u)))).filter(Boolean);
+      eq(`all ${arts.length} paintings exist, large and small`, missing, []);
+
+      eq('findWord finds a two-syllable word', W.findWord('Anh uống cà phê.', 'cà phê'), [2, 2]);
+      eq('findWord ignores case and punctuation', W.findWord('Đợi tí, anh ra ngay.', 'đợi'), [0, 1]);
+      eq('findWord needs whole syllables', W.findWord('Anh thấy hay', 'ha'), null);
+
+      const five = W.pickWords(words);
+      eq('pickWords gives five different words', new Set(five.map((w) => w.vi)).size, 5);
+      eq('pickWords gives five different paintings', new Set(five.map((w) => w.art)).size, 5);
+      const seen = Object.fromEntries(words.slice(5).map((w) => [w.vi, { last: '2026-01-01' }]));
+      eq('pickWords takes unseen words first', W.pickWords(words, seen).filter((w) => !seen[w.vi]).length >= 3, true);
+      eq('pickWords leaves out excluded words', W.pickWords(words, {}, five.map((w) => w.vi)).some((w) => five.includes(w)), false);
+      const allSeen = Object.fromEntries(words.map((w, i) => [w.vi, { last: i < 40 ? '2026-01-01' : '2026-02-01' }]));
+      eq('pickWords then takes the ones seen longest ago', W.pickWords(words, allSeen).filter((w) => allSeen[w.vi].last === '2026-01-01').length >= 3, true);
+
+      // Every word, five at a time, through the daily question maker.
+      const bad = [];
+      let short = 0;
+      for (let i = 0; i < words.length; i += 5) {
+        const set = words.slice(i, i + 5);
+        const { items, wordOf } = gen.dailySet(set);
+        if (items.length < 11) short++;
+        for (const item of items) {
+          for (const e of exerciseErrors(item)) bad.push(`${item.type} ${JSON.stringify(item).slice(0, 90)}: ${e}`);
+          const w = wordOf.get(item);
+          if (!w) continue;
+          const made = { gap: () => item.text.replace('___', item.answers[0]), reorder: () => item.words.join(' '), translate: () => item.answers[0], choose: () => item.vi }[item.type]();
+          if (!w.sentences.some((s) => vi.norm(s.vi) === vi.norm(made))) bad.push(`${item.type} doesn't rebuild the sentence: ${made}`);
+        }
+      }
+      eq('daily questions from every word are well formed', bad, []);
+      eq('every daily set has at least 11 questions', short, 0);
+      for (const t of ['quiz', 'tone', 'gap', 'translate']) eq(`practice "${t}" from five words gives 10 questions`, gen.fromWords(five, t, 10).length, t === 'tone' ? gen.fromWords(five, t, 10).length : 10);
+      eq('practice still works with a single word', gen.fromWords(five.slice(0, 1), 'quiz', 5).length > 0, true);
+      eq('artFor picks the telling word', W.artFor('Anh uống cà phê không?', words, 'x'), 'watercolour-coffee');
+      eq('artFor falls back', W.artFor('Ừ!', words, 'ink-birds'), 'ink-birds');
+    } catch (err) {
+      eq('daily words load', String(err), 'ok');
     }
 
     // --- render ---

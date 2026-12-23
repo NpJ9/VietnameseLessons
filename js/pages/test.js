@@ -4,6 +4,8 @@ import { el, shuffle } from '../ui.js';
 import { loadUnits, loadLesson, unitProgress } from '../content.js';
 import { getProgress, getSettings, recordUnitTest, TEST_PASS } from '../store.js';
 import { runSet, scoreText } from '../exercises/index.js';
+import { artURL, unitArt } from '../words.js';
+import { icon } from '../icons.js';
 
 const pct = (x) => `${Math.round(x * 100)}%`;
 
@@ -28,29 +30,30 @@ export async function render(container, nParam) {
   const body = el('div', { class: 'stack' });
   container.append(el('article', { class: 'wrap lesson test-page' },
     el('header', { class: 'lesson-bar' },
-      el('a', { href: '#/lessons', class: 'back-link', 'aria-label': 'All lessons', title: 'All lessons' }, '←'),
+      el('a', { href: '#/lessons', class: 'icon-btn', 'aria-label': 'All lessons', title: 'All lessons' }, icon('left')),
       el('h1', {}, `Unit ${unit.n} test`)),
     body));
 
   function intro() {
     const st = unitProgress(unit, getProgress());
-    body.replaceChildren(el('section', { class: 'card test-intro' },
-      el('span', { class: 'continue-kicker' }, `Module test · Unit ${unit.n}`),
-      el('span', { class: 'continue-title' }, unit.title),
+    body.replaceChildren(el('section', { class: 'card art-card art-card-tall test-intro' },
+      el('img', { src: artURL(unitArt(unit.n)), alt: '', width: '900', height: '1200' }),
+      el('div', { class: 'art-card-text' },
+      el('h2', { class: 'art-card-title' }, unit.title),
       el('div', { class: 'test-meta' },
         el('span', {}, `${all.length} questions`),
         el('span', {}, `${st.done}/${st.total} lessons done`),
-        st.test && el('span', { class: st.passed ? 'ok-text' : '' }, `Best ${pct(st.test.bestScore)}${st.passed ? ' ✓' : ''}`)),
-      el('div', { class: 'continue-foot' },
-        el('button', { class: 'btn', type: 'button', onclick: start }, st.test ? 'Retake' : 'Start'),
-        el('span', { class: 'muted small' }, `Pass: ${pct(TEST_PASS)}`))));
+        st.test && el('span', { class: st.passed ? 'ok-text' : '' }, `Best ${pct(st.test.bestScore)}`)),
+      el('div', { class: 'row' },
+        el('button', { class: 'btn btn-big', type: 'button', onclick: start }, st.test ? 'Retake' : 'Start'),
+        el('span', { class: 'muted small' }, `Pass mark ${pct(TEST_PASS)}`)))));
     body.querySelector('.btn').focus();
   }
 
   async function start() {
     const session = el('div', { class: 'card session' });
     const area = el('div');
-    session.append(el('button', { class: 'icon-btn stop-btn', type: 'button', 'aria-label': 'Stop', title: 'Stop', onclick: intro }, '×'), area);
+    session.append(el('button', { class: 'icon-btn stop-btn', type: 'button', 'aria-label': 'Stop', title: 'Stop', onclick: intro }, icon('close')), area);
     body.replaceChildren(session);
     const r = await runSet(area, shuffle(all), { gradeMode: getSettings().gradeMode, from: `test-u${String(unit.n).padStart(2, '0')}` });
     if (!area.isConnected) return; // stopped, or left the page
@@ -68,11 +71,11 @@ export async function render(container, nParam) {
     });
     body.replaceChildren(el('section', { class: 'card session stack' },
       el('div', { class: 'test-result' },
-        el('p', { class: `done-mark ${passed ? '' : 'is-miss'}` }, passed ? '✓' : '✗'),
+        el('span', { class: `done-mark ${passed ? '' : 'is-miss'}` }, icon(passed ? 'check' : 'close')),
         el('p', { class: 'big-score' }, scoreText(r))),
       el('ol', { class: 'unit-lessons test-breakdown' }, per.map(({ l, ok, n, score }) => el('li', {},
         el('a', { class: 'lesson-row', href: `#/lesson/${l.id}` },
-          el('span', { class: `lesson-num ${score >= TEST_PASS ? 'is-ok' : 'is-miss'}` }, score >= TEST_PASS ? '✓' : '!'),
+          el('span', { class: `lesson-num ${score >= TEST_PASS ? 'is-ok' : 'is-miss'}` }, icon(score >= TEST_PASS ? 'check' : 'close')),
           el('span', { class: 'lesson-name' }, l.title),
           el('span', { class: 'muted small' }, `${ok}/${n}`))))),
       el('div', { class: 'row center' },
