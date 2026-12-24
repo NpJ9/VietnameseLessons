@@ -31,7 +31,8 @@ Update the "Where I left off" and "Next up" sections whenever you stop.
 ## Where it lives
 
 - Code: `NpJ9/VietnameseLessons` on GitHub (`origin`). Push finished work to `main`.
-- Site: https://npj9.github.io/VietnameseLessons/, GitHub Pages from `main`, `/ (root)`. Each push to `main` redeploys.
+- Site: Vercel, imported from that repo. Each push to `main` redeploys. `vercel.json` says it's a plain static site; `.vercelignore` leaves out `server.py`, `tools/` and the notes.
+- Database: Supabase project `VietNow` (table `kv`, set up from `data/supabase.sql`). Free projects pause after about a week without use; if sync stops, restore it in the Supabase dashboard.
 - The old repo, `jackthejellyfish/VietLessons`, is kept as the remote `old-jackthejellyfish`. Its site still shows an older version. Don't push there.
 
 ## How to run

@@ -1,0 +1,5 @@
+server.py
+tools/
+content/
+*.md
+data/progress.db*

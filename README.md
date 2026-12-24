@@ -103,13 +103,13 @@ There's no sign-in: anyone with the site's link and key could read or overwrite 
 
 ## Deploying
 
-This project's home is `NpJ9/VietnameseLessons`, served by GitHub Pages at <https://npj9.github.io/VietnameseLessons/>.
+This project's home is `NpJ9/VietnameseLessons`, deployed with Vercel, and synced through the Supabase project `VietNow`.
 
 It's a static site: deploy the folder as it is. There's no build command and no output directory.
 
 **Vercel**
 1. Push the repo to GitHub.
-2. In Vercel: *Add New → Project*, import the repo, set *Framework Preset* to **Other**, and leave the build command empty.
+2. In Vercel: *Add New → Project*, import the repo. [vercel.json](vercel.json) already sets it up as a plain static site, so change nothing.
 3. Deploy. Each push to `main` redeploys.
 
 **GitHub Pages**
