@@ -1,15 +1,13 @@
 // One lesson as a slideshow: one big card at a time.
-// Slides: each dialogue line → each key phrase → grammar → exercises → writing → done.
+// Slides: each dialogue line → each key phrase → grammar → examples → exercises → writing → done.
 import { el, renderVi, REGION_LABELS } from '../ui.js';
-import { loadLesson, loadUnits, lessonOrder, knownForms } from '../content.js';
+import { loadLesson, loadUnits, lessonOrder } from '../content.js';
 import { getSettings, recordLesson, setDaily } from '../store.js';
-import { runSet, scoreText, saveToggle } from '../exercises/index.js';
+import { runSet, resultView } from '../exercises/index.js';
 import * as writingEx from '../exercises/writing.js';
 import { loadWords, artFor, artURL, unitArt } from '../words.js';
 import { slideshow, slideArt } from '../slides.js';
 import { saveButton } from '../save-button.js';
-import { icon } from '../icons.js';
-import { play } from '../sound.js';
 
 export async function render(container, id) {
   let lesson;
@@ -33,129 +31,109 @@ export async function render(container, id) {
 
   // ---------- The slide list ----------
   const lines = lesson.dialogue.lines;
+  const speakers = [...new Set(lines.map((l) => l.who))];
   const slides = [
-    ...lines.map((line, i) => ({ kind: 'line', section: lesson.dialogue.title, n: i + 1, of: lines.length, line, prev: lines[i - 1] })),
-    ...lesson.phrases.map((p, i) => ({ kind: 'phrase', section: 'Key phrases', n: i + 1, of: lesson.phrases.length, p })),
+    ...lines.map((line, i) => ({ kind: 'line', section: 'Dialogue', n: i + 1, of: lines.length, line, prev: lines[i - 1] })),
+    ...lesson.phrases.map((p, i) => ({ kind: 'phrase', section: 'Phrases', n: i + 1, of: lesson.phrases.length, p })),
     { kind: 'grammar', section: 'Grammar' },
-    { kind: 'exercises', section: 'Exercises' },
-    { kind: 'writing', section: 'Writing' },
-    { kind: 'summary', section: 'Done' },
+    { kind: 'examples', section: 'Examples' },
+    { kind: 'exercises', section: 'Exercises', own: true },
+    { kind: 'writing', section: 'Writing', own: true },
+    { kind: 'summary', section: 'Done', own: true },
   ];
-
-  let exResult = null;   // { correct, total, score } once exercises are finished
-  let writingDone = false;
-  let recorded = false;
+  const lead = { icon: 'left', label: 'Previous', run: () => show.go(-1) };
+  let result = null; // from runSet, once the exercises are finished
 
   const enOpt = (text) => el('p', { class: 'en-opt slide-en' }, text);
-  const note = (text) => text && el('p', { class: 'note slide-note' }, text);
+  const note = (text) => text && el('p', { class: 'slide-note' }, text);
+
+  // A line of dialogue as a speech bubble; the second speaker answers from the right.
+  function bubble(line, big) {
+    const k = speakers.indexOf(line.who);
+    return el('div', { class: `say ${k % 2 ? 'say-right' : ''} ${big ? 'say-big' : 'say-prev'}` },
+      el('span', { class: `say-who who-${k % 3}`, 'aria-hidden': 'true' }, [...line.who][0]),
+      el('div', { class: 'say-bubble' },
+        big && el('span', { class: 'say-name' }, line.who),
+        renderVi(line.vi, 'p', big ? 'slide-vi' : ''),
+        big && enOpt(line.en)));
+  }
 
   // ---------- Slide renderers: each fills the card ----------
   const draw = {
     line(card, s) {
       card.classList.add('has-art');
-      card.append(
-        art(s.line.vi),
-        el('div', { class: 'slide-body' },
-          el('div', { class: 'slide-top' }, el('span', { class: 'who' }, s.line.who), saveButton(s.line)),
-          el('div', { class: 'slide-center' },
-            s.prev && renderVi(s.prev.vi, 'p', 'slide-prev'),
-            renderVi(s.line.vi, 'p', 'slide-vi'),
-            enOpt(s.line.en),
-            note(s.line.note))));
+      card.append(art(s.line.vi), el('div', { class: 'slide-body' },
+        saveButton(s.line),
+        el('div', { class: 'slide-center chat' }, s.prev && bubble(s.prev, false), bubble(s.line, true), note(s.line.note))));
     },
 
-    phrase(card, s) {
-      const p = s.p;
+    phrase(card, { p }) {
       card.classList.add('has-art');
-      card.append(
-        art(p.standard || p.vi),
-        el('div', { class: 'slide-body' },
-          el('div', { class: 'slide-top' },
-            el('span', { class: 'meta' },
-              p.register !== 'neutral' && el('span', { class: 'badge' }, p.register),
-              p.region !== 'all' && el('span', { class: 'badge badge-region' }, REGION_LABELS[p.region])),
-            saveButton(p)),
-          el('div', { class: 'slide-center' },
-            renderVi(p.vi, 'p', 'slide-vi'),
-            p.standard && el('p', { class: 'standard' }, '= ', renderVi(p.standard)),
-            enOpt(p.en),
-            note(p.note))));
+      card.append(art(p.standard || p.vi), el('div', { class: 'slide-body' },
+        saveButton(p),
+        el('div', { class: 'slide-center' },
+          (p.register !== 'neutral' || p.region !== 'all') && el('span', { class: 'meta' },
+            p.register !== 'neutral' && el('span', { class: 'badge' }, p.register),
+            p.region !== 'all' && el('span', { class: 'badge badge-region' }, REGION_LABELS[p.region])),
+          renderVi(p.vi, 'p', 'slide-vi'),
+          p.standard && el('p', { class: 'standard' }, '= ', renderVi(p.standard)),
+          enOpt(p.en),
+          note(p.note))));
     },
 
     grammar(card) {
-      const g = lesson.grammar;
-      card.append(el('div', { class: 'slide-center slide-grammar' },
-        el('h2', { class: 'grammar-title' }, g.title),
-        el('p', { class: 'explain' }, g.explain),
-        el('ul', { class: 'examples' }, g.examples.map((ex) =>
-          el('li', {}, renderVi(ex.vi, 'p', 'example-vi'), enOpt(ex.en))))));
+      card.classList.add('has-art');
+      card.append(slideArt(artURL(unitArt(unit?.n))), el('div', { class: 'slide-body' },
+        el('div', { class: 'slide-center slide-left' },
+          el('h2', { class: 'grammar-title' }, lesson.grammar.title),
+          el('p', { class: 'explain' }, lesson.grammar.explain))));
+    },
+
+    examples(card) {
+      const list = lesson.grammar.examples;
+      card.classList.add('has-art');
+      card.append(slideArt(artURL(unitArt(unit?.n))), el('div', { class: 'slide-body' }, el('div', { class: 'slide-center' },
+        el('ul', { class: `examples ${list.length > 4 ? 'is-many' : ''}` }, list.map((ex) => el('li', {}, renderVi(ex.vi, 'p', 'example-vi'), el('p', { class: 'en-opt muted' }, ex.en)))))));
     },
 
     exercises(card) {
-      const area = el('div', { class: 'slide-ex' });
-      card.append(area);
-      if (exResult) return showScore(area);
-      runSet(area, lesson.exercises, { gradeMode: getSettings().gradeMode, lessonId: id }).then((r) => {
-        if (!area.isConnected) return; // moved away mid-way
-        exResult = r;
-        showScore(area);
-        show.refresh();
-        show.focusNext();
+      if (result) return score(card);
+      runSet(card, lesson.exercises, { gradeMode: getSettings().gradeMode, from: id, lead }).then((r) => {
+        if (!card.isConnected) return; // moved away mid-way
+        result = r;
+        recordLesson(id, r.score);
+        score(card);
       });
     },
 
-    async writing(card) {
-      const area = el('div', { class: 'slide-ex' });
-      card.append(area);
-      if (writingDone) {
-        area.append(el('div', { class: 'slide-center' },
-          el('span', { class: 'done-mark' }, icon('check')),
-          el('button', { class: 'btn btn-secondary', type: 'button', onclick: () => { writingDone = false; show.show(show.index()); } }, 'Again')));
-        return;
-      }
-      const forms = await knownForms();
-      if (!area.isConnected) return;
-      area.append(el('div', { class: 'ex-head' }, el('span'), saveToggle(writingEx.toItem(lesson.writing), id)));
-      writingEx.render(area, lesson.writing, { forms }).then(() => {
-        writingDone = true;
+    writing(card) {
+      runSet(card, [writingEx.toItem(lesson.writing)], { from: id, lead, onskip: () => show.go(1) }).then(() => {
         setDaily('writing', true);
-        play('done');
-        if (area.isConnected) show.go(1);
+        if (card.isConnected) show.go(1);
       });
     },
 
     summary(card) {
-      if (!recorded && exResult) {
-        recordLesson(id, exResult.score);
-        recorded = true;
-      }
-      card.append(el('div', { class: 'slide-center' },
-        el('span', { class: 'done-mark' }, icon('check')),
-        el('p', { class: 'big-score' }, exResult ? scoreText(exResult) : ''),
-        el('div', { class: 'row center' },
-          testUnit && el('a', { class: 'btn', href: `#/test/${testUnit.n}` }, 'Module test'),
-          nextId && el('a', { class: testUnit ? 'btn btn-secondary' : 'btn', href: `#/lesson/${nextId}` }, 'Next lesson'),
-          el('a', { class: nextId || testUnit ? 'btn btn-secondary' : 'btn', href: '#/lessons' }, 'All lessons'),
-          el('button', { class: 'btn btn-secondary', type: 'button', onclick: () => { exResult = null; recorded = false; show.show(slides.findIndex((s) => s.kind === 'exercises')); } }, 'Redo exercises'),
-        )));
+      card.append(resultView(result, {
+        actions: [
+          testUnit && el('a', { class: 'btn btn-big', href: `#/test/${testUnit.n}` }, 'Module test'),
+          nextId && el('a', { class: `btn btn-big ${testUnit ? 'btn-secondary' : ''}`, href: `#/lesson/${nextId}` }, 'Next lesson'),
+          el('a', { class: `btn btn-big ${nextId || testUnit ? 'btn-secondary' : ''}`, href: '#/lessons' }, 'All lessons')],
+      }));
     },
   };
 
-  function showScore(area) {
-    area.replaceChildren(el('div', { class: 'slide-center' },
-      el('p', { class: 'big-score' }, scoreText(exResult)),
-      el('button', { class: 'btn btn-secondary', type: 'button', onclick: () => { exResult = null; show.show(show.index()); } }, 'Redo')));
+  function score(card) {
+    card.replaceChildren(resultView(result, {
+      actions: [
+        el('button', { class: 'btn btn-big', type: 'button', onclick: () => show.go(1) }, 'Next'),
+        el('button', { class: 'btn btn-big btn-secondary', type: 'button', onclick: () => { result = null; show.show(show.index()); } }, 'Again')],
+    }));
+    card.querySelector('.btn').focus({ preventScroll: true });
   }
 
-  const show = slideshow({
-    title: lesson.title, back: '#/lessons', slides, draw,
-    locked: () => slides[show.index()].kind === 'exercises' && !exResult,
-    skip: () => slides[show.index()].kind === 'writing' && !writingDone,
-    swipe: ['line', 'phrase', 'grammar'],
-  });
+  const show = slideshow({ title: lesson.title, back: '#/lessons', slides, draw });
   container.append(show.node);
   show.show(0);
-
-  // Router calls this when leaving the page.
-  return show.cleanup;
+  return show.cleanup; // the router calls this when leaving the page
 }

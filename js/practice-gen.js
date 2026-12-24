@@ -37,6 +37,18 @@ function toneItems(texts, n) {
   return items;
 }
 
+// ---------- Rounds of matching: five short pairs at a time ----------
+// pairs: [[vi, en], …]. n counts pairs, so 10 is two rounds (when there are enough).
+const isShort = ([vi, en]) => vi && en && [...vi].length <= 26 && en.length <= 30; // fits a small phone
+export function matchItems(pairs, n) {
+  const short = pairs.filter(isShort);
+  const pool = shuffle(uniqueBy(uniqueBy(short, (p) => norm(p[0])), (p) => norm(p[1]))).slice(0, n);
+  const rounds = [];
+  for (let i = 0; i < pool.length; i += 5) rounds.push(pool.slice(i, i + 5));
+  // A last round of one or two isn't a game: leave it out.
+  return rounds.filter((r) => r.length >= 3).map((r) => ({ type: 'match', pairs: r }));
+}
+
 // ---------- Gap items: blank one word of a sentence ----------
 function gapFrom(vi, en) {
   const parts = syllables(vi);
@@ -69,6 +81,8 @@ export function fromLessons(lessons, type, n = 5) {
       return pickN(exercises.filter((e) => ['choose', 'match', 'reorder', 'tone'].includes(e.type)), n);
     case 'tone':
       return toneItems(lessons.flatMap(lessonTexts), n);
+    case 'match':
+      return matchItems(lessons.flatMap((l) => l.phrases).map((p) => [p.vi, p.en]), n);
     case 'gap':
       return pickN([
         ...exercises.filter((e) => e.type === 'gap'),
@@ -115,14 +129,14 @@ export function fromBank(rawBank, type, n = 5) {
   if (type === 'tone') return toneItems(all.map((e) => e.vi), n);
   const bank = all.filter((e) => e.en);
   if (!bank.length) return [];
+  if (type === 'match') return matchItems(bank.map((e) => [e.vi, e.en]), n);
   // Shaky entries come up first.
   const ordered = [...shuffle(bank.filter((e) => e.shaky)), ...shuffle(bank.filter((e) => !e.shaky))];
   switch (type) {
     case 'quiz': {
       const items = ordered.slice(0, n).map((e) => bankChoose(e, bank)).filter(Boolean);
-      if (bank.length >= 4 && n >= 4) {
-        items.splice(n - 1, 1, { type: 'match', pairs: pickN(uniqueBy(bank, (e) => e.en), 4).map((e) => [e.vi, e.en]) });
-      }
+      const short = uniqueBy(bank, (e) => e.en).map((e) => [e.vi, e.en]).filter(isShort);
+      if (short.length >= 4 && n >= 4) items.splice(n - 1, 1, { type: 'match', pairs: pickN(short, 4) });
       return items.slice(0, n);
     }
     case 'gap':
@@ -222,6 +236,7 @@ export function dailySet(five) {
 export function fromWords(words, type, n = 5) {
   if (!words.length) return [];
   if (type === 'tone') return toneItems(words.map((w) => w.vi), n);
+  if (type === 'match') return matchItems(words.map((w) => [w.vi, w.en]), n);
   const build = { quiz: ['choose', 'reorder'], gap: ['gap'], translate: ['translate'] }[type] ?? ['choose', 'gap', 'reorder', 'translate'];
   const pairs = shuffle(words.flatMap((w) => w.sentences.map((s) => [w, s])));
   const items = [];
@@ -231,7 +246,7 @@ export function fromWords(words, type, n = 5) {
     const item = BUILD[build[items.length % build.length]](w, s, words) ?? wordGap(w, s);
     if (item) items.push(item);
   }
-  if (type === 'quiz' && n >= 5 && words.length >= 4) items.splice(0, 1, wordMatch(pickN(uniqueBy(words, (w) => w.en), 5)));
+  if (type === 'quiz' && n >= 5 && words.length >= 4) items.splice(items.length - 1, 1, wordMatch(pickN(uniqueBy(words, (w) => w.en), 5))); // ends on a round of matching
   return items;
 }
 

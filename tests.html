@@ -187,6 +187,12 @@
       const seen = Object.fromEntries(words.slice(5).map((w) => [w.vi, { last: '2026-01-01' }]));
       eq('pickWords takes unseen words first', W.pickWords(words, seen).filter((w) => !seen[w.vi]).length >= 3, true);
       eq('pickWords leaves out excluded words', W.pickWords(words, {}, five.map((w) => w.vi)).some((w) => five.includes(w)), false);
+      const many = Array.from({ length: 12 }, (_, i) => [`từ ${i}`, `word ${i}`]);
+      eq('matchItems deals five pairs a round', gen.matchItems(many, 10).map((m) => m.pairs.length), [5, 5]);
+      eq('matchItems drops a round of two', gen.matchItems(many, 7).map((m) => m.pairs.length), [5]);
+      eq('matchItems leaves out long phrases', gen.matchItems([...many.slice(0, 3), ['x'.repeat(40), 'long']], 5)[0].pairs.length, 3);
+      eq('matchItems never repeats a meaning', gen.matchItems([['a', 'one'], ['b', 'one'], ['c', 'two']], 5), []);
+
       const allSeen = Object.fromEntries(words.map((w, i) => [w.vi, { last: i < 40 ? '2026-01-01' : '2026-02-01' }]));
       eq('pickWords then takes the ones seen longest ago', W.pickWords(words, allSeen).filter((w) => allSeen[w.vi].last === '2026-01-01').length >= 3, true);
 

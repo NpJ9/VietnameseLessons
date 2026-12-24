@@ -21,29 +21,21 @@ function arc(r, start, len, cls) {
 }
 
 // A progress ring.
-//   fraction: 0–1 for one continuous arc, or
-//   segments: ['on', 'off', 'accent', …] for equal pieces with gaps (lessons in a unit, today's checklist).
-// center: node(s) shown in the middle. label: accessible name.
-export function ring({ fraction, segments, size = 120, width = 10, center, label, cls = '', animate = true }) {
+// fraction: 0–1. center: node(s) shown in the middle. label: accessible name.
+export function ring({ fraction, size = 120, width = 10, center, label, cls = '', animate = true }) {
   const r = 50 - width / 2;
   const svg = svgEl('svg', { viewBox: '0 0 100 100', width: size, height: size, 'aria-hidden': 'true', class: 'ring-svg' });
   svg.style.setProperty('--w', width);
 
-  if (segments) {
-    const gap = segments.length > 1 ? Math.min(6, 40 / segments.length) : 0;
-    const len = 100 / segments.length;
-    segments.forEach((s, i) => svg.append(arc(r, i * len + gap / 2, len - gap, `ring-seg ring-${s}`)));
-  } else {
-    const f = Math.max(0, Math.min(1, fraction || 0));
-    svg.append(arc(r, 0, 100, 'ring-track'));
-    if (f > 0) {
-      const v = arc(r, 0, f * 100, 'ring-val');
-      if (animate && !reduceMotion()) {
-        v.style.strokeDasharray = '0 100';
-        requestAnimationFrame(() => requestAnimationFrame(() => { v.style.strokeDasharray = `${f * 100} ${100 - f * 100}`; }));
-      }
-      svg.append(v);
+  const f = Math.max(0, Math.min(1, fraction || 0));
+  svg.append(arc(r, 0, 100, 'ring-track'));
+  if (f > 0) {
+    const v = arc(r, 0, f * 100, 'ring-val');
+    if (animate && !reduceMotion()) {
+      v.style.strokeDasharray = '0 100';
+      requestAnimationFrame(() => requestAnimationFrame(() => { v.style.strokeDasharray = `${f * 100} ${100 - f * 100}`; }));
     }
+    svg.append(v);
   }
 
   return el('div', { class: `ring ${cls}`.trim(), role: 'img', 'aria-label': label, title: label, style: `width:${size}px;height:${size}px` },
@@ -100,15 +92,15 @@ export function calendar(days, label) {
 // Redraws itself to fit its box. unit(value) gives the tooltip text.
 export function lineChart(points, { label, unit }) {
   const box = el('div', { class: 'line-chart', role: 'img', 'aria-label': label });
-  const H = 220, T = 24, B = 28, L = 34, R = 12;
+  const T = 24, B = 28, L = 34, R = 12;
   const max = Math.max(...points.map((p) => p.value));
   // A round top value with 2–4 gridlines.
   const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250].find((s) => max / s <= 4) ?? 500;
   const top = Math.max(step, Math.ceil(max / step) * step);
 
   function draw() {
-    const W = box.clientWidth;
-    if (!W) return;
+    const W = box.clientWidth, H = box.clientHeight;
+    if (!W || H < 60) return;
     const x = (i) => L + (points.length > 1 ? (i / (points.length - 1)) * (W - L - R) : (W - L - R) / 2);
     const y = (v) => H - B - (v / top) * (H - T - B);
     const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, 'aria-hidden': 'true' });

@@ -2,42 +2,28 @@
 import { el, renderVi } from '../ui.js';
 import { answerInput, gradeOnSubmit } from './common.js';
 
-export function render(container, item, ctx) {
+export function render(container, item, { ui, gradeMode }) {
   const toVi = item.direction !== 'vi-en';
   const input = answerInput({
     lang: toVi ? 'vi' : 'en', 'aria-label': toVi ? 'Your Vietnamese' : 'Your English',
-    class: `answer-input ${toVi ? 'vi-input' : ''}`,
+    placeholder: toVi ? 'Tiếng Việt' : 'English',
   });
-  const fb = el('div', { class: 'feedback', 'aria-live': 'polite' });
+  const form = el('form', {}, input);
+  container.append(
+    el('div', { class: 'ask' }, toVi ? el('p', { class: 'ex-vi' }, item.prompt) : renderVi(item.prompt, 'p', 'ex-vi')),
+    form);
+  requestAnimationFrame(() => input.focus({ preventScroll: true }));
 
-  const form = el('form', { class: 'stack-sm' },
-    el('p', { class: 'prompt muted' }, toVi ? 'In Vietnamese:' : 'In English:'),
-    toVi ? el('p', { class: 'translate-src' }, item.prompt) : renderVi(item.prompt, 'p', 'ex-vi'),
-    el('div', { class: 'answer-row' },
-      input,
-      el('button', { class: 'btn', type: 'submit' }, 'Check'),
-    ),
-  );
-  container.append(form, fb);
-  requestAnimationFrame(() => input.focus());
-
-  return gradeOnSubmit(form, input, fb, {
-    accepted: item.answers,
+  return gradeOnSubmit(form, input, {
+    ui, accepted: item.answers,
     // English answers: tone handling is irrelevant, plain comparison.
-    mode: toVi ? ctx.gradeMode : 'strict',
+    mode: toVi ? gradeMode : 'strict',
     lang: toVi ? 'vi' : 'en',
     onGraded: (res) => {
       // English (and any item marked `free`) can be phrased many ways, so let me overrule a "wrong" here.
       // The runner reads res.correct when I press Next.
       if ((!toVi || item.free) && !res.correct) {
-        const btn = el('button', {
-          type: 'button', class: 'btn btn-small btn-secondary',
-          onclick: () => {
-            res.correct = true;
-            btn.replaceWith(el('p', { class: 'ok-text' }, '✓'));
-          },
-        }, 'Mine is right too');
-        fb.append(btn);
+        ui.extra('Mine is right too', () => { res.correct = true; ui.extra(''); ui.say('ok'); });
       }
     },
   });

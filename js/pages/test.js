@@ -3,8 +3,9 @@
 import { el, shuffle } from '../ui.js';
 import { loadUnits, loadLesson, unitProgress } from '../content.js';
 import { getProgress, getSettings, recordUnitTest, TEST_PASS } from '../store.js';
-import { runSet, scoreText } from '../exercises/index.js';
+import { runSet, resultView } from '../exercises/index.js';
 import { artURL, unitArt } from '../words.js';
+import { slideArt } from '../slides.js';
 import { icon } from '../icons.js';
 
 const pct = (x) => `${Math.round(x * 100)}%`;
@@ -27,41 +28,38 @@ export async function render(container, nParam) {
   for (const l of lessons) for (const ex of l.exercises) lessonOf.set(ex, l);
   const all = [...lessonOf.keys()];
 
-  const body = el('div', { class: 'stack' });
-  container.append(el('article', { class: 'wrap lesson test-page' },
-    el('header', { class: 'lesson-bar' },
-      el('a', { href: '#/lessons', class: 'icon-btn', 'aria-label': 'All lessons', title: 'All lessons' }, icon('left')),
-      el('h1', {}, `Unit ${unit.n} test`)),
-    body));
+  const page = el('article', { class: 'wrap fit focus' });
+  container.append(page);
+  intro();
 
   function intro() {
     const st = unitProgress(unit, getProgress());
-    body.replaceChildren(el('section', { class: 'card art-card art-card-tall test-intro' },
-      el('img', { src: artURL(unitArt(unit.n)), alt: '', width: '900', height: '1200' }),
-      el('div', { class: 'art-card-text' },
-      el('h2', { class: 'art-card-title' }, unit.title),
-      el('div', { class: 'test-meta' },
-        el('span', {}, `${all.length} questions`),
-        el('span', {}, `${st.done}/${st.total} lessons done`),
-        st.test && el('span', { class: st.passed ? 'ok-text' : '' }, `Best ${pct(st.test.bestScore)}`)),
-      el('div', { class: 'row' },
-        el('button', { class: 'btn btn-big', type: 'button', onclick: start }, st.test ? 'Retake' : 'Start'),
-        el('span', { class: 'muted small' }, `Pass mark ${pct(TEST_PASS)}`)))));
-    body.querySelector('.btn').focus();
+    page.replaceChildren(el('section', { class: 'card session has-art' },
+      slideArt(artURL(unitArt(unit.n))),
+      el('div', { class: 'slide-body' }, el('div', { class: 'slide-center' },
+        el('p', { class: 'muted' }, `Unit ${unit.n} test`),
+        el('h1', { class: 'intro-title' }, unit.title),
+        el('p', { class: 'muted' }, `${all.length} questions · ${pct(TEST_PASS)} to pass`),
+        st.test && el('p', { class: st.passed ? 'ok-text' : 'muted' }, `Best ${pct(st.test.bestScore)}`),
+        el('div', { class: 'row center' },
+          el('button', { class: 'btn btn-big', type: 'button', onclick: start }, st.test ? 'Retake' : 'Start'),
+          el('a', { class: 'btn btn-big btn-secondary', href: '#/lessons' }, 'Back'))))));
+    page.querySelector('.btn').focus({ preventScroll: true });
   }
 
   async function start() {
-    const session = el('div', { class: 'card session' });
-    const area = el('div');
-    session.append(el('button', { class: 'icon-btn stop-btn', type: 'button', 'aria-label': 'Stop', title: 'Stop', onclick: intro }, icon('close')), area);
-    body.replaceChildren(session);
-    const r = await runSet(area, shuffle(all), { gradeMode: getSettings().gradeMode, from: `test-u${String(unit.n).padStart(2, '0')}` });
-    if (!area.isConnected) return; // stopped, or left the page
+    const card = el('div', { class: 'card session' });
+    page.replaceChildren(card);
+    const r = await runSet(card, shuffle(all), {
+      gradeMode: getSettings().gradeMode, from: `test-u${String(unit.n).padStart(2, '0')}`,
+      lead: { icon: 'close', label: 'Stop', run: intro },
+    });
+    if (!card.isConnected) return; // stopped, or left the page
     recordUnitTest(unit.n, r.score);
-    results(r);
+    results(card, r);
   }
 
-  function results(r) {
+  function results(card, r) {
     const passed = r.score >= TEST_PASS;
     // Per-lesson score, so I know which lesson to go back to.
     const per = lessons.map((l) => {
@@ -69,21 +67,17 @@ export async function render(container, nParam) {
       const ok = mine.filter((x) => x.correct).length;
       return { l, ok, n: mine.length, score: mine.length ? ok / mine.length : 1 };
     });
-    body.replaceChildren(el('section', { class: 'card session stack' },
-      el('div', { class: 'test-result' },
-        el('span', { class: `done-mark ${passed ? '' : 'is-miss'}` }, icon(passed ? 'check' : 'close')),
-        el('p', { class: 'big-score' }, scoreText(r))),
-      el('ol', { class: 'unit-lessons test-breakdown' }, per.map(({ l, ok, n, score }) => el('li', {},
-        el('a', { class: 'lesson-row', href: `#/lesson/${l.id}` },
-          el('span', { class: `lesson-num ${score >= TEST_PASS ? 'is-ok' : 'is-miss'}` }, icon(score >= TEST_PASS ? 'check' : 'close')),
-          el('span', { class: 'lesson-name' }, l.title),
+    card.replaceChildren(resultView(r, {
+      extra: el('ol', { class: 'steps test-breakdown' }, per.map(({ l, ok, n, score }) => el('li', {},
+        el('a', { class: 'step', href: `#/lesson/${l.id}` },
+          el('span', { class: `step-n ${score >= TEST_PASS ? 'is-ok' : 'is-miss'}` }, icon(score >= TEST_PASS ? 'check' : 'close')),
+          el('span', { class: 'step-name' }, l.title),
           el('span', { class: 'muted small' }, `${ok}/${n}`))))),
-      el('div', { class: 'row center' },
-        passed && nextUnit && el('a', { class: 'btn', href: `#/lesson/${nextUnit.lessons[0]}` }, `Unit ${nextUnit.n}`),
-        el('button', { class: passed && nextUnit ? 'btn btn-secondary' : 'btn', type: 'button', onclick: start }, 'Again'),
-        el('a', { class: 'btn btn-secondary', href: '#/lessons' }, 'All lessons'))));
-    body.querySelector('.btn').focus();
+      actions: [
+        passed && nextUnit && el('a', { class: 'btn btn-big', href: `#/lesson/${nextUnit.lessons[0]}` }, `Unit ${nextUnit.n}`),
+        el('button', { class: `btn btn-big ${passed && nextUnit ? 'btn-secondary' : ''}`, type: 'button', onclick: start }, 'Again'),
+        el('a', { class: 'btn btn-big btn-secondary', href: '#/lessons' }, 'Done')],
+    }));
+    card.querySelector('.row .btn').focus({ preventScroll: true });
   }
-
-  intro();
 }

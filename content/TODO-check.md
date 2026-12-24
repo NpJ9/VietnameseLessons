@@ -107,3 +107,9 @@ Format: **lesson id**: phrase. What I'm unsure about.
 - [ ] **u10-l03**: `mạ` for mum. Used in Da Nang, or mainly Huế? (Da Nang may prefer `má`.)
 - [ ] **u10-l03**: `Mần răng đăng ký?` Natural, or would people say something else?
 - [ ] **u10**: anything common in Da Nang I've missed (e.g. `hỉ`, `hè`, `dzậy`, `ngó`)? Add them as real examples.
+
+## Quiz screen
+
+- [ ] Words after an answer: `Đúng rồi!`, `Chính xác!`, `Giỏi lắm!`, `Tuyệt vời!`, `Gần đúng`, `Chưa đúng`. Natural for an app talking to one person?
+- [ ] Words at the end: `Xuất sắc!`, `Khá lắm!`, `Cố lên!`, `Xong rồi!`. Is `Khá lắm!` fine to an adult?
+- [ ] The six tone shapes (tone questions, and tapping a word). They follow Northern speech; in Da Nang `hỏi` and `ngã` may sound the same.

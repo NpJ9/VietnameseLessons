@@ -1,6 +1,5 @@
 import { el, toast, downloadJSON, pickJSONFile, today, applySettings } from '../ui.js';
 import { TONES, TONE_INFO } from '../vi.js';
-import { play } from '../sound.js';
 import { getSettings, setSettings, exportAll, importAll, hasExtras, resetProgress } from '../store.js';
 
 const MODES = [
@@ -26,11 +25,11 @@ export function render(container) {
   );
 
   const toggle = (key, label) => el('label', { class: 'switch-row' }, label,
-    el('input', { type: 'checkbox', role: 'switch', class: 'switch', checked: !!settings[key], onchange: (e) => { save({ [key]: e.target.checked }); if (key === 'sound') { window.dispatchEvent(new Event('soundchange')); play('on'); } } }));
+    el('input', { type: 'checkbox', role: 'switch', class: 'switch', checked: !!settings[key], onchange: (e) => save({ [key]: e.target.checked }) }));
 
   const displayCard = el('fieldset', { class: 'card' },
     el('legend', {}, 'Display and sound'),
-    toggle('sound', 'Sound effects'),
+    toggle('sound', 'Quiz sounds'),
     toggle('showEnglish', 'Show English'),
     toggle('toneColours', 'Tone colours'),
     el('p', { class: 'tone-legend', 'aria-label': 'Tone colour key' },
@@ -49,14 +48,9 @@ export function render(container) {
     ),
   );
 
-  // The Sound button in the side bar changes the same setting.
-  const syncSound = () => { displayCard.querySelector('input').checked = getSettings().sound; };
-  window.addEventListener('soundchange', syncSound);
-
-  container.append(el('section', { class: 'wrap stack' },
+  container.append(el('section', { class: 'wrap fit' },
     el('header', { class: 'page-head' }, el('h1', {}, 'Settings')),
     el('div', { class: 'settings-grid' }, modeGroup, displayCard, dataCard)));
-  return () => window.removeEventListener('soundchange', syncSound);
 }
 
 async function onImport() {

@@ -1,15 +1,15 @@
 // Flashcards: a painted front with the Vietnamese, the meaning on the back.
 // Used by the Bank page (a wall of them) and its study mode (one at a time).
-import { el, renderVi, toast, shuffle } from './ui.js';
+import { el, renderVi, toast, shuffle, calm } from './ui.js';
 import { getBank, updateEntry, splitNote, recordCard, setDaily } from './store.js';
 import { norm } from './vi.js';
 import { artFor, artURL, metWords, shakyWords, getDay, wordsOf } from './words.js';
 import { icon } from './icons.js';
 import { play } from './sound.js';
+import { focusBar } from './slides.js';
+import { resultView } from './exercises/index.js';
 
 export const DECKS = { saved: 'Saved', daily: 'Daily words', shaky: 'Shaky' };
-
-const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------- Decks ----------
 
@@ -88,7 +88,7 @@ export function flipCard(card, { big = false, actions = [], onflip } = {}) {
     actions.length > 0 && el('div', { class: 'fc-actions' }, actions));
   const node = el('div', { class: `fc ${big ? 'fc-big' : ''}` }, el('div', { class: 'fc-inner' }, front, back));
 
-  function flip(to, quiet = false) {
+  function flip(to) {
     if (to === on) return;
     on = to;
     const hadFocus = node.contains(document.activeElement);
@@ -96,7 +96,6 @@ export function flipCard(card, { big = false, actions = [], onflip } = {}) {
     front.inert = on;
     back.inert = !on;
     if (hadFocus) (on ? cover : front).focus({ preventScroll: true });
-    if (!quiet) play(on ? 'flip' : 'unflip');
     onflip?.(on);
   }
   return { node, flip, isFlipped: () => on, focus: () => front.focus({ preventScroll: true }) };
@@ -117,12 +116,7 @@ export function study(container, cards, { title, back }) {
   const shakyBtn = el('button', { type: 'button', class: 'study-btn is-shaky', title: 'Still shaky (←)', onclick: () => mark(false) }, icon('repeat'), el('span', {}, 'Still shaky'));
   const gotBtn = el('button', { type: 'button', class: 'study-btn is-got', title: 'Got it (→)', onclick: () => mark(true) }, icon('check'), el('span', {}, 'Got it'));
 
-  container.append(el('article', { class: 'wrap lesson' },
-    el('header', { class: 'lesson-bar' },
-      el('a', { href: back, class: 'icon-btn', 'aria-label': 'Back', title: 'Back' }, icon('left')),
-      el('h1', {}, title)),
-    el('div', { class: 'slide-head' }, count, bar),
-    stage));
+  container.append(el('article', { class: 'wrap fit focus' }, focusBar({ back, title, label: count, bar }), stage));
 
   function progress() {
     count.textContent = `${Math.min(i + 1, queue.length)} / ${queue.length}`;
@@ -213,14 +207,15 @@ export function study(container, cards, { title, back }) {
     count.textContent = 'Done';
     stage.classList.remove('can-answer');
     stage.replaceChildren(el('div', { class: 'card study-done' },
-      el('p', { class: 'big-score' }, `Got ${got} of ${queue.length}`),
-      again.length > 0 && el('ul', { class: 'study-missed' }, again.slice(0, 8).map((c) => el('li', {},
-        el('img', { src: artURL(c.art, true), alt: '', width: '240', height: '320' }),
-        el('span', {}, el('span', { class: 'study-missed-vi', lang: 'vi' }, c.front), el('span', { class: 'muted' }, c.meaning))))),
-      el('div', { class: 'row center' },
-        again.length > 0 && el('button', { class: 'btn', type: 'button', onclick: () => start(again) }, `Shaky ones again (${again.length})`),
-        el('button', { class: again.length ? 'btn btn-secondary' : 'btn', type: 'button', onclick: () => start(cards) }, 'All again'),
-        el('a', { class: 'btn btn-secondary', href: back }, 'Back to bank'))));
+      resultView({ correct: got, total: queue.length, score: got / queue.length }, {
+        extra: again.length > 0 && el('ul', { class: 'study-missed' }, again.slice(0, 5).map((c) => el('li', { title: c.meaning },
+          el('img', { src: artURL(c.art, true), alt: '', width: '240', height: '320' }),
+          el('span', { lang: 'vi' }, c.front)))),
+        actions: [
+          again.length > 0 && el('button', { class: 'btn btn-big', type: 'button', onclick: () => start(again) }, `Shaky ones (${again.length})`),
+          el('button', { class: `btn btn-big ${again.length ? 'btn-secondary' : ''}`, type: 'button', onclick: () => start(cards) }, 'All again'),
+          !again.length && el('a', { class: 'btn btn-big btn-secondary', href: back }, 'Done')],
+      })));
     stage.querySelector('.btn').focus({ preventScroll: true });
   }
 
@@ -241,19 +236,4 @@ export function study(container, cards, { title, back }) {
   document.addEventListener('keydown', onKey);
   start(cards);
   return () => document.removeEventListener('keydown', onKey);
-}
-
-// Rearrange children and let each one glide from its old place to its new one.
-export function glide(box, change) {
-  if (calm()) return change();
-  const near = (r) => r.bottom > -300 && r.top < window.innerHeight + 300;
-  const old = new Map([...box.children].map((n) => [n, n.getBoundingClientRect()]));
-  change();
-  for (const n of box.children) {
-    const r = n.getBoundingClientRect();
-    const o = old.get(n);
-    if (!r.width || !near(r)) continue;
-    if (!o || !o.width) n.animate([{ opacity: 0, transform: 'scale(.94)' }, {}], { duration: 260, easing: 'ease-out' });
-    else if (o.left !== r.left || o.top !== r.top) n.animate([{ transform: `translate(${o.left - r.left}px, ${o.top - r.top}px)` }, {}], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
-  }
 }

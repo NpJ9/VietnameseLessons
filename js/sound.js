@@ -1,4 +1,4 @@
-// Sound effects: soft sine-wave chords through a reverb, made on the fly (no audio files).
+// Quiz sounds, and nothing else on the site makes any: soft sine-wave chords through a reverb, made on the fly (no audio files).
 // Everything is in D major, so sounds that overlap still fit together.
 //   play('right')      play('step', 3)      playTone('sắc')
 import { getSettings } from './store.js';
@@ -8,21 +8,11 @@ const SCALE = [62, 64, 66, 69, 71, 74, 76, 78, 81, 83]; // D E F♯ A B …
 
 // notes: [midi, start (s)]; level: loudness of each note; len: seconds to fade; attack: seconds to swell
 const SOUNDS = {
-  tap: () => ({ notes: [[74, 0], [81, 0]], level: 0.05, len: 0.3 }),
-  nav: (i = 0) => ({ notes: [[SCALE[i % 6], 0], [SCALE[i % 6] + 12, 0.02]], level: 0.08, len: 0.55 }),
-  next: () => ({ notes: [[69, 0], [74, 0.04]], level: 0.06, len: 0.4 }),
-  back: () => ({ notes: [[74, 0], [69, 0.04]], level: 0.06, len: 0.4 }),
-  flip: () => ({ notes: [[69, 0], [74, 0.05], [76, 0.1]], level: 0.08, len: 0.6 }),
-  unflip: () => ({ notes: [[76, 0], [74, 0.05], [69, 0.1]], level: 0.07, len: 0.5 }),
   step: (n = 0) => ({ notes: [[SCALE[Math.min(n, 9)], 0], [SCALE[Math.min(n, 9)] + 12, 0.02]], level: 0.09, len: 0.7 }),
   miss: () => ({ notes: [[59, 0], [64, 0.03]], level: 0.09, len: 0.4, attack: 0.03 }),
   right: () => ({ notes: [[62, 0], [69, 0.05], [74, 0.1], [78, 0.15], [81, 0.2]], level: 0.09, len: 1.2 }),
   wrong: () => ({ notes: [[66, 0], [62, 0.08], [59, 0.16]], level: 0.1, len: 1, attack: 0.04 }),
   shaky: () => ({ notes: [[64, 0], [67, 0.05], [71, 0.1]], level: 0.08, len: 0.8, attack: 0.03 }),
-  save: () => ({ notes: [[69, 0], [74, 0.05], [76, 0.1], [81, 0.15]], level: 0.07, len: 1 }),
-  deal: () => ({ notes: [[74, 0], [76, 0.06], [78, 0.12], [81, 0.18], [83, 0.24]], level: 0.07, len: 0.7 }),
-  on: () => ({ notes: [[69, 0], [76, 0.07]], level: 0.08, len: 0.7 }),
-  off: () => ({ notes: [[76, 0], [69, 0.07]], level: 0.07, len: 0.5 }),
   // Finishing: a wide Dmaj9, or a warmer Gmaj9 after a rough round.
   done: (score = 1) => (score >= 0.6
     ? { notes: [[50, 0], [57, 0.07], [62, 0.14], [66, 0.21], [73, 0.28], [76, 0.35], [81, 0.42]], level: 0.09, len: 2.6 }
@@ -128,11 +118,9 @@ export function scheduleTone(ctx, out, tone, at = ctx.currentTime) {
 let ctx = null;
 let room = null;
 let sleepTimer = 0;
-let lastPlayed = 0;
 
 async function live(put) {
   if (!getSettings().sound) return;
-  lastPlayed = performance.now();
   try {
     if (!ctx) {
       ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
@@ -152,16 +140,3 @@ async function live(put) {
 
 export const play = (name, arg) => live((c, out) => schedule(c, out, name, arg));
 export const playTone = (tone) => TONE_SHAPES[tone] && live((c, out) => scheduleTone(c, out, tone));
-
-// A quiet sound for every ordinary press. Anything that already made its own sound is left alone.
-export function initSounds() {
-  document.addEventListener('click', (e) => {
-    const t = e.target.closest?.('a[href], button, summary, input, select');
-    if (!t || t.type === 'submit' || performance.now() - lastPlayed < 80) return;
-    if (t.matches('input[type="checkbox"]')) return play(t.checked ? 'on' : 'off');
-    if (t.matches('input:not([type="radio"]), select')) return;
-    const nav = [...document.querySelectorAll('[data-nav]')].indexOf(t);
-    if (nav >= 0) play('nav', nav);
-    else play('tap');
-  });
-}

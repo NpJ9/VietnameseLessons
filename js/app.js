@@ -1,10 +1,9 @@
 // Hash router: #/bank → pages/bank.js, #/lesson/u01-l01 → pages/lesson.js with "u01-l01".
 // Each page module exports render(container, ...params) and may return a cleanup function.
-import { storageWorks, getSettings, setSettings } from './store.js';
+import { storageWorks } from './store.js';
 import { initSync } from './sync.js';
 import { applySettings, initTonePopover } from './ui.js';
 import { icon } from './icons.js';
-import { initSounds, play } from './sound.js';
 
 const PAGES = {
   today: { title: 'Today', load: () => import('./pages/today.js') },
@@ -79,25 +78,19 @@ if (!storageWorks()) document.getElementById('storage-warning').hidden = false;
 applySettings();
 for (const a of document.querySelectorAll('[data-nav]')) a.prepend(icon(a.dataset.nav));
 initTonePopover();
-initSounds();
 
-// Sound on/off, always in reach. Settings has the same switch.
-const soundBtn = document.getElementById('sound-btn');
-function drawSound() {
-  const on = getSettings().sound;
-  soundBtn.querySelector('.icon')?.remove();
-  soundBtn.prepend(icon(on ? 'sound' : 'mute'));
-  soundBtn.setAttribute('aria-pressed', String(on));
-  soundBtn.title = on ? 'Sound is on' : 'Sound is off';
-}
-soundBtn.addEventListener('click', () => {
-  setSettings({ sound: !getSettings().sound });
-  drawSound();
-  play('on');
-  window.dispatchEvent(new Event('soundchange'));
+// When a phone's keyboard opens, shrink the page to the space above it, so the question
+// and the Check button both stay in view.
+const vv = window.visualViewport;
+let tallest = 0;
+vv?.addEventListener('resize', () => {
+  if (vv.scale > 1.05) return; // pinch-zoomed
+  tallest = Math.max(tallest, window.innerHeight);
+  const open = tallest - vv.height > 120 && !!document.activeElement?.matches('input, textarea');
+  document.documentElement.style.setProperty('--vh', open ? `${vv.height}px` : '');
+  if (open) window.scrollTo(0, 0);
+  if (!open) tallest = window.innerHeight;
 });
-window.addEventListener('soundchange', drawSound);
-drawSound();
 
 // The skip link can't use a plain #app href: the router would treat it as a route.
 document.querySelector('.skip').addEventListener('click', (e) => {

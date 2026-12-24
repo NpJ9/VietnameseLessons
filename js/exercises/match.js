@@ -1,29 +1,22 @@
 // Match pairs. { pairs: [[left, right], ...], leftLang?, rightLang? }
 // Tap one item on each side. Correct only if there were no mistakes.
 import { el, shuffle } from '../ui.js';
+import { icon } from '../icons.js';
 import { play } from '../sound.js';
 
-export function render(container, item) {
+export function render(container, item, { ui }) {
   return new Promise((resolve) => {
     const pairs = item.pairs;
-    const leftLang = item.leftLang || 'vi';
-    const rightLang = item.rightLang || 'en';
-    const leftOrder = shuffle(pairs.map((_, i) => i));
-    let rightOrder = shuffle(pairs.map((_, i) => i));
     let mistakes = 0;
     let matched = 0;
     const sel = { left: null, right: null };
-    const status = el('p', { class: 'muted small', 'aria-live': 'polite' });
-    const fb = el('div', { class: 'feedback', 'aria-live': 'polite' });
 
     const make = (side, i, text, lang) => el('button', {
       type: 'button', class: 'match-item', lang, 'aria-pressed': 'false',
       dataset: { side, i: String(i) },
       onclick: (e) => choose(side, i, e.currentTarget),
     }, text);
-
-    const leftCol = el('div', { class: 'match-col' }, leftOrder.map((i) => make('left', i, pairs[i][0], leftLang)));
-    const rightCol = el('div', { class: 'match-col' }, rightOrder.map((i) => make('right', i, pairs[i][1], rightLang)));
+    const col = (side, k, lang) => el('div', { class: 'match-col' }, shuffle(pairs.map((_, i) => i)).map((i) => make(side, i, pairs[i][k], lang)));
 
     function choose(side, i, btn) {
       const prev = sel[side];
@@ -45,33 +38,23 @@ export function render(container, item) {
         for (const b of [left.btn, right.btn]) {
           b.disabled = true;
           b.classList.add('is-matched');
-          b.prepend(el('span', { class: 'match-num' }, String(matched)));
+          b.append(el('span', { class: 'match-tick' }, icon('check')));
         }
-        status.textContent = '';
-        if (matched === pairs.length) finish();
+        if (matched === pairs.length) {
+          const correct = mistakes === 0;
+          ui.say(correct ? 'ok' : 'bad', !correct && el('p', {}, `${mistakes} ${mistakes === 1 ? 'mistake' : 'mistakes'}`));
+          resolve({ correct });
+        }
       } else {
         mistakes++;
         play('miss');
-        status.textContent = `✗ ${mistakes}`;
         for (const b of [left.btn, right.btn]) {
           b.classList.add('is-wrong');
-          setTimeout(() => b.classList.remove('is-wrong'), 600);
+          setTimeout(() => b.classList.remove('is-wrong'), 500);
         }
       }
     }
 
-    function finish() {
-      const correct = mistakes === 0;
-      status.textContent = '';
-      fb.replaceChildren(el('p', { class: correct ? 'ok-text' : 'warn-text' },
-        correct ? '✓' : `✗ ${mistakes} ${mistakes === 1 ? 'mistake' : 'mistakes'}`));
-      resolve({ correct });
-    }
-
-    container.append(
-      el('div', { class: 'match-grid' }, leftCol, rightCol),
-      status,
-      fb,
-    );
+    container.append(el('div', { class: 'match-grid' }, col('left', 0, item.leftLang || 'vi'), col('right', 1, item.rightLang || 'en')));
   });
 }

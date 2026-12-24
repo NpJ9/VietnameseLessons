@@ -1,7 +1,7 @@
 // Small DOM helpers shared by every page.
 import { nfc, toneOf, TONE_INFO } from './vi.js';
 import { getSettings } from './store.js';
-import { playTone } from './sound.js';
+import { toneShape } from './icons.js';
 
 // el('button', { class: 'btn', onclick: fn }, 'Save') → <button class="btn">Save</button>
 // Attributes starting with "on" become event listeners; null/false are skipped.
@@ -101,6 +101,20 @@ export function shuffle(arr) {
   return a;
 }
 
+export const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Move things in the page (change) and let each node travel from where it was to where it is now.
+export function fly(nodes, change) {
+  if (calm()) return change();
+  const old = nodes.map((n) => n.getBoundingClientRect());
+  change();
+  nodes.forEach((n, i) => {
+    const r = n.getBoundingClientRect();
+    const dx = old[i].left - r.left, dy = old[i].top - r.top;
+    if (dx || dy) n.animate([{ transform: `translate(${dx}px, ${dy}px)` }, {}], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  });
+}
+
 // Body classes driven by settings: tone colours on/off, English shown/hidden.
 export function applySettings(s = getSettings()) {
   document.body.classList.toggle('tone-colours', !!s.toneColours);
@@ -131,12 +145,12 @@ function showPop(syl) {
       el('span', { lang: 'vi', class: 'pop-mark', 'data-tone': tone }, info.mark),
       el('strong', { lang: 'vi' }, tone),
       el('span', {}, info.desc),
+      toneShape(tone),
     ),
     el('span', { class: 'pop-how' }, info.how),
   );
   pop.hidden = false;
   popFor = syl;
-  playTone(tone);
   const r = syl.getBoundingClientRect();
   const w = pop.offsetWidth;
   const maxLeft = document.documentElement.clientWidth - w - 8;

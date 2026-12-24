@@ -19,8 +19,24 @@ const PATHS = {
   repeat: '<path d="M4.5 12a7.5 7.5 0 0 1 13-5.1L20 9.5M20 4.5v5h-5M19.5 12a7.5 7.5 0 0 1-13 5.1L4 14.5M4 19.5v-5h5"/>',
   sound: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>',
   mute: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/>',
+  flame: '<path d="M12 3.5c.6 3.2 5.5 5.2 5.5 10.2a5.5 5.5 0 0 1-11 0c0-2 1-3.4 2.2-4.6.3 1.6 1 2.3 1.8 2.6C10.200 8.500 10.600 5.700 12 3.500z"/>',
   flag: '<path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/>',
 };
+
+// The six tones as the shape the voice makes (Northern).
+const TONE_PATHS = {
+  ngang: '<path d="M4 12h24"/>',
+  huyền: '<path d="M4 7c8 1 16 4 24 10"/>',
+  sắc: '<path d="M4 17c10-.5 18-4 24-12"/>',
+  hỏi: '<path d="M4 9c3 7 6 9.500 11 9.500S24 15 28 6"/>',
+  ngã: '<path d="M4 14c4 1 7 1.500 9.500 1.500M18.500 12C22 10.500 26 7 28 3.500"/>',
+  nặng: '<path d="M6 7c6 .5 9 3 11 8"/><circle cx="18" cy="20.500" r="1.200" fill="currentColor"/>',
+};
+export function toneShape(tone) {
+  const t = document.createElement('template');
+  t.innerHTML = `<svg class="tone-shape" data-tone="${tone}" viewBox="0 0 32 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${TONE_PATHS[tone]}</svg>`;
+  return t.content.firstChild;
+}
 
 export function icon(name, cls = '') {
   const t = document.createElement('template');

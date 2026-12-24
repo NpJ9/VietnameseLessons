@@ -16,80 +16,62 @@ export function toItem(w) {
   return item;
 }
 
-export function render(container, writing, ctx = {}) {
-  const formsReady = ctx.forms ? Promise.resolve(ctx.forms) : knownForms().catch(() => new Map());
+export function render(container, writing, { ui, forms, onskip }) {
+  const formsReady = forms ? Promise.resolve(forms) : knownForms().catch(() => new Map());
   return new Promise((resolve) => {
     const area = el('textarea', {
-      id: 'writing-text', lang: 'vi', rows: 4, class: 'vi-input writing-input', 'aria-label': 'Your Vietnamese',
+      id: 'writing-text', lang: 'vi', class: 'writing-input', 'aria-label': 'Your Vietnamese', placeholder: 'Tiếng Việt',
       autocapitalize: 'sentences', autocorrect: 'off', spellcheck: 'false',
+      oninput: () => ui.enable(!!area.value.trim()),
     });
-    const result = el('div', { class: 'stack', hidden: true, tabindex: '-1' });
-    const msg = el('p', { class: 'muted small', 'aria-live': 'polite' });
+    const hint = writing.hint && el('p', { class: 'hint-line' }, el('button', {
+      class: 'link-btn', type: 'button', onclick: () => { hint.replaceChildren(writing.hint); area.focus(); },
+    }, 'Hint'));
+    const form = el('div', { class: 'write' }, el('div', { class: 'ask' }, el('p', { class: 'prompt' }, writing.prompt), hint), area);
+    const result = el('div', { class: 'write', hidden: true, tabindex: '-1' });
+    container.append(form, result);
+    edit();
 
-    const form = el('form', { class: 'stack-sm' },
-      el('p', { class: 'prompt' }, writing.prompt),
-      writing.hint && el('details', {},
-        el('summary', {}, 'Hint'),
-        el('p', { class: 'muted' }, writing.hint)),
-      area,
-      el('div', { class: 'row' }, el('button', { class: 'btn', type: 'submit' }, 'Check'), msg),
-    );
+    function edit() {
+      result.hidden = true;
+      form.hidden = false;
+      ui.say('');
+      ui.extra(onskip && 'Skip', onskip);
+      ui.action('Check', async () => {
+        area.value = nfc(area.value).trim();
+        showResult(area.value, await formsReady);
+      }, { disabled: !area.value.trim() });
+      requestAnimationFrame(() => area.focus({ preventScroll: true }));
+    }
 
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const text = nfc(area.value).trim();
-      if (!text) { msg.textContent = 'Write something first.'; area.focus(); return; }
-      msg.textContent = '';
-      area.value = text;
-      formsReady.then((forms) => showResult(text, forms));
-    });
-
-    function showResult(text, forms) {
+    function showResult(text, known) {
       // Wrap each syllable, then flag the ones that look like a known word with wrong marks.
       const mine = renderVi(text, 'p', 'writing-out');
       const flags = [];
       for (const syl of mine.querySelectorAll('.syl')) {
-        const guesses = didYouMean(syl.textContent, forms);
+        const guesses = didYouMean(syl.textContent, known);
         if (guesses.length) {
           syl.classList.add('flagged');
           syl.title = `Did you mean ${guesses.join(' or ')}?`;
           flags.push([syl.textContent.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, ''), guesses]);
         }
       }
-
-      // Words that look like a known word with marks missing or different.
-      const flagList = flags.length > 0 && el('ul', { class: 'flags' }, flags.map(([w, g]) => el('li', { lang: 'vi' },
-        w, ' → ', ...g.flatMap((x, i) => [i ? ' / ' : '', el('strong', {}, x)]), '?')));
-
-      const boxes = CHECKS.map((c, i) => el('label', { class: 'check' },
-        el('input', { type: 'checkbox', id: `wcheck-${i}` }), ' ', c));
+      const boxes = CHECKS.map((c, i) => el('label', { class: 'tick-chip' },
+        el('input', { type: 'checkbox', id: `wcheck-${i}` }), el('span', {}, c)));
 
       result.replaceChildren(...[
-        el('div', { class: 'grid-2' },
-          el('div', { class: 'card card-flat' }, el('h3', {}, 'Yours'), mine),
-          el('div', { class: 'card card-flat' }, el('h3', {}, 'Model'), renderVi(writing.model, 'p', 'writing-out')),
-        ),
-        flagList,
-        el('fieldset', { class: 'self-check' }, el('legend', { class: 'sr-only' }, 'Check yourself'), boxes),
-        el('div', { class: 'row' },
-          el('button', {
-            class: 'btn', type: 'button',
-            onclick: () => {
-              result.querySelectorAll('button').forEach((b) => (b.disabled = true));
-              resolve({ done: true, ungraded: true, text, checks: boxes.map((b) => b.querySelector('input').checked) });
-            },
-          }, 'Done'),
-          el('button', {
-            class: 'btn btn-secondary', type: 'button',
-            onclick: () => { result.hidden = true; form.hidden = false; area.focus(); },
-          }, 'Edit'),
-        ),
+        el('div', { class: 'compare' },
+          el('div', { class: 'note-card' }, el('h3', {}, 'Yours'), mine),
+          el('div', { class: 'note-card is-model' }, el('h3', {}, 'Model'), renderVi(writing.model, 'p', 'writing-out'))),
+        flags.length > 0 && el('p', { class: 'flags', lang: 'vi' }, flags.slice(0, 4).map(([w, g]) => el('span', {},
+          `${w} → `, ...g.flatMap((x, i) => [i ? ' / ' : '', el('strong', {}, x)]), '?'))),
+        el('div', { class: 'row center', role: 'group', 'aria-label': 'Check yourself' }, boxes),
       ].filter(Boolean));
       form.hidden = true;
       result.hidden = false;
-      result.focus();
+      result.focus({ preventScroll: true });
+      ui.extra('Edit', edit);
+      ui.action('Done', () => resolve({ done: true, ungraded: true, text, checks: boxes.map((b) => b.querySelector('input').checked) }));
     }
-
-    container.append(form, result);
   });
 }

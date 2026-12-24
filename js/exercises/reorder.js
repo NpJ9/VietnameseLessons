@@ -1,61 +1,48 @@
 // Put the words in order. { en, words } — words[] is the correct order.
-import { el, renderVi, shuffle } from '../ui.js';
+// Each word is one chip that flies between its own slot below and the sentence above.
+import { el, renderVi, shuffle, fly } from '../ui.js';
 import { norm } from '../vi.js';
-import { verdict } from './common.js';
 
-export function render(container, item) {
+export function render(container, item, { ui }) {
   return new Promise((resolve) => {
     const words = item.words;
     // Shuffle until the order differs from the answer (when that's possible).
     let order = shuffle(words.map((_, i) => i));
-    for (let t = 0; t < 10 && words.length > 1 && order.every((v, i) => words[v] === words[i]); t++) {
-      order = shuffle(order);
-    }
+    for (let t = 0; t < 10 && words.length > 1 && order.every((v, i) => words[v] === words[i]); t++) order = shuffle(order);
 
     const placed = []; // indices into words, in the order I tapped them
     const answerBox = el('div', { class: 'chips answer-chips', 'aria-label': 'Your sentence', role: 'group' });
-    const pool = el('div', { class: 'chips', 'aria-label': 'Words to use', role: 'group' });
-    const check = el('button', { class: 'btn', type: 'button', disabled: true, onclick: grade }, 'Check');
-    const reset = el('button', {
-      class: 'btn btn-secondary', type: 'button',
-      onclick: () => { placed.length = 0; draw(); },
-    }, 'Reset');
-    const fb = el('div', { class: 'feedback', 'aria-live': 'polite' });
-    let locked = false;
+    const chips = words.map((w, i) => el('button', { type: 'button', class: 'chip-word', lang: 'vi', onclick: () => move(i) }, w));
+    const slots = words.map((_, i) => el('span', { class: 'chip-slot' }, chips[i]));
+    const pool = el('div', { class: 'chips', 'aria-label': 'Words to use', role: 'group' }, order.map((i) => slots[i]));
+    container.append(el('div', { class: 'ask' }, el('p', { class: 'translate-src' }, item.en)), answerBox, pool);
 
-    function draw() {
-      answerBox.replaceChildren(...(placed.length
-        ? placed.map((wi, pos) => el('button', {
-            type: 'button', class: 'chip-word', lang: 'vi', disabled: locked,
-            'aria-label': `${words[wi]}, remove`,
-            onclick: () => { placed.splice(pos, 1); draw(); },
-          }, words[wi]))
-        : [el('span', { class: 'muted small' }, '…')]));
-      pool.replaceChildren(...order.filter((wi) => !placed.includes(wi)).map((wi) =>
-        el('button', {
-          type: 'button', class: 'chip-word', lang: 'vi', disabled: locked,
-          onclick: () => { placed.push(wi); draw(); (pool.querySelector('button') || check).focus(); },
-        }, words[wi])));
-      check.disabled = locked || placed.length !== words.length;
+    // Hold every slot open and keep room for the whole sentence, so nothing moves while I build it.
+    const hold = () => {
+      for (const s of slots) { s.style.width = ''; s.style.height = ''; }
+      if (placed.length) return;
+      for (const [i, s] of slots.entries()) { s.style.width = `${chips[i].offsetWidth}px`; s.style.height = `${chips[i].offsetHeight}px`; }
+      answerBox.style.height = `${pool.offsetHeight + 18}px`;
+    };
+    hold();
+    document.fonts?.ready.then(hold);
+
+    function move(i) {
+      const k = placed.indexOf(i);
+      fly(chips, () => {
+        if (k < 0) { placed.push(i); answerBox.append(chips[i]); }
+        else { placed.splice(k, 1); slots[i].append(chips[i]); }
+      });
+      if (k < 0) (pool.querySelector('.chip-word') ?? chips[i]).focus({ preventScroll: true });
+      ui.enable(placed.length === words.length);
     }
 
-    function grade() {
-      locked = true;
-      const mine = placed.map((i) => words[i]).join(' ');
-      const correct = norm(mine) === norm(words.join(' '));
-      draw();
-      reset.disabled = true;
-      fb.replaceChildren(...verdict(correct, !correct && renderVi(words.join(' '), 'p', 'answer-shown')));
+    ui.action('Check', () => {
+      const correct = norm(placed.map((i) => words[i]).join(' ')) === norm(words.join(' '));
+      for (const c of chips) c.disabled = true;
+      answerBox.classList.add(correct ? 'is-right' : 'is-wrong');
+      ui.say(correct ? 'ok' : 'bad', !correct && renderVi(words.join(' '), 'p', 'answer-shown'));
       resolve({ correct });
-    }
-
-    container.append(
-      el('p', { class: 'translate-src' }, item.en),
-      answerBox,
-      pool,
-      el('div', { class: 'row' }, check, reset),
-      fb,
-    );
-    draw();
+    }, { disabled: true });
   });
 }
