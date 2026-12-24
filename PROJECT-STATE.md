@@ -26,8 +26,13 @@ Update the "Where I left off" and "Next up" sections whenever you stop.
 2. Use it daily for a week and note what's annoying.
 3. Ideas not started (ask before building; see PLAN.md §11 for things deliberately out of scope):
    - a tiny `serve.py` that turns off browser caching during development (stale CSS/JS kept causing confusion)
-   - deploy to Vercel or GitHub Pages (steps are in [README.md](README.md))
    - more lessons per unit
+
+## Where it lives
+
+- Code: `NpJ9/VietnameseLessons` on GitHub (`origin`). Push finished work to `main`.
+- Site: https://npj9.github.io/VietnameseLessons/, GitHub Pages from `main`, `/ (root)`. Each push to `main` redeploys.
+- The old repo, `jackthejellyfish/VietLessons`, is kept as the remote `old-jackthejellyfish`. Its site still shows an older version. Don't push there.
 
 ## How to run
 
@@ -149,3 +154,4 @@ Data is kept in the browser and synced to Supabase when `js/config.js` is filled
 | `84b1699` | Five daily words, first visual overhaul, paintings, progress charts            |
 | `f5d4148` | Bank as flashcards, cleaner design, sound effects                              |
 | `edf0fd3` | Every page fits the screen, quizzes hold still, sounds only in quizzes         |
+| `357e46c` | A watercolour for every word; rice paper, ink and jade look                    |

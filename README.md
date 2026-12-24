@@ -103,6 +103,8 @@ There's no sign-in: anyone with the site's link and key could read or overwrite 
 
 ## Deploying
 
+This project's home is `NpJ9/VietnameseLessons`, served by GitHub Pages at <https://npj9.github.io/VietnameseLessons/>.
+
 It's a static site: deploy the folder as it is. There's no build command and no output directory.
 
 **Vercel**
