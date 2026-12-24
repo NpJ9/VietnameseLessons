@@ -10,14 +10,14 @@ import { deckCards } from '../flashcards.js';
 import { icon } from '../icons.js';
 
 const GAMES = [
-  ['quiz', 'Quiz', 'cyanotype-compass'],
-  ['match', 'Match', 'cyanotype-butterfly'],
-  ['tone', 'Tones', 'ink-birds'],
-  ['gap', 'Gaps', 'cyanotype-key'],
-  ['translate', 'Translate', 'jiangnan-bridge'],
-  ['writing', 'Writing', 'sunlit-desk'],
-  ['cards', 'Flashcards', 'watercolour-kite'],
-  ['saved', 'My test', 'jiangnan-lantern'],
+  ['quiz', 'Quiz', 'question'],
+  ['match', 'Match', 'similar'],
+  ['tone', 'Tones', 'sing'],
+  ['gap', 'Gaps', 'look-for'],
+  ['translate', 'Translate', 'mean'],
+  ['writing', 'Writing', 'write'],
+  ['cards', 'Flashcards', 'choose'],
+  ['saved', 'My test', 'check'],
 ];
 // Remembered while the app is open.
 const choice = { source: 'today', n: 5 };

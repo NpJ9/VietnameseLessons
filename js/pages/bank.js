@@ -68,8 +68,8 @@ export async function render(container, mode, deckName) {
     let cols = Math.max(2, across(Math.min(high(most) * 0.72, 250)));
     // When the whole deck fits on one page, bigger cards fill the space it leaves.
     for (let r = 1; r <= most; r++) {
-      const c = Math.max(2, Math.ceil(cards.length / r), across(high(r) * 1.3) + 1);
-      if (c <= across(Math.max(150, high(r) * 0.6))) { rows = r; cols = c; break; }
+      const c = Math.max(2, Math.ceil(cards.length / r), across(high(r) * 0.9) + 1);
+      if (c <= across(Math.max(150, high(r) * 0.45))) { rows = r; cols = c; break; }
     }
     if (size === rows * cols && grid.style.getPropertyValue('--cols') === String(cols)) return;
     const first = view.page * size;

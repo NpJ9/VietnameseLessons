@@ -173,7 +173,7 @@
       eq('no word is listed twice', new Set(words.map((w) => w.vi.toLowerCase())).size, words.length);
       eq('every word has a meaning, a painting and two sentences', words.filter((w) => !(w.vi && w.en && w.art && w.theme && w.sentences.length === 2 && w.sentences.every((s) => s.vi && s.en))).map((w) => w.vi), []);
       eq('every word appears in both its sentences', words.filter((w) => !w.sentences.every((s) => W.findWord(s.vi, w.vi))).map((w) => w.vi), []);
-      const arts = [...new Set([...words.map((w) => w.art), ...Array.from({ length: 11 }, (_, n) => W.unitArt(n))])];
+      const arts = [...new Set([...words.map((w) => w.art), ...W.SCENES, ...Array.from({ length: 11 }, (_, n) => W.unitArt(n))])];
       const missing = (await Promise.all(arts.flatMap((a) => [W.artURL(a), W.artURL(a, true)]).map(async (u) => ((await fetch(u, { method: 'HEAD' })).ok ? null : u)))).filter(Boolean);
       eq(`all ${arts.length} paintings exist, large and small`, missing, []);
 
@@ -215,12 +215,14 @@
       eq('every daily set has at least 11 questions', short, 0);
       for (const t of ['quiz', 'tone', 'gap', 'translate']) eq(`practice "${t}" from five words gives 10 questions`, gen.fromWords(five, t, 10).length, t === 'tone' ? gen.fromWords(five, t, 10).length : 10);
       // --- flashcards ---
-      eq('a note named in English gets that painting', cards.noteArt('thả diều', 'to fly a kite', 'b_1', words), 'watercolour-kite');
+      eq('a note that means a common word gets its painting', cards.noteArt('xe hơi', 'car', 'b_1', words), 'car');
+      eq('a note that names a thing gets that thing', cards.noteArt('ly trà nóng', 'a cup of hot tea', 'b_1', words), 'tea');
       eq('a note with nothing to go on always gets the same painting', cards.noteArt('xyz', '', 'b_1', words), cards.noteArt('xyz', '', 'b_1', words));
-      eq('that painting exists', arts.includes(cards.noteArt('xyz', '', 'b_1', words)), true);
+      eq('and it is a landscape', W.SCENES.includes(cards.noteArt('xyz', '', 'b_1', words)), true);
       eq('practice still works with a single word', gen.fromWords(five.slice(0, 1), 'quiz', 5).length > 0, true);
-      eq('artFor picks the telling word', W.artFor('Anh uống cà phê không?', words, 'x'), 'watercolour-coffee');
+      eq('artFor picks the telling word', W.artFor('Anh uống cà phê không?', words, 'x'), 'coffee');
       eq('artFor falls back', W.artFor('Ừ!', words, 'ink-birds'), 'ink-birds');
+      eq('almost every word has its own painting', new Set(words.map((w) => w.art)).size >= 490, true);
     } catch (err) {
       eq('daily words load', String(err), 'ok');
     }

@@ -6,7 +6,7 @@ import { icon } from '../icons.js';
 import { ring } from '../charts.js';
 import { play } from '../sound.js';
 import { isSaved, toggleSaved, recordAnswers } from '../store.js';
-import { loadWords, artFor, artURL } from '../words.js';
+import { loadWords, artFor, artURL, SCENES } from '../words.js';
 import * as choose from './choose.js';
 import * as gap from './gap.js';
 import * as reorder from './reorder.js';
@@ -17,8 +17,6 @@ import * as writing from './writing.js';
 
 export const TYPES = { choose, gap, reorder, match, translate, tone, writing };
 
-// Shown when nothing in the question has a painting of its own.
-const CALM = ['ink-mountain', 'jiangnan-lotus', 'sunlit-stream', 'cyanotype-fern', 'watercolour-sunrise', 'ink-bamboo', 'jiangnan-lantern', 'sunlit-window'];
 const PRAISE = ['Đúng rồi!', 'Chính xác!', 'Giỏi lắm!', 'Tuyệt vời!'];
 
 // The Vietnamese in a question, for picking its painting.
@@ -50,8 +48,9 @@ export function saveToggle(item, from = '') {
 }
 
 // Run exercises one at a time. Resolves with { correct, total, score, results, written }.
-// ctx: { gradeMode, from, forms?, lead?: { icon, label, run }, onskip? }
+// ctx: { gradeMode, from, forms?, wordOf?, lead?: { icon, label, run }, onskip? }
 //   from   labels where the questions came from (lesson id, "practice", …)
+//   wordOf Map from question to the daily word it's about, for its painting
 //   lead   the button at the top left (stop, or back to the slide before)
 //   onskip adds a Skip button (writing only)
 // Each exercise module's render(area, item, ctx) returns a Promise that resolves once I've answered.
@@ -93,6 +92,7 @@ export async function runSet(container, items, ctx) {
       bar.firstChild.replaceChildren(kind ? icon(kind === 'bad' ? 'close' : 'check') : '');
       const word = { ok: PRAISE[results.length % PRAISE.length], warn: 'Gần đúng', bad: 'Chưa đúng' }[kind];
       fb.replaceChildren(...[word && el('strong', { class: 'fb-word', lang: 'vi' }, word), ...nodes].filter(Boolean));
+      if (kind) showArt(ctx.wordOf?.get(items[at])?.art ?? artFor(viText(items[at]), words, shown));
       if (kind) segs.children[at]?.setAttribute('class', kind === 'bad' ? 'is-bad' : 'is-ok');
     },
     action(label, run, { disabled = false } = {}) {
@@ -108,7 +108,8 @@ export async function runSet(container, items, ctx) {
     press: () => main.click(),
   };
 
-  const calmFrom = Math.floor(Math.random() * CALM.length);
+  // A landscape while I answer (the word's own painting would give it away), then the painting.
+  const sceneFrom = Math.floor(Math.random() * SCENES.length);
   let at = 0;
   let shown = null;
   function showArt(name) {
@@ -118,7 +119,7 @@ export async function runSet(container, items, ctx) {
     art.append(img);
     setTimeout(() => { while (art.children.length > 1 && art.lastChild !== art.firstChild) art.firstChild.remove(); }, 500);
   }
-  const artOf = (i) => artFor(viText(items[i]), words, CALM[(calmFrom + i) % CALM.length]);
+  const sceneOf = (i) => SCENES[(sceneFrom + i) % SCENES.length];
 
   // 1–6 pick an option.
   const onKey = (e) => {
@@ -134,8 +135,8 @@ export async function runSet(container, items, ctx) {
     segs.setAttribute('aria-valuenow', String(at));
     segs.children[at].className = 'is-now';
     star.replaceChildren(...(TYPES[item.type] ? [saveToggle(item, ctx.from ?? '')] : []));
-    showArt(artOf(at));
-    if (items[at + 1]) new Image().src = artURL(artOf(at + 1));
+    showArt(sceneOf(at));
+    if (items[at + 1]) new Image().src = artURL(sceneOf(at + 1));
     ui.say('');
     ui.action('');
     ui.extra('');

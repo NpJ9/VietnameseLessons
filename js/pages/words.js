@@ -57,7 +57,7 @@ export async function render(container, nParam) {
 
     activities(card) {
       if (result) return score(card);
-      runSet(card, set.items, { gradeMode: getSettings().gradeMode, from: 'words', lead }).then((r) => {
+      runSet(card, set.items, { gradeMode: getSettings().gradeMode, from: 'words', wordOf: set.wordOf, lead }).then((r) => {
         if (!card.isConnected) return; // moved away mid-way
         result = r;
         recordWords(perWord(r), r.score);

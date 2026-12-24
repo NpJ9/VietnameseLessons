@@ -13,11 +13,12 @@ Update the "Where I left off" and "Next up" sections whenever you stop.
   - Gone: the week and unit meters, the sound button in the side bar (it's in Settings), the Bank's typing row (now an **Add** button), long bank scrolling (now pages: arrows, ← → keys or swipe).
 - **24 Dec (second round)**: the Bank is now flashcards, the whole site has a cleaner look, and there are sound effects.
   - **Bank**: a wall of painted cards that turn over, in three decks (Saved, Daily words, Shaky). **Study** goes through a deck one card at a time: Got it / Still shaky, by button, arrow keys or swipe.
-  - **Look**: white surfaces, hairline borders, one cobalt accent, a labelled side bar. The painted card is the one shape used everywhere.
+  - Bank cards, daily words and games are all the same painted card.
   - **Sound**: sine-wave chords with reverb.
-- **24 Dec (first round)**: five daily words ([data/words.txt](data/words.txt), 500 words), 42 paintings in `img/`, charts on Progress.
+- **24 Dec (first round)**: five daily words ([data/words.txt](data/words.txt), 500 words), paintings in `img/`, charts on Progress.
+- **24 Dec (watercolour)**: every word has its own watercolour that shows what it means (496 pictures; only true synonyms like chờ/đợi share one). All pictures are watercolour or ink wash; the older cyanotype, sunlit and general pictures are gone. The site now looks like rice paper: ink text, jade accent, red seal, ink hills along the foot of each page. In a quiz a landscape shows while I answer, then the word's picture.
 - **33 lessons**: Units 0-10, 3 lessons each. Lessons and daily words are all written by Claude, **none checked by a native speaker yet**.
-- `tests.html`: **153/153 passing**.
+- `tests.html`: **155/155 passing**.
 
 ## Next up
 
@@ -46,7 +47,8 @@ python server.py                # site + SQLite progress (data/progress.db, git-
 - **No scroll wheel.** Every page fits the screen; long lists get pages or a swipe row, not a longer page.
 - **Nothing shifts.** Keep room for feedback before it appears. Never insert things above or beside what I'm looking at.
 - **Calm hover**: a border or text colour, nothing that grows, lifts or moves.
-- **Look**: white surfaces, hairline borders, one cobalt accent; sleek and professional. Vermilion (`--seal`) only marks today / next. The paintings bring the colour, so keep everything around them plain.
+- **Look**: watercolour and ink wash only. Rice paper, ink, a jade accent, Lora for titles and big Vietnamese; vermilion (`--seal`) only for the seal and today / next. The paintings bring the colour, so keep everything around them plain.
+- **Pictures match the word.** A picture must show what its word means, not just decorate.
 - **Lessons are a slideshow**, one big card at a time, not a list of cards.
 - **Exercises fill the card**: big tiles, big words, big inputs.
 - **The bank is one free-text note per entry**, not a form with fields, shown as flashcards.
@@ -73,15 +75,16 @@ Small extras not in the plan:
 - **My test**: starred questions, stored as the exact exercise item in `vd.saved.v1` (`{ key, item, from, added }`, de-duped by `JSON.stringify(item)`). The toggle lives in the runner (`saveToggle` in `js/exercises/index.js`), so any new place that uses `runSet` gets it for free. Included in Export/Import (merged).
 - **Writing in My test**: `writingEx.toItem(lesson.writing)` gives `{ type: 'writing', prompt, model, hint? }`. `writing` is in the runner's `TYPES`; it resolves `{ ungraded: true }`, so `runSet` counts it in `written` (not the score) and skips the extra Next press. In a lesson, `onskip` adds a Skip button. `scoreText` shows "… · 2 written". Writing loads `knownForms()` itself when `ctx.forms` isn't passed. Not allowed in lesson `exercises` (validator still rejects it there).
 - **Module tests**: `js/pages/test.js`, route `#/test/<unit n>`. All exercises from the unit's lessons, shuffled; results per lesson at the end. Stored in `progress.units[n] = { bestScore, lastScore, lastDone }` via `recordUnitTest` (ticks Practice). Pass = `TEST_PASS` (0.8) in `store.js`. `unitProgress(unit, progress)` in `content.js`. Shown in the unit's panel on Lessons and on the last lesson's summary.
-- **Flashcards**: `js/flashcards.js`. `deckCards(deck, words)` builds the Saved, Daily words and Shaky decks; `flipCard` is one card; `study` runs a deck (shaky cards first). Saved cards set the note's `shaky` flag; daily words add to `progress.words.seen` through `recordCard`, so they also feed "Shaky words" in Practice. `noteArt` picks the painting: an English name first ("kite"), then the Vietnamese words.
+- **Flashcards**: `js/flashcards.js`. `deckCards(deck, words)` builds the Saved, Daily words and Shaky decks; `flipCard` is one card; `study` runs a deck (shaky cards first). Saved cards set the note's `shaky` flag; daily words add to `progress.words.seen` through `recordCard`, so they also feed "Shaky words" in Practice. `noteArt` picks the painting (see Paintings).
 - **Sound**: `js/sound.js`. `play(name)` for effects, `playTone(tone)` after a tone question (a glide in the shape of that tone, Northern). Only the quiz frame, the exercises and card study call it. To add one, add a line to `SOUNDS`; `tests.html` checks it's in key and doesn't clip. Setting: `sound` in `vd.settings.v1`.
 - **Page height**: `.fit` in `css/style.css` is `--vh` minus `--tabs`. `--vh` is the visible height (`js/app.js` shrinks it while a phone's keyboard is open). `.focus` pages (lessons, quizzes, study) hide the phone tab bar. Text on cards is sized with container units (`cqw`, `cqh`), so it shrinks to fit.
 - **Quiz frame**: `runSet` in `js/exercises/index.js` builds it once and exercises fill `.exercise`. They talk to it through `ctx.ui`: `say(kind, ...nodes)` for the answer bar, `action(label, run)` for the main button, `extra(label, run)` for a second one. Keys 1–6 pick an option, Enter is the main button.
 - **Match game**: `matchItems(pairs, n)` in `practice-gen.js`, five short pairs a round.
 - **Daily words**: `js/words.js`. A word's id is the word itself. `getDay(words, { redraw })` keeps today's five in `progress.words.day = { date, ids, score }`; `pickWords` prefers words not met yet. `progress.words.seen[word] = { first, last, right, wrong }` feeds "Words met" and "Words to go over". The activities come from `dailySet` in `practice-gen.js`.
 - **Chart data**: `progress.log[date]` is how many of that day's checklist items were ticked, `progress.types[type] = { right, total }`. Both start from this version, so older days show as active but light.
-- **Charts**: `js/charts.js` has `ring`, `calendar`, `lineChart`, `accuracyBars`, with one shared tooltip. The calendar's four blues were checked for contrast and colour blindness in light and dark; re-check if you change them.
-- **Paintings**: `artFor(text, words, fallback)` picks a painting for any phrase from the words in it; `unitArt(n)` gives one per unit. Scripts are in `tools/art/`.
+- **Charts**: `js/charts.js` has `ring`, `calendar`, `lineChart`, `accuracyBars`, with one shared tooltip. The calendar's four greens were checked for contrast and colour blindness in light and dark; re-check if you change them.
+- **Paintings**: `artForNote(front, back, words, fallback)` finds the word an entry is or means, else `artFor` takes the most telling word in it. `EXTRA` in `js/words.js` handles phrases that don't mean what their words do ("không sao"). `SCENES` are the landscapes, `unitArt(n)` gives one picture per unit.
+- **Painting code** (`tools/art/`): `brush.py` (washes, lines, hills) → `people.py` (figures: pose, mood, hands) → `things.py`, `town.py` (objects, places) → `stage.py` (settings). Each function in `scenes/*.py` is one picture, about 0.4 s each. Don't name a scenes file after a Python module (`numbers.py` breaks numpy). `ui.py` makes the hills and the brush stroke in `img/ui/`.
 - vi→en translate questions have a "Mine is right too" button (English answers vary).
 - Optional lesson fields: `tags`; `optionsLang` and `vi` on `choose`; `leftLang` and `rightLang` on `match`.
 - Lessons tagged `texting` (Unit 9) are excluded from the writing check's word list, because their unmarked words would hide real mistakes.
@@ -145,3 +148,4 @@ Data is kept in the browser and synced to Supabase when `js/config.js` is filled
 | `8869c58` | Supabase connected for cross-device sync                                       |
 | `84b1699` | Five daily words, first visual overhaul, paintings, progress charts            |
 | `f5d4148` | Bank as flashcards, cleaner design, sound effects                              |
+| `edf0fd3` | Every page fits the screen, quizzes hold still, sounds only in quizzes         |

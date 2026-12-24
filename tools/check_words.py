@@ -26,7 +26,7 @@ for n, line in enumerate((ROOT / 'data/words.txt').read_text(encoding='utf8').sp
     words[w.lower()] = (theme, art); ens[en.lower()] += 1
 print(len(words), 'words', dict(collections.Counter(t for t, _ in words.values())))
 print('same English:', [e for e, c in ens.items() if c > 1])
-print('paintings used:', len({a for _, a in words.values()}), collections.Counter(a.split('-')[0] for _, a in words.values()))
+print('paintings used:', len({a for _, a in words.values()}))
 if len(sys.argv) > 1:
     syl = {s for w in words for s in w.split()}
     top = [l.split()[0] for l in Path(sys.argv[1]).read_text(encoding='utf8').splitlines()[:600]]

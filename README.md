@@ -59,7 +59,7 @@ python tools/check_words.py
 
 The app reads the file directly, so there's nothing to build. Changing the spelling of a word starts its history again.
 
-**Repainting pictures.** `python tools/art/build.py` repaints everything in `img/`; add a style or `style/scene` to do only some. It needs the [claude-drawing skill](https://github.com/cloveric/claude-drawing-skill) in `~/.claude/skills/claude-drawing`, or set `CLAUDE_DRAWING` to its folder. The app itself doesn't need it.
+**Repainting pictures.** Each function in `tools/art/scenes/*.py` paints one picture: `go_home` makes `img/go-home.webp`. `python tools/art/build.py go-home` repaints it; with no names it repaints them all (a few minutes). It needs numpy, Pillow and the [claude-drawing skill](https://github.com/cloveric/claude-drawing-skill) in `~/.claude/skills/claude-drawing`. The app itself doesn't need any of this.
 
 ## Adding a lesson
 
@@ -147,6 +147,6 @@ content/TODO-check.md things to verify with a native speaker
 
 ## Credits
 
-- Font: [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro), SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)).
+- Fonts: [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) and [Lora](https://github.com/cyrealtype/Lora-Cyrillic), SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)).
 - Word choice was checked against the Vietnamese frequency list in [FrequencyWords](https://github.com/hermitdave/FrequencyWords).
 - Paintings made with the [claude-drawing skill](https://github.com/cloveric/claude-drawing-skill).

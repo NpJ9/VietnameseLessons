@@ -25,7 +25,10 @@ export async function render(container) {
         el('img', { src: artURL(w.art), alt: '', width: '900', height: '1200' }),
         el('span', { class: 'panel-text' },
           el('span', { class: 'panel-vi', lang: 'vi' }, w.vi),
-          el('span', { class: 'panel-en en-opt' }, w.en))))));
+          el('span', { class: 'panel-en en-opt' }, w.en),
+          el('span', { class: 'panel-say' },
+            el('span', { lang: 'vi' }, w.sentences[0].vi),
+            el('span', { class: 'panel-en en-opt' }, w.sentences[0].en)))))));
   }
   drawWords();
 

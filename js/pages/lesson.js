@@ -5,7 +5,7 @@ import { loadLesson, loadUnits, lessonOrder } from '../content.js';
 import { getSettings, recordLesson, setDaily } from '../store.js';
 import { runSet, resultView } from '../exercises/index.js';
 import * as writingEx from '../exercises/writing.js';
-import { loadWords, artFor, artURL, unitArt } from '../words.js';
+import { loadWords, artForNote, artURL, unitArt } from '../words.js';
 import { slideshow, slideArt } from '../slides.js';
 import { saveButton } from '../save-button.js';
 
@@ -27,7 +27,7 @@ export async function render(container, id) {
 
   // Each line and phrase gets the painting for its most telling word, or the unit's own.
   const words = await loadWords().catch(() => []);
-  const art = (vi) => slideArt(artURL(artFor(vi, words, unitArt(unit?.n))));
+  const art = (vi, en) => slideArt(artURL(artForNote(vi, en, words, unitArt(unit?.n))));
 
   // ---------- The slide list ----------
   const lines = lesson.dialogue.lines;
@@ -62,14 +62,14 @@ export async function render(container, id) {
   const draw = {
     line(card, s) {
       card.classList.add('has-art');
-      card.append(art(s.line.vi), el('div', { class: 'slide-body' },
+      card.append(art(s.line.vi, s.line.en), el('div', { class: 'slide-body' },
         saveButton(s.line),
         el('div', { class: 'slide-center chat' }, s.prev && bubble(s.prev, false), bubble(s.line, true), note(s.line.note))));
     },
 
     phrase(card, { p }) {
       card.classList.add('has-art');
-      card.append(art(p.standard || p.vi), el('div', { class: 'slide-body' },
+      card.append(art(p.standard || p.vi, p.en), el('div', { class: 'slide-body' },
         saveButton(p),
         el('div', { class: 'slide-center' },
           (p.register !== 'neutral' || p.region !== 'all') && el('span', { class: 'meta' },

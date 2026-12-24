@@ -3,7 +3,7 @@
 import { el, renderVi, toast, shuffle, calm } from './ui.js';
 import { getBank, updateEntry, splitNote, recordCard, setDaily } from './store.js';
 import { norm } from './vi.js';
-import { artFor, artURL, metWords, shakyWords, getDay, wordsOf } from './words.js';
+import { SCENES, artForNote, artURL, metWords, shakyWords, getDay, wordsOf } from './words.js';
 import { icon } from './icons.js';
 import { play } from './sound.js';
 import { focusBar } from './slides.js';
@@ -13,19 +13,13 @@ export const DECKS = { saved: 'Saved', daily: 'Daily words', shaky: 'Shaky' };
 
 // ---------- Decks ----------
 
-// The painting for a note: one its English names outright ("to fly a kite" → watercolour-kite),
-// else the one for its most telling Vietnamese word, else any, but always the same one.
-export function noteArt(front, back, id, words) {
-  const english = back.toLowerCase().split(/[^a-z]+/);
-  const named = [...new Set(words.map((w) => w.art))].find((a) => english.includes(a.split('-')[1]));
-  return named ?? artFor(front, words, spareArt(id, words));
-}
+// The painting for a note, or a landscape if nothing fits; always the same one.
+export const noteArt = (front, back, id, words) => artForNote(front, back, words, spareArt(id));
 
-function spareArt(id, words) {
-  const arts = [...new Set(words.map((w) => w.art))];
+function spareArt(id) {
   let h = 7;
   for (const c of id) h = (h * 31 + c.codePointAt(0)) % 100003;
-  return arts[h % arts.length] ?? 'ink-mountain';
+  return SCENES[h % SCENES.length];
 }
 
 const artCache = new Map(); // note text → painting (matching against 500 words isn't free)
