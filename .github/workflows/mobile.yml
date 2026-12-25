@@ -107,15 +107,14 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm, cache-dependency-path: mobile/package-lock.json }
       - run: npm ci
-      - name: Test version, without the database, in simulators
+      - name: Test version, without the database, for simulators
         run: |
           node build.mjs --no-sync && npx cap sync ios
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath dist/sim ARCHS=arm64 -quiet build
-          bash test/ios-smoke.sh dist/sim/Build/Products/Debug-iphonesimulator/App.app shots
+          tar -czf dist/test.tgz -C dist/sim/Build/Products/Debug-iphonesimulator App.app
       - uses: actions/upload-artifact@v7
-        if: always()
-        with: { name: shots-ios, path: mobile/shots }
+        with: { name: ios-test, path: mobile/dist/test.tgz }
       - name: The real app, unsigned
         run: |
           node build.mjs && npx cap sync ios
@@ -128,8 +127,27 @@ jobs:
       - uses: actions/upload-artifact@v7
         with: { name: app-ios, path: mobile/dist/TiengViet.ipa }
 
+  ios-check:
+    needs: ios
+    runs-on: xcode-27
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { device: iPhone 17, name: iphone }
+          - { device: iPad mini, name: ipad }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: ios-test, path: mobile/dist }
+      - run: tar -xzf dist/test.tgz -C dist && bash test/ios-smoke.sh dist/App.app shots "${{ matrix.device }}" ${{ matrix.name }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: 'shots-ios-${{ matrix.name }}', path: mobile/shots }
+
   publish:
-    needs: [android, android-check, ios]
+    needs: [android, android-check, ios, ios-check]
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-26.04
     permissions:
@@ -149,12 +167,13 @@ jobs:
           for d in got/shots-*; do [ -d "$d" ] || continue; for f in "$d"/*; do cp "$f" "checks/$(basename "$d" | sed s/^shots-//)-$(basename "$f")"; done; done
           ls checks | grep -q . || exit 0
           gh release view app-checks > /dev/null 2>&1 || gh release create app-checks --prerelease --target "$GITHUB_SHA" --title "App screenshots (automatic)" --notes "From the last test run in the simulators. Nothing to install here."
+          for old in $(gh release view app-checks --json assets --jq '.assets[].name'); do [ -e "checks/$old" ] || gh release delete-asset app-checks "$old" --yes; done
           gh release upload app-checks checks/* --clobber
       - name: Apps
         run: |
           files=()
           [ "${{ needs.android-check.result }}" = success ] && [ -f got/app-android/TiengViet.apk ] && files+=(got/app-android/TiengViet.apk)
-          [ "${{ needs.ios.result }}" = success ] && files+=(got/app-ios/TiengViet.ipa)
+          [ "${{ needs.ios-check.result }}" = success ] && files+=(got/app-ios/TiengViet.ipa)
           [ ${#files[@]} -gt 0 ] || exit 0
           gh release view apps > /dev/null 2>&1 || gh release create apps --target "$GITHUB_SHA" --title "Phone apps" --notes "The newest build of the Android (.apk) and iPhone (.ipa) apps. How to install: mobile/README.md."
           gh release upload apps "${files[@]}" --clobber
