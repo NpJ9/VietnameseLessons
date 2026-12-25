@@ -1,5 +1,7 @@
 import { el, toast, downloadJSON, pickJSONFile, today, applySettings } from '../ui.js';
 import { TONES, TONE_INFO } from '../vi.js';
+import { openCover } from '../opening.js';
+import { LOGOS, getLogo, logoTile } from '../logos.js';
 import { getSettings, setSettings, exportAll, importAll, hasExtras, resetProgress } from '../store.js';
 
 const MODES = [
@@ -49,7 +51,8 @@ export function render(container) {
   );
 
   container.append(el('section', { class: 'wrap fit' },
-    el('header', { class: 'page-head' }, el('h1', {}, 'Settings')),
+    el('header', { class: 'page-head' }, el('h1', {}, 'Settings'),
+      el('button', { class: 'cover-link', type: 'button', title: 'Opening screen', 'aria-label': 'Opening screen', onclick: openCover }, logoTile(LOGOS[getLogo()]))),
     el('div', { class: 'settings-grid' }, modeGroup, displayCard, dataCard)));
 }
 

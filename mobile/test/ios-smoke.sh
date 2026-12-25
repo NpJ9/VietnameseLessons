@@ -14,10 +14,10 @@ check() { # <device> <name>
     log="$SHOTS/$2-$look.log"
     xcrun simctl ui "$id" appearance "$look"
     xcrun simctl launch --terminate-running-process --console-pty "$id" "$ID" > "$log" 2>&1 &
-    # The app hides its splash screen once the first page is drawn. A new simulator can be very slow.
+    # The app hides its splash screen once the opening screen is drawn. A new simulator can be very slow.
     for _ in $(seq 1 90); do grep -q 'SplashScreen hide' "$log" && break; sleep 2; done
     grep -q 'SplashScreen hide' "$log" || { echo "::error::iOS: no page was drawn on $1"; xcrun simctl io "$id" screenshot "$SHOTS/$2-failed.png"; tail -40 "$log"; exit 1; }
-    sleep 3
+    sleep 5 # the opening screen puts itself together
     xcrun simctl io "$id" screenshot "$SHOTS/$2-$look.png"
     xcrun simctl spawn "$id" launchctl list | grep -q "$ID" || { echo "::error::iOS: the app isn't running on $1"; tail -40 "$log"; exit 1; }
   done

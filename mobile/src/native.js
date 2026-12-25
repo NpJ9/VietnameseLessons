@@ -8,13 +8,13 @@ import { SplashScreen } from '@capacitor/splash-screen';
 
 document.documentElement.classList.add('native', Capacitor.getPlatform());
 
-// ---------- Splash: stays up until the first page is drawn ----------
+// ---------- Splash: stays up until the opening screen (or the first page) is drawn ----------
 const page = document.getElementById('app');
 new MutationObserver((_, seen) => {
-  if (!page.firstElementChild) return;
+  if (!page.firstElementChild && !document.querySelector('.cover')) return;
   seen.disconnect();
   requestAnimationFrame(() => requestAnimationFrame(() => SplashScreen.hide()));
-}).observe(page, { childList: true });
+}).observe(document.body, { childList: true, subtree: true });
 
 // ---------- Android's back button (or back swipe) ----------
 // Close what's open; from a tab go to Today; from Today leave the app.
@@ -24,6 +24,7 @@ function go(hash) {
 }
 
 export function back() {
+  if (document.querySelector('.cover:not(.leaving)')) return App.minimizeApp();
   const dialog = document.querySelector('dialog[open]');
   if (dialog) return dialog.close();
   const pop = document.querySelector('#tone-pop:not([hidden])');

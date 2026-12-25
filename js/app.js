@@ -4,6 +4,7 @@ import { storageWorks } from './store.js';
 import { initSync } from './sync.js';
 import { applySettings, initTonePopover } from './ui.js';
 import { icon } from './icons.js';
+import { initOpening } from './opening.js';
 
 const PAGES = {
   today: { title: 'Today', load: () => import('./pages/today.js') },
@@ -71,6 +72,8 @@ async function route() {
   }
   window.scrollTo(0, 0);
 }
+
+initOpening(); // before the wait for the database, so there's something to look at
 
 // Restore from the database (if server.py is running) before anything reads localStorage.
 if ((await initSync()) === 'down') document.getElementById('sync-warning').hidden = false;

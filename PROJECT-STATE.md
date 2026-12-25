@@ -5,6 +5,7 @@ Update the "Where I left off" and "Next up" sections whenever you stop.
 
 ## Where I left off
 
+- **25 Dec (opening screen)**: opening the site or app shows a cover: a misty bay, the logo putting itself together, then the tone marks dropping onto "Tieng Viet". **Ten logos to choose from** with the pill at the bottom (arrows, ← → keys or swipe). The choice is kept on that device and also shows in the side bar and browser tab. To see the cover again: the logo in the side bar, or the one at the top of Settings.
 - **25 Dec**: Android and iPhone apps in [mobile/](mobile/README.md), made with Capacitor from this same code. They work offline and merge with other devices afterwards. GitHub Actions builds and checks both on each push. The website is unchanged.
 - **24 Dec (third round)**: everything simplified around one rule: **a page is the height of the screen**.
   - No scrolling on desktop, tablet or an upright phone. Only Settings on very small phones, and pages on a phone held sideways, still scroll a little.
@@ -19,10 +20,11 @@ Update the "Where I left off" and "Next up" sections whenever you stop.
 - **24 Dec (first round)**: five daily words ([data/words.txt](data/words.txt), 500 words), paintings in `img/`, charts on Progress.
 - **24 Dec (watercolour)**: every word has its own watercolour that shows what it means (496 pictures; only true synonyms like chờ/đợi share one). All pictures are watercolour or ink wash; the older cyanotype, sunlit and general pictures are gone. The site now looks like rice paper: ink text, jade accent, red seal, ink hills along the foot of each page. In a quiz a landscape shows while I answer, then the word's picture.
 - **33 lessons**: Units 0-10, 3 lessons each. Lessons and daily words are all written by Claude, **none checked by a native speaker yet**.
-- `tests.html`: **155/155 passing**.
+- `tests.html`: **158/158 passing**.
 
 ## Next up
 
+0. **Pick a logo.** Then: take out the pill and the other nine, use it as the phone apps' icon and splash (`mobile/assets/make_icons.py` still draws the old red ế), and set it as the icon in `index.html`.
 1. Go through [content/TODO-check.md](content/TODO-check.md) with my partner (the daily words section first, since I see those every day; Unit 10 Da Nang words and Unit 9 texting matter most). Fix the lesson files, then set `"verified": true` in each one checked.
 2. Use it daily for a week and note what's annoying.
 3. Ideas not started (ask before building; see PLAN.md §11 for things deliberately out of scope):
@@ -83,6 +85,7 @@ Small extras not in the plan:
 - **Writing in My test**: `writingEx.toItem(lesson.writing)` gives `{ type: 'writing', prompt, model, hint? }`. `writing` is in the runner's `TYPES`; it resolves `{ ungraded: true }`, so `runSet` counts it in `written` (not the score) and skips the extra Next press. In a lesson, `onskip` adds a Skip button. `scoreText` shows "… · 2 written". Writing loads `knownForms()` itself when `ctx.forms` isn't passed. Not allowed in lesson `exercises` (validator still rejects it there).
 - **Module tests**: `js/pages/test.js`, route `#/test/<unit n>`. All exercises from the unit's lessons, shuffled; results per lesson at the end. Stored in `progress.units[n] = { bestScore, lastScore, lastDone }` via `recordUnitTest` (ticks Practice). Pass = `TEST_PASS` (0.8) in `store.js`. `unitProgress(unit, progress)` in `content.js`. Shown in the unit's panel on Lessons and on the last lesson's summary.
 - **Flashcards**: `js/flashcards.js`. `deckCards(deck, words)` builds the Saved, Daily words and Shaky decks; `flipCard` is one card; `study` runs a deck (shaky cards first). Saved cards set the note's `shaky` flag; daily words add to `progress.words.seen` through `recordCard`, so they also feed "Shaky words" in Practice. `noteArt` picks the painting (see Paintings).
+- **Opening screen**: `js/opening.js` (the cover, shown when the address is Today) and `js/logos.js` (the ten logos as SVG). `js/wordmarks.js` is made by `tools/make_wordmarks.py`: "Tiếng Việt" as outlines with the marks separate, so no extra fonts load. The `a-*` classes in a logo say how each part arrives ("Opening" in `css/style.css`). It covers the wait for the database. A link to a lesson skips it.
 - **Sound**: `js/sound.js`. `play(name)` for effects, `playTone(tone)` after a tone question (a glide in the shape of that tone, Northern). Only the quiz frame, the exercises and card study call it. To add one, add a line to `SOUNDS`; `tests.html` checks it's in key and doesn't clip. Setting: `sound` in `vd.settings.v1`.
 - **Page height**: `.fit` in `css/style.css` is `--vh` minus `--tabs`. `--vh` is the visible height (`js/app.js` shrinks it while a phone's keyboard is open). `.focus` pages (lessons, quizzes, study) hide the phone tab bar. Text on cards is sized with container units (`cqw`, `cqh`), so it shrinks to fit.
 - **Quiz frame**: `runSet` in `js/exercises/index.js` builds it once and exercises fill `.exercise`. They talk to it through `ctx.ui`: `say(kind, ...nodes)` for the answer bar, `action(label, run)` for the main button, `extra(label, run)` for a second one. Keys 1–6 pick an option, Enter is the main button.
@@ -110,6 +113,7 @@ js/vi.js                     NFC, stripTones, stripAll, toneOf, grade, diff, did
 js/ui.js                     el(), renderVi(), tone popover, toasts, applySettings
 js/flashcards.js             flashcard decks, the turning card, study mode
 js/sound.js                  sound effects and reverb (Web Audio)
+js/opening.js, logos.js      opening screen; the ten logos (wordmarks.js: the name as outlines)
 js/icons.js, save-button.js  line icons; the + button that saves a line to the bank
 js/content.js                loads units/lessons (NFC), knownForms() for writing checks
 js/validate.js               lesson file validator (used by tests.html)

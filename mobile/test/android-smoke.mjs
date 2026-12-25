@@ -42,15 +42,21 @@ const see = (re, seconds) => until(`seeing ${re}`, () => screen().find((n) => re
 async function tap(re) { const n = await see(re); sh(`input tap ${Math.round(n.x)} ${Math.round(n.y)}`); }
 const back = () => sh('input keyevent KEYCODE_BACK');
 const launch = () => sh(`am start -W -n ${ID}/.MainActivity`);
+async function enter() { await tap(/^Bắt đầu$/); await see(/^Five/); }
 const ok = (msg) => console.log(`✔ ${msg}`);
 
 console.log('WebView', sh('dumpsys webviewupdate').match(/Current WebView package.*/)?.[0]);
 adb('install', '-r', apk);
 launch();
-await see(/^Five/, 90);
+await see(/^Bắt đầu$/, 90);
+await sleep(3000);
+shot('opening');
+await tap(/^Next logo$/);
+await see(/^2\/10$/);
+await enter();
 await sleep(1500);
 shot('today');
-ok('opens on Today');
+ok('opens on the opening screen, and Start goes to Today');
 
 await tap(/^Lessons$/);
 await see(/^(Start|Continue)$/);
@@ -73,7 +79,7 @@ sh('cmd connectivity airplane-mode enable');
 sh(`am force-stop ${ID}`);
 await sleep(1500);
 launch();
-await see(/^Five/);
+await enter();
 ok('opens with no connection');
 await tap(/^Practice$/);
 await tap(/Translate/);
@@ -100,7 +106,10 @@ sh('cmd uimode night yes');
 await sleep(1000);
 sh(`am force-stop ${ID}`);
 launch();
-await see(/^Five/);
+await see(/^Bắt đầu$/);
+await sleep(3000);
+shot('opening-dark');
+await enter();
 await sleep(1500);
 shot('dark');
 sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1');

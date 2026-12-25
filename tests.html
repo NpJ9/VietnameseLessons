@@ -30,6 +30,7 @@
     import * as gen from './js/practice-gen.js';
     import * as cards from './js/flashcards.js';
     import * as sound from './js/sound.js';
+    import * as logos from './js/logos.js';
 
     const results = [];
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -244,6 +245,15 @@
       eq('every sound makes a sound', peaks.filter(([, x]) => !(x > 0.01)), []);
       eq('no sound clips', peaks.filter(([, x]) => x >= 0.95), []);
       eq('every note is in D major', sound.SOUND_NAMES.filter((n) => sound.notesOf(n).some((m) => !inKey.has(m % 12))), []);
+    }
+
+    // --- logos ---
+    {
+      const L = logos.LOGOS;
+      eq('ten different logos', new Set(L.map((l) => l.id)).size, 10);
+      eq('every wordmark has its four marks', L.filter((l) => logos.wordmark(l).querySelectorAll('.wordmark-mark').length !== 4).map((l) => l.id), []);
+      const svgs = L.map((l) => [l.id, decodeURIComponent(logos.favicon(l).split(',').slice(1).join(','))]);
+      eq('every tab icon is a drawing with its colours filled in', svgs.filter(([, s]) => /var\(|undefined|NaN/.test(s) || new DOMParser().parseFromString(s, 'image/svg+xml').querySelector('parsererror')).map(([id]) => id), []);
     }
 
     // --- render ---

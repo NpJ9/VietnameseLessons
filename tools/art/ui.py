@@ -1,5 +1,6 @@
 """The site's own bits of brushwork, saved as see-through masks so CSS can colour them:
-python tools/art/ui.py → img/ui/mist.webp (hills along the foot of every page), img/ui/stroke.webp (the current page)."""
+python tools/art/ui.py → img/ui/mist.webp (hills along the foot of every page), img/ui/stroke.webp (the current page),
+img/ui/cover-1.webp and cover-2.webp (the opening screen's far and near peaks, which drift past each other)."""
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
@@ -43,4 +44,24 @@ def stroke(W=640, H=150):
     save(np.asarray(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.8)), np.float32) / 255, 'stroke.webp')
 
 
-if __name__ == '__main__': OUT.mkdir(parents=True, exist_ok=True); mist(); stroke()
+def cover(W=2000, H=640):
+    """limestone peaks like Hạ Long's: steep sides, round tops, standing in mist. One picture for each distance"""
+    x = np.arange(W); y = np.arange(H)[:, None]
+    for n, (seed, count, tall, wide, dark, fall, base) in enumerate(((3, 15, 430, (45, 105), .34, 330, 640), (14, 11, 330, (50, 120), .52, 250, 660)), 1):
+        rng = np.random.default_rng(seed); A = np.zeros((H, W), np.float32)
+        spots = (np.arange(count) + rng.uniform(.15, .85, count)) * W / count
+        for c in rng.permutation(count):  # peaks overlap in no special order, each lost in mist at its foot
+            w = rng.uniform(*wide); h = tall * rng.uniform(.38, 1)
+            u = np.abs(x - spots[c] - 14 * np.sin(x / 37 + c)) / w
+            r = h * np.exp(-u ** 2.6 * .8) + h * .3 * np.exp(-((x - spots[c] - w * rng.uniform(-1.3, 1.3)) / (w * .7)) ** 2)
+            r = base - r + np.interp(x, np.linspace(0, W, 420), rng.normal(0, 1, 420)) * 2.4 + 5 * (noise((1, W), 26, rng)[0] - .5) * 2
+            d = y - r[None]; m = np.clip(d / 1.6 + .5, 0, 1) * np.clip((base - r[None]) / 24, 0, 1)
+            streak = noise((H, W), 34, rng, 2); streak = np.clip((streak - .5) * 1.6, -.5, .5)  # upright creases in the rock
+            ink = dark * np.exp(-np.clip(d, 0, None) / fall) * (.78 + .35 * noise((H, W), 150, rng) + .4 * streak * np.exp(-np.clip(d, 0, None) / 110))
+            ink += dark * .28 * np.exp(-np.clip(d, 0, None) / 7) # a darker line where the brush first touched
+            A = A * (1 - m * .8) + ink * m
+        A *= np.clip((H - y) / 90, 0, 1) ** .8
+        save(A * (1 - .1 * noise((H, W), 5, rng, 1)), f'cover-{n}.webp')
+
+
+if __name__ == '__main__': OUT.mkdir(parents=True, exist_ok=True); mist(); stroke(); cover()

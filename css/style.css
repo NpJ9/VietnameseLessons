@@ -1,7 +1,7 @@
 /* Rice paper, ink, jade and one vermilion seal: the site is the mount, the watercolours carry the colour.
    Jade means "go", leaf green means "right"; vermilion is kept for the seal, "today" and "next".
    Every page is a .fit: exactly as tall as the screen, with the paintings taking up the slack.
-   Sections: tokens → base → shell → page → shared parts → today → lessons → practice →
+   Sections: tokens → base → shell → opening → page → shared parts → today → lessons → practice →
              slideshow → quiz → result → bank → study → progress → settings → motion */
 
 /* ---------- Tokens ---------- */
@@ -24,6 +24,8 @@
   --danger: #ac2b22;
   --focus: #1f7a92;
   --mist: rgb(52 74 74 / 0.42);
+  /* Logos (js/logos.js) */
+  --l-ink: #22282a; --l-paper: #f3ecdd; --l-red: #b5352a; --l-jade: #1d6457; --l-gold: #d39a35; --l-bronze: #8a6424;
 
   /* Calendar and charts: one hue, light → dark */
   --seq-1: #84b8a6; --seq-2: #5a9e8b; --seq-3: #34806f; --seq-4: #17574b;
@@ -67,6 +69,7 @@
     --danger: #ff9a8c;
     --focus: #86cfe2;
     --mist: rgb(150 184 178 / 0.2);
+    --l-ink: #f0e9d9; --l-paper: #121a1c; --l-red: #e8614b; --l-jade: #6fb8a3; --l-gold: #e6b04f; --l-bronze: #cf9d45;
     --seq-1: #2f6a5e; --seq-2: #4c9484; --seq-3: #7cc0ae; --seq-4: #bfe9dc;
     --t-ngang: #bfc3c0; --t-huyen: #8fbcf5; --t-sac: #ff9284;
     --t-hoi: #93d08a; --t-nga: #d0a6f7; --t-nang: #f7b26f;
@@ -121,9 +124,13 @@ img { display: block; max-width: 100%; height: auto; background: var(--surface-2
 /* ---------- Shell: side bar on wide screens, tab bar on phones and small tablets ---------- */
 .side a { text-decoration: none; color: var(--muted); }
 .side a.brand { display: flex; align-items: center; gap: 0.7rem; color: var(--text); font-family: var(--brush); font-weight: 700; }
-/* A carved seal, never quite square */
-.brand-mark { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 7px 5px 8px 4px; background: var(--seal); color: var(--seal-text); box-shadow: inset 0 0 0 2px var(--seal), inset 0 0 0 3px color-mix(in srgb, var(--seal-text) 70%, transparent); font-size: 1.25rem !important; line-height: 1 !important; }
-.brand-name { font-size: 1.2rem !important; line-height: 1.2 !important; }
+.brand-mark { width: 38px; height: 38px; flex: none; }
+.brand-name .wordmark { display: block; height: 1.75rem; width: auto; max-width: 128px; }
+/* The logo as an app icon */
+.logo-tile { display: block; width: 100%; aspect-ratio: 1; border-radius: 23%; background: var(--l-bg); box-shadow: 0 0 0 1px rgb(90 70 30 / 0.16); overflow: hidden; }
+.logo-tile svg { display: block; width: 100%; height: 100%; }
+.wordmark { overflow: visible; }
+.wordmark-letters { fill: var(--l-ink); } .wordmark-mark { fill: var(--l-red); }
 .side nav, .side-foot { display: flex; }
 .side :is(nav, .side-foot) a { position: relative; isolation: isolate; display: flex; align-items: center; min-height: 46px; border-radius: var(--radius-sm); font-size: 0.95rem; font-weight: 500; transition: color 0.15s; }
 .side :is(nav, .side-foot) a.active { color: var(--accent); font-weight: 600; }
@@ -170,6 +177,112 @@ img { display: block; max-width: 100%; height: auto; background: var(--surface-2
 
 .banner { padding: 0.6rem 16px; text-align: center; }
 .banner-warn { background: var(--warn-bg); color: var(--warn); }
+
+/* ---------- Opening: the cover over the page until I press Start ---------- */
+.has-cover { overflow: hidden; }
+.cover {
+  position: fixed; inset: 0; z-index: 60; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  display: grid; grid-template-rows: 1fr auto; justify-items: center;
+  padding: calc(1.5rem + env(safe-area-inset-top)) 1rem calc(1.1rem + env(safe-area-inset-bottom));
+}
+.cover-scene, .cover-scene > div { position: absolute; }
+.cover-scene { inset: 0; background: linear-gradient(#f6f1e5, #f3ecdd 45%, #e6dfcc); color: #2b4a47; animation: fade 0.5s ease-out; }
+.cover-moon {
+  left: 50%; top: 37%; width: min(118vw, 74vh); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, #fffdf6 0 58%, rgb(255 253 246 / 0.55) 66%, transparent); animation: cover-moon 2.4s var(--ease) backwards;
+}
+.cover { --shore: 23vh; --l-paper: #fffdf6; } /* where the water starts; and a logo's gaps match the moon behind it */
+.cover-hill {
+  position: absolute; inset: auto -7% var(--shore); height: 34vh; background: var(--hill);
+  -webkit-mask: var(--art) 50% 100% / max(100%, 116vh) 100% no-repeat; mask: var(--art) 50% 100% / max(100%, 116vh) 100% no-repeat;
+  animation: cover-rise 1.8s var(--ease) var(--late) backwards, cover-drift var(--slow) ease-in-out infinite alternate;
+}
+.cover-hill.h1 { --art: url(../img/ui/cover-1.webp); --hill: #6d8f8a; --slow: 46s; --far: 1.2%; --late: 0s; }
+.cover-hill.h2 { --art: url(../img/ui/cover-2.webp); --hill: #46706a; --slow: 34s; --far: -2.2%; --late: 0.12s; height: 27vh; }
+/* The bay: the near peaks again, upside down and faint */
+.cover-scene > .cover-water { inset: auto 0 0; height: var(--shore); overflow: hidden; background: linear-gradient(#e9e6d8, #d3dcd0); animation: fade 1.4s ease-out 0.3s backwards; }
+.cover-water .cover-hill { inset: 0 -7% auto; scale: 1 -1; opacity: 0.38; animation-name: none, cover-drift; }
+.cover-birds { left: 62%; top: 24%; width: clamp(64px, 9vw, 120px); opacity: 0.55; animation: cover-birds 70s linear -8s infinite; }
+.cover-boat { left: 16%; bottom: calc(var(--shore) - 3.2vh); width: clamp(54px, 6.5vw, 96px); opacity: 0.85; animation: cover-boat 90s linear -20s infinite; }
+.cover-boat svg { fill: currentColor; animation: cover-bob 5s ease-in-out infinite alternate; }
+.cover-scene svg { display: block; width: 100%; }
+
+.cover-brand { position: relative; align-self: center; display: grid; justify-items: center; gap: clamp(0.9rem, 3vh, 1.8rem); padding-bottom: 8vh; }
+.cover-logo { width: min(56vw, 36vh, 320px); min-width: 96px; aspect-ratio: 1; }
+.cover-logo svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cover-word { margin: 0; line-height: 0; }
+.cover-word .wordmark { width: min(74vw, 48vh, 440px); min-width: 160px; height: auto; }
+
+.cover-foot { position: relative; display: grid; justify-items: center; gap: clamp(0.8rem, 2.4vh, 1.3rem); animation: fade 0.6s ease-out 1s backwards; }
+.cover-start { min-width: 190px; font-size: 1.1rem; }
+.cover-pick { display: flex; align-items: center; height: 48px; padding: 0 2px; border-radius: 99px; border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 88%, transparent); }
+.cover-pick button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 0.85rem; cursor: pointer; }
+.cover-tile { width: 32px; margin-right: 0.6rem; }
+.cover-name { width: 5.6rem; font-size: 0.95rem; font-weight: 500; line-height: 1.4; white-space: nowrap; }
+.cover-count { width: 2.6rem; text-align: right; font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .cover-pick button:hover { color: var(--accent); } }
+.cover-link { width: 40px; margin-left: auto; padding: 0; border: 0; border-radius: 10px; background: none; cursor: pointer; }
+
+/* Phones held sideways: the logo beside its name */
+@media (max-height: 480px) and (orientation: landscape) {
+  .cover { padding-top: 0.5rem; }
+  .cover-brand { grid-auto-flow: column; align-items: center; gap: 1.6rem; padding: 0; }
+  .cover-logo { width: 42vh; } .cover-word .wordmark { width: min(40vw, 340px); }
+  .cover-foot { grid-auto-flow: column; align-items: center; }
+}
+@media (prefers-color-scheme: dark) {
+  .cover-scene { background: linear-gradient(#0c1416, #121a1c 45%, #182527); color: #050a0b; }
+  .cover { --l-paper: #1f2d2f; }
+  .cover-scene > .cover-water { background: linear-gradient(#1a2829, #131d1f); }
+  .cover-moon { background: radial-gradient(closest-side, #1f2d2f 0 58%, rgb(31 45 47 / 0.5) 66%, transparent); }
+  .cover-hill.h1 { --hill: #3f5c59; } .cover-hill.h2 { --hill: #2a4744; }
+  .cover-birds { color: #9db8b1; }
+}
+
+/* How the parts of a logo arrive. Each runs from somewhere to where it's drawn. */
+.cover-logo { --wait: 0.45s; } .quick .cover-logo { --wait: 0s; }
+.cover-logo [class^="a-"] { transform-box: fill-box; transform-origin: 50% 50%; animation: 0.75s var(--ease) calc(var(--wait) + var(--d, 0s)) backwards; }
+.cover-logo .a-pop { animation-name: a-pop; }
+.cover-logo .a-rise { animation-name: a-rise; }
+.cover-logo .a-drop { animation-name: a-drop; animation-timing-function: cubic-bezier(.3, 1.5, .5, 1); }
+.cover-logo .a-fall { animation-name: a-fall; }
+.cover-logo .a-lift { animation-name: a-lift; }
+.cover-logo .a-draw { stroke-dasharray: 1; animation-name: a-draw; }
+.cover-logo .a-turn { animation-name: a-turn; animation-duration: 1.5s; transform-box: view-box; }
+.cover-logo .a-turn.back { --from: 100deg; }
+.cover-logo .a-bloom { animation-name: a-bloom; transform-box: view-box; transform-origin: 50% 66%; }
+.cover-logo .a-swing { animation-name: a-swing; animation-duration: 3.2s; transform-box: view-box; transform-origin: 50% 5%; }
+.cover-logo .a-glow { animation-name: fade; }
+.cover-logo .a-sail { animation-name: a-sail; animation-duration: 1.3s; }
+.cover-logo .a-slither { animation-name: a-slither; animation-duration: 1.2s; }
+.cover-logo .a-fan { animation-name: a-fan; animation-duration: 1s; transform-box: view-box; transform-origin: 50% 79%; }
+@keyframes a-pop { from { opacity: 0; transform: scale(0.6); } }
+@keyframes a-rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes a-drop { from { opacity: 0; transform: translateY(-46px); } }
+@keyframes a-fall { from { opacity: 0; transform: translate(-34px, -48px); } }
+@keyframes a-lift { from { opacity: 0; transform: translate(-22px, 34px); } }
+@keyframes a-draw { from { stroke-dashoffset: 1; opacity: 0; } 15% { opacity: 1; } to { stroke-dashoffset: 0; } }
+@keyframes a-turn { from { opacity: 0; transform: rotate(var(--from, -100deg)); } }
+@keyframes a-bloom { from { opacity: 0; transform: scale(0.3); } }
+@keyframes a-swing { 0% { opacity: 0; transform: rotate(-16deg); } 20% { opacity: 1; } 35% { transform: rotate(10deg); } 58% { transform: rotate(-6deg); } 80% { transform: rotate(2.5deg); } }
+@keyframes a-sail { from { opacity: 0; transform: translateX(-60px) rotate(-4deg); } }
+@keyframes a-slither { from { opacity: 0; transform: translate(-50px, 14px) scaleX(1.18); } }
+@keyframes a-fan { from { opacity: 0; transform: rotate(var(--a)); } }
+/* The name first appears without its marks, then they drop into place. */
+.cover-word .wordmark-letters { animation: a-rise 0.7s var(--ease) calc(var(--wait2) + 0s) backwards; }
+.cover-word .wordmark-mark { transform-box: fill-box; animation: mark-drop 0.5s cubic-bezier(.3, 1.5, .5, 1) calc(var(--wait2) + 0.55s + var(--i) * 0.11s) backwards; }
+.cover-word { --wait2: 1s; } .quick .cover-word { --wait2: 0.15s; }
+@keyframes mark-drop { from { opacity: 0; transform: translateY(-90px); } }
+@keyframes cover-moon { from { opacity: 0; transform: translateY(12vh) scale(0.92); } }
+@keyframes cover-rise { from { opacity: 0; transform: translateY(9vh); } }
+@keyframes cover-drift { from { translate: calc(var(--far) * -1) 0; } to { translate: var(--far) 0; } }
+@keyframes cover-birds { from { transform: translate(-60vw, 6vh); } to { transform: translate(50vw, -8vh); } }
+@keyframes cover-boat { from { transform: translateX(-30vw); } to { transform: translateX(95vw); } }
+@keyframes cover-bob { from { transform: rotate(-1.2deg) translateY(-1px); } to { transform: rotate(1.2deg) translateY(1px); } }
+/* Leaving: the picture fades, and the logo goes to the side bar (opening.js) */
+.cover.leaving { pointer-events: none; }
+.cover.leaving :is(.cover-scene, .cover-word, .cover-foot) { opacity: 0; transition: opacity 0.45s ease-out; }
+.cover.leaving :is(.cover-scene, .cover-foot) { animation: none; }
 
 /* ---------- Page ---------- */
 .wrap { max-width: 1680px; margin: 0 auto; padding: 1.25rem var(--gutter); }
