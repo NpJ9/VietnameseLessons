@@ -1,6 +1,6 @@
-"""The site's own bits of brushwork, saved as see-through masks so CSS can colour them:
+"""The site's own bits of brushwork, saved see-through (black ones are masks for CSS to colour):
 python tools/art/ui.py → img/ui/mist.webp (hills along the foot of every page), img/ui/stroke.webp (the current page),
-img/ui/cover-1.webp and cover-2.webp (the opening screen's far and near peaks, which drift past each other)."""
+img/ui/cover-1.webp and cover-2.webp (the opening screen's far and near peaks; also -dark)."""
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
@@ -15,8 +15,8 @@ def noise(shape, cell, rng, oct=3):
     return (out - out.min()) / (out.max() - out.min())
 
 
-def save(a, name):
-    a = np.clip(a, 0, 1); im = np.zeros((*a.shape, 4), np.uint8); im[..., 3] = (a * 255).astype(np.uint8); Image.fromarray(im).save(OUT / name, quality=70, alpha_quality=60, method=6)
+def save(a, name, colour=(0, 0, 0)):
+    a = np.clip(a, 0, 1); im = np.zeros((*a.shape, 4), np.uint8); im[..., :3] = colour; im[..., 3] = (a * 255).astype(np.uint8); Image.fromarray(im).save(OUT / name, quality=70, alpha_quality=60, method=6)
 
 
 def mist(W=2000, H=480):
@@ -44,6 +44,10 @@ def stroke(W=640, H=150):
     save(np.asarray(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.8)), np.float32) / 255, 'stroke.webp')
 
 
+# These move, so they're saved in their colours: a mask would be worked out again on every frame.
+COVER = {1: {'': (109, 143, 138), '-dark': (63, 92, 89)}, 2: {'': (70, 112, 106), '-dark': (42, 71, 68)}}
+
+
 def cover(W=2000, H=640):
     """limestone peaks like Hạ Long's: steep sides, round tops, standing in mist. One picture for each distance"""
     x = np.arange(W); y = np.arange(H)[:, None]
@@ -61,7 +65,8 @@ def cover(W=2000, H=640):
             ink += dark * .28 * np.exp(-np.clip(d, 0, None) / 7) # a darker line where the brush first touched
             A = A * (1 - m * .8) + ink * m
         A *= np.clip((H - y) / 90, 0, 1) ** .8
-        save(A * (1 - .1 * noise((H, W), 5, rng, 1)), f'cover-{n}.webp')
+        A *= 1 - .1 * noise((H, W), 5, rng, 1)
+        for look, c in COVER[n].items(): save(A, f'cover-{n}{look}.webp', c)
 
 
 if __name__ == '__main__': OUT.mkdir(parents=True, exist_ok=True); mist(); stroke(); cover()

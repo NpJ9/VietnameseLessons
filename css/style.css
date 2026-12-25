@@ -193,17 +193,17 @@ img { display: block; max-width: 100%; height: auto; background: var(--surface-2
 }
 .cover { --shore: 23vh; --l-paper: #fffdf6; } /* where the water starts; and a logo's gaps match the moon behind it */
 .cover-hill {
-  position: absolute; inset: auto -7% var(--shore); height: 34vh; background: var(--hill);
-  -webkit-mask: var(--art) 50% 100% / max(100%, 116vh) 100% no-repeat; mask: var(--art) 50% 100% / max(100%, 116vh) 100% no-repeat;
-  animation: cover-rise 1.8s var(--ease) var(--late) backwards, cover-drift var(--slow) ease-in-out infinite alternate;
+  position: absolute; inset: auto -7% var(--shore); height: 34vh; background: var(--art) 50% 100% / max(100%, 116vh) 100% no-repeat;
+  animation: cover-rise 1.8s var(--ease) var(--late) backwards;
 }
-.cover-hill.h1 { --art: url(../img/ui/cover-1.webp); --hill: #6d8f8a; --slow: 46s; --far: 1.2%; --late: 0s; }
-.cover-hill.h2 { --art: url(../img/ui/cover-2.webp); --hill: #46706a; --slow: 34s; --far: -2.2%; --late: 0.12s; height: 27vh; }
+.cover-hill.h1 { --art: url(../img/ui/cover-1.webp); --late: 0s; }
+.cover-hill.h2 { --art: url(../img/ui/cover-2.webp); --late: 0.12s; height: 27vh; }
+/* Only the boat and birds keep moving: the hills fill the screen, and redrawing them non-stop is hard on phones. */
 /* The bay: the near peaks again, upside down and faint */
 .cover-scene > .cover-water { inset: auto 0 0; height: var(--shore); overflow: hidden; background: linear-gradient(#e9e6d8, #d3dcd0); animation: fade 1.4s ease-out 0.3s backwards; }
-.cover-water .cover-hill { inset: 0 -7% auto; scale: 1 -1; opacity: 0.38; animation-name: none, cover-drift; }
+.cover-water .cover-hill { inset: 0 -7% auto; scale: 1 -1; opacity: 0.38; animation: none; }
 .cover-birds { left: 62%; top: 24%; width: clamp(64px, 9vw, 120px); opacity: 0.55; animation: cover-birds 70s linear -8s infinite; }
-.cover-boat { left: 16%; bottom: calc(var(--shore) - 3.2vh); width: clamp(54px, 6.5vw, 96px); opacity: 0.85; animation: cover-boat 90s linear -20s infinite; }
+.cover-boat { left: 16%; bottom: calc(var(--shore) - 3.2vh); width: clamp(54px, 6.5vw, 96px); opacity: 0.85; animation: cover-boat 80s ease-in-out -20s infinite alternate; }
 .cover-boat svg { fill: currentColor; animation: cover-bob 5s ease-in-out infinite alternate; }
 .cover-scene svg { display: block; width: 100%; }
 
@@ -235,7 +235,7 @@ img { display: block; max-width: 100%; height: auto; background: var(--surface-2
   .cover { --l-paper: #1f2d2f; }
   .cover-scene > .cover-water { background: linear-gradient(#1a2829, #131d1f); }
   .cover-moon { background: radial-gradient(closest-side, #1f2d2f 0 58%, rgb(31 45 47 / 0.5) 66%, transparent); }
-  .cover-hill.h1 { --hill: #3f5c59; } .cover-hill.h2 { --hill: #2a4744; }
+  .cover-hill.h1 { --art: url(../img/ui/cover-1-dark.webp); } .cover-hill.h2 { --art: url(../img/ui/cover-2-dark.webp); }
   .cover-birds { color: #9db8b1; }
 }
 
@@ -275,9 +275,8 @@ img { display: block; max-width: 100%; height: auto; background: var(--surface-2
 @keyframes mark-drop { from { opacity: 0; transform: translateY(-90px); } }
 @keyframes cover-moon { from { opacity: 0; transform: translateY(12vh) scale(0.92); } }
 @keyframes cover-rise { from { opacity: 0; transform: translateY(9vh); } }
-@keyframes cover-drift { from { translate: calc(var(--far) * -1) 0; } to { translate: var(--far) 0; } }
 @keyframes cover-birds { from { transform: translate(-60vw, 6vh); } to { transform: translate(50vw, -8vh); } }
-@keyframes cover-boat { from { transform: translateX(-30vw); } to { transform: translateX(95vw); } }
+@keyframes cover-boat { from { transform: translateX(-12vw); } to { transform: translateX(62vw); } }
 @keyframes cover-bob { from { transform: rotate(-1.2deg) translateY(-1px); } to { transform: rotate(1.2deg) translateY(1px); } }
 /* Leaving: the picture fades, and the logo goes to the side bar (opening.js) */
 .cover.leaving { pointer-events: none; }

@@ -42,15 +42,22 @@ const see = (re, seconds) => until(`seeing ${re}`, () => screen().find((n) => re
 async function tap(re) { const n = await see(re); sh(`input tap ${Math.round(n.x)} ${Math.round(n.y)}`); }
 const back = () => sh('input keyevent KEYCODE_BACK');
 const launch = () => sh(`am start -W -n ${ID}/.MainActivity`);
+const animations = (on) => { for (const k of ['window_animation', 'transition_animation', 'animator_duration']) sh(`settings put global ${k}_scale ${on ? 1 : 0}`); };
 async function enter() { await tap(/^Bắt đầu$/); await see(/^Five/); }
 const ok = (msg) => console.log(`✔ ${msg}`);
 
 console.log('WebView', sh('dumpsys webviewupdate').match(/Current WebView package.*/)?.[0]);
 adb('install', '-r', apk);
+animations(true);
+launch();
+await sleep(9000);
+shot('opening');
+await until('the opening screen staying up', () => front().includes(ID), 10);
+// Android can only list what's on the screen while nothing moves, and the opening screen's boat never stops.
+animations(false);
+sh(`am force-stop ${ID}`);
 launch();
 await see(/^Bắt đầu$/, 90);
-await sleep(3000);
-shot('opening');
 await tap(/^Next logo$/);
 await see(/^2\/10$/);
 await enter();
@@ -107,7 +114,7 @@ await sleep(1000);
 sh(`am force-stop ${ID}`);
 launch();
 await see(/^Bắt đầu$/);
-await sleep(3000);
+await sleep(1000);
 shot('opening-dark');
 await enter();
 await sleep(1500);
