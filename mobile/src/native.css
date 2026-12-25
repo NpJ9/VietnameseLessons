@@ -1,0 +1,28 @@
+/* Only in the phone apps, after css/style.css. */
+
+/* Being offline is normal on a phone, and the work is sent later (js/sync.js), so no warning. */
+#sync-warning { display: none !important; }
+
+/* Feel like an app, not a page */
+html { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+body { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+
+/* There's no browser bar round the page, so it has to clear the status bar, notch and home bar itself.
+   style.css already does this for phones held upright. */
+.wrap {
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+}
+@media (max-width: 639px) { .wrap.focus { padding-inline: 0.6rem; } }
+@media (min-width: 640px) { .wrap.focus { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); } }
+@media (min-width: 900px) {
+  body { padding-left: calc(var(--side) + env(safe-area-inset-left)); }
+  .side {
+    width: calc(var(--side) + env(safe-area-inset-left));
+    padding-top: calc(1.4rem + env(safe-area-inset-top)); padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    padding-left: calc(0.75rem + env(safe-area-inset-left));
+  }
+  .wrap { padding-left: var(--gutter); }
+  .wrap, .wrap.focus { padding-top: calc(1.25rem + env(safe-area-inset-top)); padding-bottom: calc(1.25rem + env(safe-area-inset-bottom)); }
+}

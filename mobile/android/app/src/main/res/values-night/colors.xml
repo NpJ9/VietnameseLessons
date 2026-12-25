@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Moonlight. The same as the tokens at the top of css/style.css. -->
+<resources>
+    <color name="paper">#121A1C</color>
+    <color name="colorPrimary">#83C9B4</color>
+    <color name="colorPrimaryDark">#121A1C</color>
+    <color name="colorAccent">#83C9B4</color>
+</resources>

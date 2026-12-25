@@ -3,3 +3,5 @@ tools/
 content/
 *.md
 data/progress.db*
+mobile/
+.github/

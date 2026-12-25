@@ -119,6 +119,10 @@ It's a static site: deploy the folder as it is. There's no build command and no 
 
 Your data doesn't travel with the deploy unless sync is set up (above); otherwise export locally and import on the live site.
 
+## Phone apps
+
+The Android and iPhone apps are built from this same code. See [mobile/README.md](mobile/README.md) to install or change them.
+
 ## Files
 
 ```
@@ -130,6 +134,8 @@ js/app.js             hash router
 js/store.js           localStorage wrapper, export/import, progress and streak
 js/words.js           the five daily words
 js/slides.js          slideshow used by lessons and daily words
+js/sync.js            keeps progress in step with the database
+js/merge.js           joins two devices' offline work (phone apps only)
 js/vi.js              Vietnamese text helpers (NFC, tones, grading, diff)
 js/ui.js              DOM helpers, renderVi, tone popover, toasts
 js/flashcards.js      flashcard decks and study mode
@@ -145,6 +151,7 @@ data/units.json       unit order and lesson ids
 data/lessons/*.json   lesson content
 tools/                word list checker, painting scripts
 content/TODO-check.md things to verify with a native speaker
+mobile/               the Android and iPhone apps
 ```
 
 ## Credits

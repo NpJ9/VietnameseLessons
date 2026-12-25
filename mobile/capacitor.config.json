@@ -1,0 +1,10 @@
+{
+  "appId": "app.vercel.vietnow",
+  "appName": "Tiếng Việt",
+  "webDir": "www",
+  "loggingBehavior": "debug",
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": true, "launchShowDuration": 6000, "launchFadeOutDuration": 200 },
+    "SystemBars": { "insetsHandling": "native", "initialViewportFitValueHint": "cover" }
+  }
+}

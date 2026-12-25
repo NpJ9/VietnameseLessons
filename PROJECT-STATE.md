@@ -1,10 +1,11 @@
 # Project state
 
-Snapshot so you (or Claude) can pick this up cold. **Last updated: 24 Dec 2026.**
+Snapshot so you (or Claude) can pick this up cold. **Last updated: 25 Dec 2026.**
 Update the "Where I left off" and "Next up" sections whenever you stop.
 
 ## Where I left off
 
+- **25 Dec**: Android and iPhone apps in [mobile/](mobile/README.md), made with Capacitor from this same code. They work offline and merge with other devices afterwards. GitHub Actions builds and checks both on each push. The website is unchanged.
 - **24 Dec (third round)**: everything simplified around one rule: **a page is the height of the screen**.
   - No scrolling on desktop, tablet or an upright phone. Only Settings on very small phones, and pages on a phone held sideways, still scroll a little.
   - **Quizzes** have a fixed frame: painting, progress, question, and a bar at the bottom with the answer and one button (Check → Next). Nothing moves when I answer.
@@ -59,7 +60,7 @@ python server.py                # site + SQLite progress (data/progress.db, git-
 - **Exercises fill the card**: big tiles, big words, big inputs.
 - **The bank is one free-text note per entry**, not a form with fields, shown as flashcards.
 - **Sounds only in quizzes** (and card study): soft, reverby sine chords, never harsh, all in one key so they can overlap.
-- No frameworks, no npm, no build step, no audio files, no accounts (PLAN.md §0–1 still apply).
+- No frameworks, no npm, no build step, no audio files, no accounts (PLAN.md §0–1 still apply). `mobile/` is the one exception: it uses npm to wrap the site, and the site never depends on it.
 
 ## Changes from the plan
 

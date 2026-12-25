@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rice paper and jade. The same as the tokens at the top of css/style.css. -->
+<resources>
+    <color name="paper">#F3ECDD</color>
+    <color name="colorPrimary">#1D6457</color>
+    <color name="colorPrimaryDark">#F3ECDD</color>
+    <color name="colorAccent">#1D6457</color>
+    <color name="seal">#B5352A</color>
+</resources>
