@@ -1,4 +1,4 @@
-// The opening screen: a misty bay, the logo putting itself together, then "Tieng Viet" getting its tone marks.
+// The opening screen: a misty bay, the logo putting itself together, then "VietNow" getting its marks.
 // It covers the page while progress syncs behind it. The pill at the bottom goes through the logos;
 // the one showing is also used in the side bar and the browser tab.
 import { calm, el } from './ui.js';
@@ -87,7 +87,7 @@ export function openCover() {
     setTimeout(() => old.remove(), 560);
   }
 
-  screen = el('div', { class: 'cover hold', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Tiếng Việt Daily' },
+  screen = el('div', { class: 'cover hold', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'ViệtNow' },
     el('div', { class: 'cover-scene', 'aria-hidden': 'true' },
       el('div', { class: 'cover-moon' }),
       el('div', { class: 'cover-hill h1' }), drawn('cover-birds', BIRDS), el('div', { class: 'cover-hill h2' }),

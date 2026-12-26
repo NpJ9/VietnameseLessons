@@ -12,7 +12,7 @@ import { build } from 'esbuild';
 const HERE = dirname(fileURLToPath(import.meta.url));
 
 // Everything the pages load. Not tests.html, server.py, tools/ or the notes.
-const PARTS = ['index.html', 'css', 'fonts', 'img', 'data/words.txt'];
+const PARTS = ['index.html', 'css', 'fonts', 'img', 'data/words.txt', 'data/stories.txt', 'data/story-words.txt'];
 
 function replaceOnce(text, find, put) {
   if (text.split(find).length !== 2) throw new Error(`index.html should contain this exactly once: ${find}`);

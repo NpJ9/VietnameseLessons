@@ -41,7 +41,7 @@ export function render(container) {
   const dataCard = el('section', { class: 'card stack-sm' },
     el('h2', {}, 'Data'),
     el('div', { class: 'row' },
-      el('button', { class: 'btn', onclick: () => downloadJSON(`tieng-viet-daily-${today()}.json`, exportAll()) }, 'Export'),
+      el('button', { class: 'btn', onclick: () => downloadJSON(`vietnow-${today()}.json`, exportAll()) }, 'Export'),
       el('button', { class: 'btn btn-secondary', onclick: onImport }, 'Import…'),
       el('button', { class: 'btn btn-danger-quiet', onclick: () => {
         if (!confirm('Reset lessons, words and streak? Your bank stays.')) return;

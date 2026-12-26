@@ -39,6 +39,10 @@ test('every file the app asks for is inside it, so it works offline', async () =
   assert.ok(words.length >= 500);
   for (const l of words) assert.ok(existsSync(join(out, `img/${l.split('|')[2].trim()}.webp`)), l);
 
+  const stories = [...(await readFile(join(out, 'data/stories.txt'), 'utf8')).matchAll(/^# (\S+) \|/gm)].map((m) => m[1]);
+  assert.ok(stories.length >= 20 && existsSync(join(out, 'data/story-words.txt')));
+  for (const id of stories) for (const n of [1, 2, 3]) for (const dir of ['img', 'img/thumb']) assert.ok(existsSync(join(out, `${dir}/story-${id}-${n}.webp`)), `${id} ${n}`);
+
   const files = (await readdir(out, { recursive: true })).filter((f) => /\.(js|css|html)$/.test(f));
   for (const f of files) {
     const text = await readFile(join(out, f), 'utf8');

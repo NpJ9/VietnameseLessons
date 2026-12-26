@@ -31,6 +31,7 @@ function mergeProgress(a, b) {
     days: [...new Set([...(a.days ?? []), ...(b.days ?? [])])].sort(),
     daily: mergeDay(a.daily, b.daily, (x, y) => mergeMap(x, y, (p, q) => p || q)),
     log: mergeMap(a.log, b.log, best),
+    stories: mergeMap(a.stories, b.stories, (x, y) => ({ times: best(x.times, y.times), last: later(x.last, y.last) })),
     // Counts can't be added up (both copies include the shared past), so the longer history wins.
     types: mergeMap(a.types, b.types, (x, y) => (x.total >= y.total ? x : y)),
     words: {

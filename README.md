@@ -1,4 +1,4 @@
-# Tiếng Việt Daily
+# ViệtNow
 
 Coming back to this? Start with [PROJECT-STATE.md](PROJECT-STATE.md).
 
@@ -25,6 +25,7 @@ Then open:
 | **Five daily words** | Five random words from a list of 500 common ones: meet each in real sentences, then 12 activities and a short writing task using them. The shuffle button on Today draws a different five. |
 | **Lessons** | A path: the next lesson up top, units below. Tap a unit to open it. |
 | **Lesson** | Dialogue → Key phrases → Grammar → Exercises → Writing → Summary. **+** saves that line to your bank. Nothing goes in unless you tap it. |
+| **Stories** | Twenty short stories: Vietnamese legends and folk tales, and a few everyday ones around Đà Nẵng. The easiest come first, and each takes a few minutes. Tap a word for its meaning (**+** saves it to your bank). The English under each line is blurred until you tap it; **EN** shows it all. The last page lists the words you looked up. |
 | **Practice** | Pick where questions come from (today's words, words met, shaky ones, finished lessons or your bank), then tap a game: quiz, match, tones, gaps, translate, writing or flashcards. **My test** runs the questions you've starred (tap ☆ on any question, anywhere). Keys 1–6 pick an answer, Enter goes on. |
 | **Bank** | Your notes as flashcards. Press **Add**, write `Vietnamese = meaning` and press Enter (Shift+Enter for a second line of notes). ← → or a swipe turns the page. Tap a card to turn it over; star, edit or delete it from the back. Decks: Saved, Daily words, Shaky. **Study** goes through a deck: Space turns the card, → is *Got it*, ← is *Still shaky*, or swipe. Search works without tones (`di dau` finds `Đi đâu đấy?`). |
 | **Progress** | Streaks, an activity calendar, words met, accuracy by question type, words to go over, and scores per unit. |
@@ -60,6 +61,23 @@ python tools/check_words.py
 The app reads the file directly, so there's nothing to build. Changing the spelling of a word starts its history again.
 
 **Repainting pictures.** Each function in `tools/art/scenes/*.py` paints one picture: `go_home` makes `img/go-home.webp`. `python tools/art/build.py go-home` repaints it; with no names it repaints them all (a few minutes). It needs numpy, Pillow and the [claude-drawing skill](https://github.com/cloveric/claude-drawing-skill) in `~/.claude/skills/claude-drawing`. The app itself doesn't need any of this.
+
+## Adding a story
+
+Add it to [data/stories.txt](data/stories.txt), in order of difficulty. A blank line starts a new page:
+
+```
+# id | Tên truyện | English title
+
+Ngày_xưa, có hai anh_em. = Once upon a time, there were two brothers.
+Anh{he} rất nghèo. = He was very poor.
+```
+
+`_` joins words that belong together. `{…}` gives a word a meaning just for that spot. Every other word needs a line in [data/story-words.txt](data/story-words.txt) (`word | meaning`). Each story has three paintings, `img/story-<id>-1` to `-3`, shared out over its pages: draw them in `tools/art/scenes/stories.py`. Then check it all:
+
+```sh
+python tools/check_stories.py            # --missing lists the words that still need a meaning
+```
 
 ## Adding a lesson
 
@@ -133,7 +151,8 @@ fonts/, img/          self-hosted font, paintings
 js/app.js             hash router
 js/store.js           localStorage wrapper, export/import, progress and streak
 js/words.js           the five daily words
-js/slides.js          slideshow used by lessons and daily words
+js/stories.js         reads the short stories
+js/slides.js          slideshow used by lessons, daily words and stories
 js/sync.js            keeps progress in step with the database
 js/merge.js           joins two devices' offline work (phone apps only)
 js/vi.js              Vietnamese text helpers (NFC, tones, grading, diff)
@@ -147,9 +166,10 @@ js/practice-gen.js    builds practice questions from words, lessons or the bank
 js/pages/*.js         one module per page
 js/exercises/*.js     one module per exercise type, plus the runner
 data/words.txt        the daily words
+data/stories.txt      the short stories (data/story-words.txt: what their words mean)
 data/units.json       unit order and lesson ids
 data/lessons/*.json   lesson content
-tools/                word list checker, painting scripts
+tools/                word list and story checkers, painting scripts
 content/TODO-check.md things to verify with a native speaker
 mobile/               the Android and iPhone apps
 ```

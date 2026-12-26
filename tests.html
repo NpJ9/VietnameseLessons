@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Tests · Tiếng Việt Daily</title>
+  <title>Tests · ViệtNow</title>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
   <style>
@@ -17,7 +17,7 @@
 <body>
   <main class="wrap stack">
     <h1>Tests</h1>
-    <p class="muted">Checks for <code>js/vi.js</code>, streak dates, every lesson file listed in <code>data/units.json</code> (required fields, NFC, exercise shapes), and the word list in <code>data/words.txt</code>. Everything should be green. <a href="index.html">Back to the app</a></p>
+    <p class="muted">Checks for <code>js/vi.js</code>, streak dates, every lesson file listed in <code>data/units.json</code> (required fields, NFC, exercise shapes), the word list in <code>data/words.txt</code>, and the stories in <code>data/stories.txt</code>. Everything should be green. <a href="index.html">Back to the app</a></p>
     <p id="summary" class="summary" aria-live="polite">Running…</p>
     <div id="results"></div>
   </main>
@@ -31,6 +31,7 @@
     import * as cards from './js/flashcards.js';
     import * as sound from './js/sound.js';
     import * as logos from './js/logos.js';
+    import * as S from './js/stories.js';
 
     const results = [];
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -251,7 +252,7 @@
     {
       const L = logos.LOGOS;
       eq('ten different logos', new Set(L.map((l) => l.id)).size, 10);
-      eq('every wordmark has its four marks', L.filter((l) => logos.wordmark(l).querySelectorAll('.wordmark-mark').length !== 4).map((l) => l.id), []);
+      eq('every wordmark has its two marks', L.filter((l) => logos.wordmark(l).querySelectorAll('.wordmark-mark').length !== 2).map((l) => l.id), []);
       const svgs = L.map((l) => [l.id, decodeURIComponent(logos.favicon(l).split(',').slice(1).join(','))]);
       eq('every tab icon is a drawing with its colours filled in', svgs.filter(([, s]) => /var\(|undefined|NaN/.test(s) || new DOMParser().parseFromString(s, 'image/svg+xml').querySelector('parsererror')).map(([id]) => id), []);
     }
@@ -268,6 +269,28 @@
         : `✗ ${r.label}\n   expected: ${JSON.stringify(r.expected)}\n   actual:   ${JSON.stringify(r.actual)}`;
       box.append(p);
     }
+    // --- stories: the file format, and every word I might tap ---
+    {
+      const [s] = S.parseStories('# a | Bà | Grandma\n\nBà{she} đi chợ. = She goes.\nHết. = End.\n\nChúc ngủ_ngon! = Good night!');
+      eq('stories: pages and lines', [s.id, s.vi, s.pages.map((p) => p.length), s.pages[0][1].en], ['a', 'Bà', [2, 1], 'End.']);
+      const m = S.parseMeanings('bà | grandmother\nngủ ngon | sleep well\n# note | x');
+      eq('stories: a meaning for here wins', S.pieces(s.pages[0][0].vi, m)[0], { shown: 'Bà', vi: 'bà', en: 'she' });
+      eq('stories: joined words', S.pieces(s.pages[1][0].vi, m).slice(-2), [{ shown: 'ngủ ngon', vi: 'ngủ ngon', en: 'sleep well' }, '!']);
+      eq('stories: pictures are shared out', [0, 1, 2, 3, 4, 5].map((i) => S.storyArt({ id: 'a', pages: Array(6) }, i).at(-1)).join(''), '112233');
+      try {
+        const { stories, meanings } = await S.loadStories();
+        const lines = stories.flatMap((x) => x.pages.flat().map((l) => ({ id: x.id, ...l })));
+        eq('at least 20 stories, each with its own id', [stories.length >= 20, new Set(stories.map((x) => x.id)).size === stories.length], [true, true]);
+        eq('every line has its English', lines.filter((l) => !l.en).map((l) => l.vi), []);
+        eq('every word in every story has a meaning', lines.flatMap((l) => S.pieces(l.vi, meanings).filter((p) => p.vi && !p.en).map((p) => `${l.id}: ${p.vi}`)), []);
+        const arts = [...new Set(stories.flatMap((x) => x.pages.map((_, i) => S.storyArt(x, i))))];
+        const missing = await Promise.all(arts.flatMap((a) => [W.artURL(a), W.artURL(a, true)]).map(async (u) => ((await fetch(u, { method: 'HEAD' })).ok ? null : u)));
+        eq('every story has its paintings', missing.filter(Boolean), []);
+      } catch (err) {
+        eq('stories load', String(err), 'ok');
+      }
+    }
+
     const summary = document.getElementById('summary');
     summary.textContent = failed.length
       ? `${failed.length} of ${results.length} failed`

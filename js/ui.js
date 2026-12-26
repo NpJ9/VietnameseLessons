@@ -149,21 +149,28 @@ function showPop(syl) {
     ),
     el('span', { class: 'pop-how' }, info.how),
   );
-  pop.hidden = false;
   popFor = syl;
-  const r = syl.getBoundingClientRect();
-  const w = pop.offsetWidth;
+  placePop(pop, syl);
+}
+
+// Shows a popover under some text, or above it where there's no room below.
+export function placePop(box, target) {
+  box.hidden = false;
+  const lines = target.getClientRects(); // a phrase can run over two lines: point at the first
+  const r = lines[0] ?? target.getBoundingClientRect();
+  const w = box.offsetWidth, h = box.offsetHeight;
   const maxLeft = document.documentElement.clientWidth - w - 8;
   const left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, maxLeft));
-  pop.style.left = `${left + window.scrollX}px`;
-  pop.style.top = `${r.bottom + window.scrollY + 6}px`;
+  const top = r.bottom + 6 + h > window.innerHeight && r.top - h - 6 > 0 ? r.top - h - 6 : r.bottom + 6;
+  box.style.left = `${left + window.scrollX}px`;
+  box.style.top = `${top + window.scrollY}px`;
 }
 
 export function initTonePopover() {
   document.addEventListener('click', (e) => {
     const syl = e.target.closest?.('.syl');
     // Skip syllables inside buttons/links/labels: there the click means something else.
-    if (!syl || syl.closest('button, a, label, [data-no-pop]')) {
+    if (!syl || syl.closest('button, a, label, [role="button"], [data-no-pop]')) {
       if (!e.target.closest?.('#tone-pop')) hidePop();
       return;
     }

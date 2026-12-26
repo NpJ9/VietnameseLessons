@@ -8,9 +8,9 @@ The same app as the website, inside a native shell made with [Capacitor](https:/
 
 Every push to `main` that changes the app builds both versions. They're under **Releases → Phone apps** on GitHub.
 
-**Android**: open `TiengViet.apk` on the phone and allow installing from that source. New versions install over the old one.
+**Android**: open `VietNow.apk` on the phone and allow installing from that source. New versions install over the old one.
 
-**iPhone**: Apple only runs apps signed by an Apple account, so `TiengViet.ipa` can't be opened directly.
+**iPhone**: Apple only runs apps signed by an Apple account, so `VietNow.ipa` can't be opened directly.
 - *Free*: [Sideloadly](https://sideloadly.io) on Windows. Plug in the iPhone, drop in the `.ipa`, sign in with an Apple ID, then on the phone trust it (*Settings → General → VPN & Device Management*) and turn on *Privacy & Security → Developer Mode*. It stops opening after 7 days until it's installed again.
 - *Apple Developer Program* (paid, yearly): lasts, and can be installed through TestFlight or the App Store. The workflow doesn't do this yet.
 

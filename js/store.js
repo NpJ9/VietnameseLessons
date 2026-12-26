@@ -18,7 +18,7 @@ export const GRADE_MODES = ['strict', 'tone-lenient', 'ignore-marks'];
 export const DAILY = ['words', 'lesson', 'practice', 'writing'];
 const freshDaily = (date) => ({ date, ...Object.fromEntries(DAILY.map((k) => [k, false])) });
 
-const DEFAULT_SETTINGS = { gradeMode: 'strict', showEnglish: true, toneColours: false, sound: true };
+const DEFAULT_SETTINGS = { gradeMode: 'strict', showEnglish: true, toneColours: false, sound: true, storyEnglish: false };
 const emptyProgress = () => ({
   lessons: {},
   units: {}, // module tests: { [unit n]: { bestScore, lastScore, lastDone } }
@@ -27,6 +27,7 @@ const emptyProgress = () => ({
   log: {}, // { [date]: how many of the day's activities I ticked }, for the calendar
   words: { day: null, seen: {} }, // see words.js; seen: { [word]: { first, last, right, wrong } }
   types: {}, // answers per question type: { [type]: { right, total } }
+  stories: {}, // stories read to the end: { [id]: { times, last } }
 });
 
 function read(key, fallback) {
@@ -111,7 +112,7 @@ export function setDaily(kind, value = true) {
   const ticked = DAILY.filter((k) => p.daily[k]).length;
   const days = new Set(p.days);
   if (value) days.add(t);
-  else if (!ticked) days.delete(t);
+  else if (!ticked && !Object.values(p.stories).some((s) => s.last === t)) days.delete(t);
   p.days = [...days].sort();
   p.log = { ...p.log, [t]: ticked };
   if (!ticked) delete p.log[t];
@@ -160,6 +161,15 @@ export function recordCard(id, ok) {
   const t = today();
   const s = p.words.seen[id] ?? { first: t, right: 0, wrong: 0 };
   p.words.seen[id] = { first: s.first, last: t, right: s.right + (ok ? 1 : 0), wrong: s.wrong + (ok ? 0 : 1) };
+  return saveProgress(p);
+}
+
+// A story read to the end. It counts as an active day, but isn't on the checklist.
+export function recordStory(id) {
+  const p = getProgress();
+  const t = today();
+  p.stories = { ...p.stories, [id]: { times: (p.stories[id]?.times ?? 0) + 1, last: t } };
+  p.days = [...new Set([...p.days, t])].sort();
   return saveProgress(p);
 }
 

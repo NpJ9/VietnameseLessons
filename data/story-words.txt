@@ -1,0 +1,634 @@
+# What each word in stories.txt means there: word | meaning
+# A word that means something else in one place has its meaning beside it in the story: em{younger brother}
+
+# Names
+An Tiêm | (a name)
+Bụt | Bụt, a kind old spirit (Buddha)
+Cám | (a name) also: bran
+Cầu Rồng | the Dragon Bridge
+chú Cuội | Cuội, the man in the moon
+Cuội | (a name)
+Đà Nẵng | Đà Nẵng, a city in Central Vietnam
+Gióng | (a village, and the boy from it)
+Hà Nội | Hà Nội, the capital
+Hàn | the Hàn River in Đà Nẵng
+Hồ Gươm | Sword Lake, in Hà Nội
+Hoàn Kiếm | "to return the sword"
+Hùng | the Hùng kings, Vietnam's first
+Khoai | (a name) also: potato, yam
+Lạc Long Quân | the Dragon Lord of Lạc
+Lan | (a name) also: orchid
+Lang | (a name)
+Lang Liêu | (a name)
+Lê Lợi | Lê Lợi, king from 1428
+Lê Thận | (a name)
+Linh | (a name)
+Long Quân | the Dragon Lord
+Lý Thông | (a name)
+Mai | (a name) also: apricot blossom
+Mai An Tiêm | (a name)
+Mị Nương | (a name) princess
+Minh | the Ming, from China
+Mướp | (a cat's name) tabby; also: loofah
+Nam | (a name) also: south
+Sóc | Mount Sóc, near Hà Nội
+Sơn Tinh | the Mountain God
+Tấm | (a name) also: broken rice
+Tân | (a name)
+Tết | Tết, the Lunar New Year
+Tết Trung Thu | the Mid-Autumn Festival
+Thạch Sanh | (a name)
+Thủy Tinh | the Water God
+Tom | (a name)
+Trời | Heaven, the god of the sky
+Việt | Vietnamese
+Việt Nam | Vietnam
+Âu Cơ | (a name) the fairy mother
+ông Bụt | Bụt, a kind old spirit (Buddha)
+
+# People
+anh em | brothers, siblings
+anh ta | he, him
+bà | grandmother
+bà cháu | grandmother and grandchild
+bà cụ | old lady
+bác cháu | an older person and a younger one
+bạn | friend, you
+cậu bé | little boy
+cha | father
+chàng | he (a young man, in old stories)
+chàng trai | young man
+chồng | husband
+chúng ta | we, us (you included)
+cô | woman, miss
+cô gái | girl, young woman
+công chúa | princess
+con gái | daughter
+con nuôi | adopted child
+con trai | son
+dân | the people
+em gái | younger sister
+dân làng | villagers
+gia đình | family
+giặc | invaders, the enemy
+hai đứa | the two of us, the two of them (friendly)
+hàng xóm | neighbour
+họ | they, them
+hoàng hậu | queen
+hoàng tử | prince
+lính | soldier
+mẹ | mother
+mẹ kế | stepmother
+mình | I, me (friendly)
+mọi người | everyone
+nàng | she, her (in old stories)
+người | person, people
+nhà giàu | rich person
+nông dân | farmer
+ông cụ | old man
+ông ta | he, him (an older man)
+quân | army
+ta | I, me (someone grand speaking)
+thần | god, spirit
+tiên | fairy
+tôi | I, me
+trẻ em | children
+vợ | wife
+vua | king
+đánh cá | to fish
+
+# Animals
+cá | fish
+cá bống | goby, a small fish
+cáo | fox
+chim | bird
+chó | dog
+cóc | toad
+cua | crab
+đại bàng | eagle
+gà | chicken
+gấu | bear
+hổ | tiger
+mèo | cat
+ngựa | horse
+ong | bee
+rồng | dragon
+rùa | turtle
+trăn | python
+trâu | water buffalo
+voi | elephant
+
+# Food and drink
+bánh | cake
+bánh chưng | square sticky rice cake for Tết
+bánh giầy | round, soft sticky rice cake
+bánh mì | bread, Vietnamese sandwich
+bắp | corn, maize
+bữa | meal (sit-down)
+cà phê | coffee
+cau | areca palm
+cơm | cooked rice
+dưa | melon
+dưa hấu | watermelon
+đá | stone, ice
+đậu xanh | mung beans
+đường | sugar, road
+gạo | uncooked rice
+khế | star fruit
+món | dish
+món ăn | dish, food
+nước | water
+nước mắm | fish sauce
+quả | fruit
+rau | vegetables, greens
+ruột | the inside
+sữa | milk
+thịt lợn | pork
+thuốc | medicine
+trầu | betel leaf
+trầu cau | betel and areca, chewed together
+trứng | egg
+vôi | lime (white powder from stone)
+
+# Things
+áo | shirt, top, coat
+áo dài | áo dài, the long Vietnamese dress
+áo giáp | armour
+áo khoác | jacket
+áo mưa | raincoat
+bàn | table
+bọc | sac, bundle
+chai | bottle
+chậu | pot, basin
+chén | small bowl
+chuôi | handle, hilt
+cục | lump
+cửa | door, gate
+dây | rope, string
+đàn | lute, stringed instrument
+đèn | light, lamp
+ghế | chair
+giày | shoe
+giường | bed
+gươm | sword
+khăn | towel, cloth
+lưới | net
+lưỡi | blade; also: tongue
+ly | glass, cup
+muỗng | spoon, spoonful
+niêu | small clay pot
+quà | gift
+quần áo | clothes
+roi | rod, whip
+sắt | iron
+thuyền | boat
+túi | bag
+trống | empty
+xe máy | motorbike
+
+# Places and nature
+bếp | kitchen
+biển | sea
+cát | sand
+cầu | bridge
+cây | tree, plant
+chợ | market
+chỗ | place, spot
+con sông | river
+cung | palace
+đa | banyan
+đảo | island
+đất | ground, earth
+đất nước | country, homeland
+đỉnh | peak, top
+gió | wind
+gốc | foot of a tree
+hạt | seed, grain
+hang | cave
+hồ | lake
+hoa | flower
+lá | leaf
+làng | village
+lũ lụt | floods
+lửa | fire
+mái hiên | awning, porch roof
+mái nhà | roof
+mặt trăng | the moon
+mặt trời | the sun
+mưa | rain, to rain
+nhà | house, home
+núi | mountain
+quán | café, small eating place
+rễ | root
+rừng | forest
+ruộng | rice field
+sân | yard
+sân ga | station platform
+sông | river
+tàu | train
+tảng | slab, block (of rock)
+tiệm | shop
+trăng | moon
+tre | bamboo
+trời | sky
+vỏ | skin, peel, shell
+
+# The body
+bàn tay | hand
+bộ lông | coat, fur
+chân | foot, leg
+đầu | head
+lông | fur, feathers
+môi | lip
+răng | tooth
+tay | hand, arm
+tóc | hair
+vằn | stripe
+
+# Time
+ba | three
+bây giờ | now
+buổi | part of the day
+chiều | afternoon
+chuyến tàu | train journey
+đêm | night
+giờ | o'clock, hour
+hôm nay | today
+hôm qua | yesterday
+hôm sau | the next day
+mãi | for ever, on and on
+nay | this (today's)
+năm | year
+ngày | day
+ngày mai | tomorrow
+ngày xưa | long ago, once upon a time
+một hôm | one day
+sáng | morning
+tháng | month
+thứ bảy | Saturday
+tối | evening
+trước | before, first
+từ đó | since then
+tuổi | years old
+
+# Numbers and amounts
+bấy nhiêu | that much, just as much
+bao nhiêu | how much, however much
+bốn | four
+cả | whole, both
+các | (makes it plural)
+chín | nine
+đôi | pair
+gang | hand span
+hai | two
+hai mươi | twenty
+ít | little, few
+lần | time (once, twice)
+lượt | turn
+mấy | a few, some
+một | one, a
+một trăm | a hundred
+mười | ten
+năm mươi | fifty
+những | (makes it plural)
+nhiều | many, a lot
+sáu | six
+tất cả | everything, all
+trăm | hundred
+vài | a few
+
+# Counting words
+cái | (for things)
+chiếc | (for single things)
+con | (for animals) child
+hòn | (for islands, round things)
+miếng | piece, bite
+vị | (for gods and important people)
+
+# Describing
+ấm | warm
+bẩn | dirty
+béo | fat
+buồn | sad
+cạn | dried up, shallow
+cao | tall, high
+chăm chỉ | hard-working
+chặt | tight
+đắt tiền | expensive
+đen | black
+đẹp | beautiful, nice
+đỏ | red
+đỏ thắm | deep red
+đầy | full, full of
+già | old
+giận | angry
+giỏi | good at it, clever
+giống | like, the same as
+hạnh phúc | happy
+hiền | gentle, kind
+hòa bình | peace
+khác | other, different
+khó | hard, difficult
+khổng lồ | gigantic
+khô | dry
+khỏe | strong, healthy
+khỏe mạnh | strong and healthy
+lớn | big
+lười | lazy
+mặn | salty
+mạnh | strong
+màu | colour
+mát | cool
+mệt | tired
+mùi | smell
+muộn | late
+nắng | sunny
+nặng | heavy
+ngắn | short
+nghèo | poor
+ngon | tasty
+ngọt | sweet
+nhanh | fast
+nhỏ | small
+no | full (after eating)
+nóng | hot
+quý | precious
+sạch | clean
+sai | wrong
+sâu | deep
+sớm | early
+tài | talent, talented
+tài giỏi | talented
+tham | greedy
+to | big
+trẻ | young
+tròn | round
+tức giận | furious
+ướt | wet
+vàng | gold, yellow
+vui | happy, fun
+vuông | square
+xa | far
+xanh | blue, green
+xinh đẹp | lovely, beautiful
+yếu | weak
+
+# Doing
+ăn | to eat
+bán | to sell
+bán hàng | to serve in a shop, to sell
+bảo | to tell
+bật rễ | to be uprooted
+bắt | to catch, seize
+bay | to fly
+biến thành | to turn into
+biết | to know
+bỏ | to leave, abandon
+cảm động | moved, touched
+cần | to need
+cày | to plough
+chạm | to touch
+cháy | to burn
+chạy | to run
+chết | to die
+chiếm | to occupy, take over
+chọn | to choose
+cười | to laugh, smile
+cưới | to marry
+cưỡi | to ride (an animal)
+cứu | to save, rescue
+có | to have
+dặn | to tell, remind
+dậy | to get up
+dính | to stick
+dùng | to use
+đánh | to hit, fight
+đắp | to cover with (a blanket)
+để | to put, leave; so as to
+để lại | to leave behind
+đến | to come, arrive; to
+đi | to go
+đi bộ | to walk
+đi chơi | to go out for fun
+đi qua | to pass by
+đổ | to pour
+đổi | to change
+đồng ý | to agree
+đợi | to wait
+đốn củi | to cut firewood
+đốt | to burn, set alight
+đưa | to take (somebody somewhere)
+đựng | to hold, contain
+đứng | to stand
+đứng dậy | to stand up
+đứt | to snap, break (a rope)
+gặp | to meet, see
+gật đầu | to nod
+gãy | to break, snap
+giết | to kill
+giúp | to help
+giữ | to keep, hold
+giữ lời | to keep one's word
+gọi | to call
+gọi là | to be called
+hại | to harm
+hát | to sing
+hét | to shout
+hiện ra | to appear
+hiểu | to understand
+hỏi | to ask
+hứa | to promise
+kéo | to pull
+kêu | to cry out, croak
+kết nghĩa | to become sworn (brothers)
+khóc | to cry
+lặn | to dive
+lái xe | to drive, ride
+làm | to do, make
+làm rơi | to drop
+làm việc | to work
+lấp | to block up, fill in
+lấy | to take
+leo | to climb
+lên | to go up; up
+mang | to bring, carry
+may | to sew
+mặc | to wear
+mơ thấy | to dream of
+mở hội | to hold a festival
+mời | to invite
+mua | to buy
+muốn | to want
+nấu | to cook
+nắm | to grab, hold
+nằm | to lie down
+ngã | to fall over
+nghe | to hear, listen
+nghe lời | to obey
+nghĩ | to think
+nghiến răng | to grind one's teeth
+ngồi | to sit
+ngủ | to sleep
+nhai | to chew
+nhảy | to jump
+nhặt | to pick up
+nhầm | wrongly, by mistake
+nhìn | to look
+nhổ | to pull up
+nhớ | to remember
+nói | to say, speak
+nói chuyện | to talk, chat
+nói dối | to lie
+nở | to hatch, bloom
+nổi | to float, surface
+nuôi | to raise, keep (animals)
+nướng | grilled
+ôm | to hug, hold
+phun | to breathe out, spray
+quay lại | to go back, return
+quên | to forget
+rời ra | to come apart
+rơi | to fall
+rủ | to invite along
+run | to shake, be nervous
+sinh ra | to give birth to
+sống | to live
+sợ | to be afraid
+tạnh | to stop (rain)
+tặng | to give (a gift)
+thả | to let go, release
+thắng | to win
+thấy | to see
+theo | to follow
+thích | to like
+thoát | to escape
+thử | to try
+thương | to love, care for
+tìm | to look for
+tìm thấy | to find
+tưới | to water
+trả | to give back
+trả lời | to answer
+trói | to tie up
+trồng | to plant, grow
+trở lại | again, back
+trở thành | to become
+uống | to drink
+vẫy tay | to wave
+về | to go home, return
+viết | to write
+xem | to watch, see
+xin | to ask permission
+xin lỗi | to say sorry
+yêu | to love
+
+# Little words
+ạ | (polite ending)
+ai | who, whoever
+ào | whoosh!
+bằng | as … as; by
+bên | beside, side
+bên cạnh | next to
+bỗng | suddenly
+cách | way, how to
+chỉ | only
+cho | for, to
+chung | together, sharing
+chưa | not yet
+còn | and, as for
+cùng | together with
+cũng | also, too
+cùng nhau | together
+cuối cùng | finally, in the end
+của | of, belonging to
+dạ | yes (polite)
+dài | long
+dọc | along
+dưới | under
+đã | (already happened)
+đang | (happening now)
+đâu | where
+đây | here, this
+đấy | (just so you know)
+đều | all, equally
+đó | that
+đúng | exactly, right
+được | can, to manage to
+gần | near
+gì | what
+hãy | (go ahead and …)
+hay | often
+hết | all of it; finished
+hơi | a little, slightly
+khắc nhập | "join at once!" (magic words)
+khắc xuất | "come apart at once!" (magic words)
+khắp | all over
+khi | when
+không | not, no
+không sao đâu | it's fine, don't worry
+là | to be, is
+lắm | very, a lot
+luôn | right away; always
+mà | but, yet
+mới | new, just
+nào | which, any, every
+này | this
+nếu không | if not, otherwise
+nên | so
+ngay | right away, right
+nhau | each other
+nhất | the most
+nhé | okay? (softens a request)
+nhờ | thanks to
+như | like, as
+nhưng | but
+nó | it (animals, children)
+nữa | any more, more
+ở | in, at
+ơi | hey, oh (calling someone)
+phải | to have to
+quá | so, too
+quanh | around
+ra | out
+rằng | that (after "say", "understand")
+rất | very
+rồi | and then; already
+sao | why, how
+sắp | about to
+sau | behind, after
+sẽ | will
+suốt | throughout, the whole
+tên | name
+tiếng Việt | the Vietnamese language
+thành | into, to become
+thật | really
+thế | so, like that
+thì | then (links two parts)
+thì ra | so it turns out
+thôi | only, that's all
+trên | on, above
+trí khôn | wisdom, cleverness
+trời ơi | oh my god!
+trong | in, inside
+từ | from
+từ từ | slowly
+tùng | boom! (a drum)
+và | and
+vào | into
+vẫn | still
+vì | because
+vì sao | why
+vì vậy | that's why
+với | with
+vội | in a hurry
+vừa | to fit; just right
+vừa như in | a perfect fit
+xuống | down
+
+# Ideas
+đám cưới | wedding
+biểu tượng | symbol
+chuyện | story, matter
+sự thật | the truth
+tình | love, feeling
+tình yêu | love

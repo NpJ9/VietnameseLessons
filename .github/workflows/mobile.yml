@@ -63,10 +63,10 @@ jobs:
         run: |
           node build.mjs && npx cap sync android
           cd android && ./gradlew assembleRelease -PversionCode=$(git rev-list --count HEAD) --console=plain
-          mkdir -p ../dist/app && cp app/build/outputs/apk/release/app-release.apk ../dist/app/TiengViet.apk
+          mkdir -p ../dist/app && cp app/build/outputs/apk/release/app-release.apk ../dist/app/VietNow.apk
       - uses: actions/upload-artifact@v7
         if: steps.key.outputs.signed
-        with: { name: app-android, path: mobile/dist/app/TiengViet.apk }
+        with: { name: app-android, path: mobile/dist/app/VietNow.apk }
 
   android-check:
     needs: android
@@ -123,9 +123,9 @@ jobs:
             -destination 'generic/platform=iOS' -derivedDataPath dist/ios CODE_SIGNING_ALLOWED=NO \
             MARKETING_VERSION=1.$n CURRENT_PROJECT_VERSION=$n -quiet build
           mkdir -p dist/Payload && cp -R dist/ios/Build/Products/Release-iphoneos/App.app dist/Payload/
-          cd dist && zip -qry TiengViet.ipa Payload
+          cd dist && zip -qry VietNow.ipa Payload
       - uses: actions/upload-artifact@v7
-        with: { name: app-ios, path: mobile/dist/TiengViet.ipa }
+        with: { name: app-ios, path: mobile/dist/VietNow.ipa }
 
   ios-check:
     needs: ios
@@ -172,8 +172,8 @@ jobs:
       - name: Apps
         run: |
           files=()
-          [ "${{ needs.android-check.result }}" = success ] && [ -f got/app-android/TiengViet.apk ] && files+=(got/app-android/TiengViet.apk)
-          [ "${{ needs.ios-check.result }}" = success ] && files+=(got/app-ios/TiengViet.ipa)
+          [ "${{ needs.android-check.result }}" = success ] && [ -f got/app-android/VietNow.apk ] && files+=(got/app-android/VietNow.apk)
+          [ "${{ needs.ios-check.result }}" = success ] && files+=(got/app-ios/VietNow.ipa)
           [ ${#files[@]} -gt 0 ] || exit 0
           gh release view apps > /dev/null 2>&1 || gh release create apps --target "$GITHUB_SHA" --title "Phone apps" --notes "The newest build of the Android (.apk) and iPhone (.ipa) apps. How to install: mobile/README.md."
           gh release upload apps "${files[@]}" --clobber

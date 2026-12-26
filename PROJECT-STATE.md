@@ -5,7 +5,9 @@ Update the "Where I left off" and "Next up" sections whenever you stop.
 
 ## Where I left off
 
-- **25 Dec (opening screen)**: opening the site or app shows a cover: a misty bay, the logo putting itself together, then the tone marks dropping onto "Tieng Viet". **Ten logos to choose from** with the pill at the bottom (arrows, ← → keys or swipe). The choice is kept on that device and also shows in the side bar and browser tab. To see the cover again: the logo in the side bar, or the one at the top of Settings.
+- **26 Dec**: the app is now called **ViệtNow** everywhere: page title, all ten logos, phone app and its icon (an ệ with a red dot). The app id is still `app.vercel.vietnow`, so it installs over the old one.
+- **26 Dec**: **Stories**, a new tab with 20 short stories ([data/stories.txt](data/stories.txt)): 14 legends and folk tales, 6 everyday ones. Three paintings each. Tap a word for its meaning, tap the blurred line for the English. Written by Claude, **not checked by a native speaker**.
+- **25 Dec (opening screen)**: opening the site or app shows a cover: a misty bay, the logo putting itself together, then the tone marks dropping onto "VietNow". **Ten logos to choose from** with the pill at the bottom (arrows, ← → keys or swipe). The choice is kept on that device and also shows in the side bar and browser tab. To see the cover again: the logo in the side bar, or the one at the top of Settings.
 - **25 Dec**: Android and iPhone apps in [mobile/](mobile/README.md), made with Capacitor from this same code. They work offline and merge with other devices afterwards. GitHub Actions builds and checks both on each push. The website is unchanged.
 - **24 Dec (third round)**: everything simplified around one rule: **a page is the height of the screen**.
   - No scrolling on desktop, tablet or an upright phone. Only Settings on very small phones, and pages on a phone held sideways, still scroll a little.
@@ -24,7 +26,7 @@ Update the "Where I left off" and "Next up" sections whenever you stop.
 
 ## Next up
 
-0. **Pick a logo.** Then: take out the pill and the other nine, use it as the phone apps' icon and splash (`mobile/assets/make_icons.py` still draws the old red ế), and set it as the icon in `index.html`.
+0. **Pick a logo.** Then: take out the pill and the other nine, use it as the phone apps' icon and splash (`mobile/assets/make_icons.py` draws the ệ from the Nón lá logo), and set it as the icon in `index.html`.
 1. Go through [content/TODO-check.md](content/TODO-check.md) with my partner (the daily words section first, since I see those every day; Unit 10 Da Nang words and Unit 9 texting matter most). Fix the lesson files, then set `"verified": true` in each one checked.
 2. Use it daily for a week and note what's annoying.
 3. Ideas not started (ask before building; see PLAN.md §11 for things deliberately out of scope):
@@ -108,7 +110,8 @@ js/app.js                    hash router; pages export render() and may return a
 js/store.js                  localStorage (try/catch), bank notes + splitNote, progress,
                              daily checklist, streaks, export/import
 js/words.js                  daily words: parse, pick, today's five, met / shaky, paintings
-js/slides.js                 the slideshow shared by lessons and daily words, and the thin top bar
+js/stories.js                reads the short stories and splits lines into tappable words
+js/slides.js                 the slideshow shared by lessons, daily words and stories, and the thin top bar
 js/vi.js                     NFC, stripTones, stripAll, toneOf, grade, diff, didYouMean
 js/ui.js                     el(), renderVi(), tone popover, toasts, applySettings
 js/flashcards.js             flashcard decks, the turning card, study mode
@@ -119,14 +122,17 @@ js/content.js                loads units/lessons (NFC), knownForms() for writing
 js/validate.js               lesson file validator (used by tests.html)
 js/charts.js                 ring, calendar, line chart, accuracy bars
 js/practice-gen.js           builds questions from words, lessons or bank notes
-js/pages/*.js                today, words, lessons, lesson, test (module test), practice, bank, progress, settings
+js/pages/*.js                today, words, lessons, lesson, stories, story, test (module test), practice, bank, progress, settings
 js/exercises/*.js            choose, gap, translate, reorder, match, tone, writing, common, index (the quiz frame + result screen)
 data/words.txt               the 500 daily words (format: README "Adding a word")
+data/stories.txt             the 20 stories (format: README "Adding a story")
+data/story-words.txt         what each word in them means
 data/units.json              unit order + lesson ids
 data/lessons/uXX-lYY.json    lesson content (format: README "Adding a lesson")
 img/, img/thumb/             paintings, full size and small
 tools/check_words.py         checks data/words.txt
-tools/art/                   scripts that paint img/
+tools/check_stories.py       checks data/stories.txt, its meanings and pictures
+tools/art/                   scripts that paint img/ (tales.py: tigers, dragons, palaces, costumes)
 content/TODO-check.md        everything to verify with a native speaker
 ```
 

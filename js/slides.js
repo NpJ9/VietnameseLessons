@@ -5,12 +5,13 @@ import { getSettings, setSettings } from './store.js';
 import { icon } from './icons.js';
 
 // Compact "EN" toggle: highlighted while English is shown.
-function enToggle() {
+// Stories keep a setting of their own, since they start with the English hidden.
+export function enToggle(setting = 'showEnglish', onchange = applySettings) {
   const btn = el('button', { class: 'en-toggle', type: 'button', title: 'Show / hide English', 'aria-label': 'Show English' }, 'EN');
-  const draw = () => btn.setAttribute('aria-pressed', String(getSettings().showEnglish));
+  const draw = () => btn.setAttribute('aria-pressed', String(getSettings()[setting]));
   btn.addEventListener('click', () => {
-    setSettings({ showEnglish: !getSettings().showEnglish });
-    applySettings();
+    setSettings({ [setting]: !getSettings()[setting] });
+    onchange();
     draw();
   });
   draw();
@@ -20,8 +21,9 @@ function enToggle() {
 // slides: [{ kind, section, n?, of?, own? }]
 //   own: the slide has its own buttons (exercises, writing, the end), so the arrows step aside
 // draw:   { [kind]: (card, slide) => void } fills an empty card
+// end:    what sits at the end of the top bar
 // Returns { node, show(i), go(±1), index(), cleanup() }.
-export function slideshow({ title, back, slides, draw }) {
+export function slideshow({ title, back, slides, draw, end = enToggle() }) {
   let idx = 0;
   const label = el('span', { class: 'slide-label', 'aria-live': 'polite' });
   const bar = el('div', { class: 'bar', role: 'progressbar', 'aria-label': 'Progress', 'aria-valuemin': '1', 'aria-valuemax': String(slides.length) }, el('span'));
@@ -64,7 +66,7 @@ export function slideshow({ title, back, slides, draw }) {
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
   });
 
-  const node = el('article', { class: 'wrap fit focus lesson' }, focusBar({ back, title, label, bar, end: enToggle() }), stage, nav);
+  const node = el('article', { class: 'wrap fit focus lesson' }, focusBar({ back, title, label, bar, end }), stage, nav);
   return { node, show, go, index: () => idx, cleanup: () => document.removeEventListener('keydown', onKey) };
 }
 

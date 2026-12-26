@@ -1,4 +1,4 @@
-# Tiếng Việt Daily: build plan
+# ViệtNow: build plan
 
 A personal, daily-use Vietnamese study site. One user (me, Jack). English speaker, lives in Da Nang, learns Vietnamese mostly through text, so every word must be readable and every pronunciation point explained in writing.
 

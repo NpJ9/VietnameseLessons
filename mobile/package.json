@@ -1,9 +1,9 @@
 {
-  "name": "tieng-viet-daily-mobile",
+  "name": "vietnow-mobile",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Android and iOS versions of Tiếng Việt Daily. The app itself lives one folder up; build.mjs copies it into www/.",
+  "description": "Android and iOS versions of ViệtNow. The app itself lives one folder up; build.mjs copies it into www/.",
   "engines": {
     "node": ">=24"
   },

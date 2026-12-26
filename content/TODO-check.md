@@ -21,6 +21,15 @@ Format: **lesson id**: phrase. What I'm unsure about.
 - [ ] **cầu**: `Cầu Rồng phun lửa tối thứ bảy.` Are the days still right?
 - [ ] **đợi / chờ**: listed as the same. Any difference in Da Nang?
 
+## Stories
+
+`data/stories.txt` has 20 short stories, retold in simple words by Claude and **not checked by a native speaker**. Correct the file directly. Look at these first:
+
+- [ ] **Any story**: does it read like something you'd tell a child, or like a translation?
+- [ ] **Word meanings** (`data/story-words.txt`): each word has one short meaning. Any that mislead?
+- [ ] **North or south**: the stories mix `muỗng`, `chén`, `ly` with `quả`. Too mixed for Đà Nẵng?
+- [ ] **The legends**: they are shortened, and there are several versions of each. Is anything missing that everybody knows? (Tấm Cám stops at the wedding, without the darker second half.)
+
 ## Tone sounds
 
 - [ ] Tap a word with each tone and listen to the glide. Do the six shapes sound right to you (they're the Northern ones)? In Da Nang, hỏi and ngã may be closer to each other than they are here.

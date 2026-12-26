@@ -1,6 +1,6 @@
 {
   "appId": "app.vercel.vietnow",
-  "appName": "Tiếng Việt",
+  "appName": "ViệtNow",
   "webDir": "www",
   "loggingBehavior": "debug",
   "plugins": {

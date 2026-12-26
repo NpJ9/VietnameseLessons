@@ -1,4 +1,4 @@
-"""Draws the app icon and splash seal from the site's own seal (the "ế" in index.html) and font.
+"""Draws the app icon and splash seal from the site's own seal (the "ệ" in index.html) and font.
 
     python mobile/assets/make_icons.py        # needs Pillow, fonttools and brotli
 
@@ -29,23 +29,23 @@ def font(size):
 
 
 def glyph(img, size, colour):
-    """An ế centred by its ink, not by its line box."""
+    """An ệ centred by its ink, not by its line box."""
     d = ImageDraw.Draw(img)
     f = font(size)
-    l, t, r, b = d.textbbox((0, 0), 'ế', font=f)
-    d.text(((img.width - r - l) / 2, (img.height - b - t) / 2), 'ế', font=f, fill=colour)
+    l, t, r, b = d.textbbox((0, 0), 'ệ', font=f)
+    d.text(((img.width - r - l) / 2, (img.height - b - t) / 2), 'ệ', font=f, fill=colour)
 
 
 def full_bleed(n):
     img = Image.new('RGB', (n, n), RED)
-    glyph(img, int(n * 0.72), CREAM)
+    glyph(img, int(n * 0.66), CREAM)
     return img
 
 
 def foreground(n, colour):
     """Android adaptive layer: the launcher may crop anything outside the middle 61%."""
     img = Image.new('RGBA', (n, n), (0, 0, 0, 0))
-    glyph(img, int(n * 0.48), colour)
+    glyph(img, int(n * 0.44), colour)
     return img
 
 
@@ -73,7 +73,7 @@ def seal(n):
     block(0, RED)
     block(int(N * 2 / 38), line)
     block(int(N * 3 / 38), RED)
-    glyph(img, int(N * 0.6), CREAM)
+    glyph(img, int(N * 0.55), CREAM)
     return img.resize((n, n), Image.LANCZOS)
 
 

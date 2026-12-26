@@ -13,6 +13,8 @@ const PAGES = {
   lesson: { title: 'Lesson', load: () => import('./pages/lesson.js'), nav: 'lessons' },
   test: { title: 'Module test', load: () => import('./pages/test.js'), nav: 'lessons' },
   practice: { title: 'Practice', load: () => import('./pages/practice.js') },
+  stories: { title: 'Stories', load: () => import('./pages/stories.js') },
+  story: { title: 'Story', load: () => import('./pages/story.js'), nav: 'stories' },
   bank: { title: 'Bank', load: () => import('./pages/bank.js') },
   progress: { title: 'Progress', load: () => import('./pages/progress.js') },
   settings: { title: 'Settings', load: () => import('./pages/settings.js') },
@@ -45,7 +47,7 @@ async function route() {
     if (active) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
-  document.title = `${page.title} · Tiếng Việt Daily`;
+  document.title = `${page.title} · ViệtNow`;
 
   try {
     const mod = await page.load();

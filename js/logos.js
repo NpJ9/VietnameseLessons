@@ -23,14 +23,15 @@ const thanh = `
   <path class="a-lift" ${after(0.4)} fill="var(--l-red)" d="M170 42C174 28 159 17 146 24C139 28 135 35 132 44L103 134C101 142 109 146 114 139C136 107 158 76 170 42Z"/>
   <circle class="a-drop" ${after(0.85)} cx="100" cy="174" r="13" fill="var(--l-gold)"/>`;
 
-// ---------- 2. Nón lá: ế, wearing its hat ----------
+// ---------- 2. Nón lá: ệ, wearing its hat ----------
 const non = `
+  <g transform="translate(100 98) scale(.86) translate(-100 -106)">
   <path class="a-rise" ${after(0.1)} fill="none" stroke="var(--l-jade)" stroke-width="21" stroke-linejoin="round" d="M62 141H138A38 38 0 1 0 124 170"/>
   <g class="a-drop" ${after(0.45)}><g transform="rotate(-7 100 80)">
     <path fill="var(--l-gold)" d="M100 18C104 18 107 20 110 24L176 84C180 88 178 93 173 94C126 104 74 104 27 94C22 93 20 88 24 84L90 24C93 20 96 18 100 18Z"/>
     <path fill="none" stroke="var(--l-paper)" stroke-width="3.500" stroke-linecap="round" d="M83 39C94 42 106 42 117 39M65 56C88 61 112 61 135 56M46 74C82 81 118 81 154 74"/>
-  </g></g>
-  <path class="a-lift" ${after(0.8)} fill="var(--l-red)" d="M150 40C147 45 153 50 158 46L184 22C191 14 181 5 174 12C165 20 157 29 150 40Z"/>`;
+  </g></g></g>
+  <circle class="a-drop" ${after(0.8)} cx="100" cy="186" r="10.5" fill="var(--l-red)"/>`;
 
 // ---------- 3. Phở: the ở in phở is a bowl, a spoon and a curl of steam ----------
 const pho = `
@@ -191,10 +192,10 @@ export function logoTile(logo) {
   return node(`<span class="logo-tile" style="${vars}"><svg viewBox="-18 -18 236 236" aria-hidden="true">${logo.art}</svg></span>`);
 }
 
-// "Tiếng Việt" in the logo's own lettering, with the marks as parts of their own.
+// "ViệtNow" in the logo's own lettering, with the marks as parts of their own.
 export function wordmark(logo) {
   const w = WORDMARKS[logo.id];
-  return node(`<svg class="wordmark" viewBox="${w.box}" role="img" aria-label="Tiếng Việt"><path class="wordmark-letters" d="${w.letters}"/>${w.marks.map((d, i) => `<path class="wordmark-mark" style="--i:${i}" d="${d}"/>`).join('')}</svg>`);
+  return node(`<svg class="wordmark" viewBox="${w.box}" role="img" aria-label="ViệtNow"><path class="wordmark-letters" d="${w.letters}"/>${w.marks.map((d, i) => `<path class="wordmark-mark" style="--i:${i}" d="${d}"/>`).join('')}</svg>`);
 }
 
 // The browser tab's icon. It's a picture on its own, so the colours have to be written in.

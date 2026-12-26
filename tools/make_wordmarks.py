@@ -1,6 +1,6 @@
-"""Turns "Tiếng Việt" into outlines, one style per logo: python tools/make_wordmarks.py <folder of fonts> → js/wordmarks.js
+"""Turns "ViệtNow" into outlines, one style per logo: python tools/make_wordmarks.py <folder of fonts> → js/wordmarks.js
 
-Outlines mean no extra fonts to download, and the tone marks are kept apart from the letters so the
+Outlines mean no extra fonts to download, and the marks are kept apart from the letters so the
 opening screen can drop them into place. Needs fonttools and uharfbuzz. The fonts are all from
 github.com/google/fonts (SIL Open Font Licence) and are only needed again to change a wordmark.
 """
@@ -41,7 +41,7 @@ def wordmark(file, axes, track):
     upem = font['head'].unitsPerEm; k = EM / upem
     glyphs, cmap, order = font.getGlyphSet(), font.getBestCmap(), font.getGlyphOrder()
     e = BoundsPen(glyphs); glyphs[cmap[ord('x')]].draw(e); xh = e.bounds[3] * k
-    text = 'Tiếng Việt'
+    text = 'ViệtNow'
     buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties()
     hb.shape(hb.Font(hb.Face(tmp.read_bytes())), buf, {'liga': False, 'calt': False})
     x, letters, marks, box = 0, [], [], [1e9, 1e9, -1e9, -1e9]
@@ -58,7 +58,7 @@ def wordmark(file, axes, track):
                 for name, args in c: getattr(t, name)(*args)
             x0, y0, x1, y1 = b.bounds
             box = [min(box[0], x0), min(box[1], y0), max(box[2], x1), max(box[3], y1)]
-            marked = text[info.cluster] in 'ếệ' and (y1 < -xh * 0.97 or y0 > EM * 0.015)
+            marked = text[info.cluster] == 'ệ' and (y1 < -xh * 0.97 or y0 > EM * 0.015)
             (marks.append((text[info.cluster], y0 > 0, x0, svg.getCommands())) if marked else letters.append(svg.getCommands()))
         x += pos.x_advance * k + track * EM
     tmp.unlink()
@@ -68,6 +68,6 @@ def wordmark(file, axes, track):
 
 
 marks = {name: wordmark(*style) for name, style in STYLES.items()}
-OUT.write_text('// Made by tools/make_wordmarks.py. "Tiếng Việt" as outlines, with the tone marks apart from the letters.\n'
+OUT.write_text('// Made by tools/make_wordmarks.py. "ViệtNow" as outlines, with the marks apart from the letters.\n'
                'export const WORDMARKS = ' + json.dumps(marks, ensure_ascii=False, indent=1) + ';\n', encoding='utf8', newline='\n')
 print({k: len(v['marks']) for k, v in marks.items()}, OUT.stat().st_size)

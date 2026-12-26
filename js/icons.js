@@ -2,6 +2,7 @@
 const PATHS = {
   today: '<path d="M4 4v16M9 4v16M14 4v16M20 4v16M3 4h18M3 20h18"/>', // five hanging panels
   lessons: '<path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2zM12 6.5v13"/>',
+  stories: '<path d="M4 5.5c4-2 12-2 16 0M4 5.5V18c4-2 12-2 16 0V5.5M7.5 14.500l3-4 2.500 3 1.500-1.800 2 2.500"/>', // a hanging scroll with hills on it
   practice: '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1zM14 7l3 3"/>',
   bank: '<rect x="4" y="7" width="12" height="14" rx="2.5"/><path d="M8.5 3.5H17A3 3 0 0 1 20 6.5V16"/>',
   progress: '<path d="M4 20h16M7 16v-4M12 16V6M17 16v-7"/>',

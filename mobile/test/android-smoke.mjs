@@ -100,6 +100,18 @@ back();
 await until('Practice after stopping a quiz', () => !screen().some((n) => n.text === 'Stop'));
 ok('a quiz works offline, and back stops it');
 
+await tap(/^Stories$/);
+await see(/^Con mèo của bà/);
+shot('stories');
+await tap(/^Con mèo của bà/);
+await tap(/^mèo$/);
+await see(/^cat$/);
+await sleep(800);
+shot('story');
+back();
+await see(/^Con mèo của bà/);
+ok('a story opens offline, a word shows its meaning, and back returns to the shelf');
+
 await tap(/^Settings$/);
 await tap(/^Export$/);
 await until('the share sheet', () => /chooser|resolver/i.test(front()), 20);
