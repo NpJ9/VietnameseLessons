@@ -128,7 +128,27 @@ async function play(cover) {
   await Promise.race([frame().then(frame), wait(100)]); // no frames come in a background tab
   cover.classList.remove('hold');
   const moves = cover.getAnimations({ subtree: true }).filter((a) => a.effect.getComputedTiming().iterations !== Infinity);
-  await Promise.race([Promise.allSettled(moves.map((a) => a.finished)), wait(4000)]);
+  const played = Promise.race([Promise.allSettled(moves.map((a) => a.finished)), wait(4000)]);
+  if (await tooSlow()) {
+    for (const a of moves) a.finish(); // straight to the finished picture
+    cover.classList.add('still');
+  }
+  await played;
+  // The boat and birds redraw the whole screen for as long as it's open, so on a phone they rest after a while.
+  if (matchMedia('(hover: none)').matches) setTimeout(() => cover.classList.add('still'), REST);
+}
+
+const REST = 20000;
+
+// Fewer than about 16 frames a second as the intro starts.
+async function tooSlow() {
+  const end = performance.now() + 700;
+  let frames = 0, on = true;
+  const count = () => { frames++; if (on) requestAnimationFrame(count); };
+  requestAnimationFrame(count);
+  await wait(700);
+  on = false;
+  return document.visibilityState === 'visible' && (frames < 11 || performance.now() > end + 500);
 }
 
 // Opening the site at the front door shows the cover; a link to a lesson goes straight there.

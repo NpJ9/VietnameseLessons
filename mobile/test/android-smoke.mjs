@@ -46,6 +46,8 @@ async function until(what, check, seconds = 40) {
     await sleep(700);
   }
   await shot('failed');
+  // Why Android thinks the app is stuck, and how busy the emulator is.
+  try { console.log(`::notice::Android: ${sh('logcat -d -b events -s am_anr am_crash; cat /proc/loadavg').replace(/\s+/g, ' ').slice(0, 900)}`); } catch { /* no answer */ }
   console.log(`::error::Android: ${what} didn't happen. On screen: ${screen().map((n) => n.text).join(' | ').slice(0, 600)} [${front()}]`);
   process.exit(1);
 }
