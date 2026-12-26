@@ -9,7 +9,10 @@ const [apk, shots] = process.argv.slice(2);
 const ID = 'app.vercel.vietnow';
 mkdirSync(shots, { recursive: true });
 
-const adb = (...args) => execFileSync('adb', args, { encoding: 'utf8', timeout: 60000 });
+// GitHub shows ::error lines to everyone, but the full log only to me.
+process.on('uncaughtException', (err) => { console.log(`::error::Android: ${[err.message, err.stdout, err.stderr].filter(Boolean).join(' ').replace(/\s+/g, ' ').slice(0, 600)}`); process.exit(1); });
+
+const adb = (...args) => execFileSync('adb', args, { encoding: 'utf8', timeout: 180000 });
 const sh = (cmd) => adb('shell', cmd);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let shotNo = 0;
@@ -47,7 +50,10 @@ async function enter() { await tap(/^Bắt đầu$/); await see(/^Five/); }
 const ok = (msg) => console.log(`✔ ${msg}`);
 
 console.log('WebView', sh('dumpsys webviewupdate').match(/Current WebView package.*/)?.[0]);
-adb('install', '-r', apk);
+// A new emulator can say it has started before it's able to install anything.
+await until('installing', async () => {
+  try { return /Success/.test(adb('install', '-r', apk)); } catch (err) { console.log('install:', String(err.stderr || err.message).trim().slice(0, 300)); await sleep(4000); return false; }
+}, 240);
 animations(true);
 launch();
 await sleep(9000);
