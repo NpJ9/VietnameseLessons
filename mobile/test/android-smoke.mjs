@@ -16,7 +16,14 @@ const adb = (...args) => execFileSync('adb', args, { encoding: 'utf8', timeout: 
 const sh = (cmd) => adb('shell', cmd);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let shotNo = 0;
-const shot = (name) => writeFileSync(join(shots, `${++shotNo}-${name}.png`), execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 26 }));
+// Pictures are for me to look at. The emulator sometimes drops the connection during one, so try again, and go on without it if need be: the steps in between are what's tested.
+async function shot(name) {
+  const file = join(shots, `${++shotNo}-${name}.png`);
+  for (let i = 0; i < 4; i++) {
+    try { return writeFileSync(file, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 26, timeout: 60000 })); } catch { await sleep(5000); adb('wait-for-device'); }
+  }
+  console.log(`::warning::Android: no picture of ${name}`);
+}
 const front = () => sh('dumpsys activity activities').match(/topResumedActivity=.*/)?.[0] ?? '';
 
 // What's on the screen, as { text, x, y } (read through Android's accessibility tree).
@@ -33,11 +40,12 @@ function screen() {
 async function until(what, check, seconds = 40) {
   const end = Date.now() + seconds * 1000;
   while (Date.now() < end) {
-    const found = await check();
+    let found;
+    try { found = await check(); } catch (err) { console.log('no answer from the phone:', String(err.message).slice(0, 200)); }
     if (found) return found;
     await sleep(700);
   }
-  shot('failed');
+  await shot('failed');
   console.log(`::error::Android: ${what} didn't happen. On screen: ${screen().map((n) => n.text).join(' | ').slice(0, 600)} [${front()}]`);
   process.exit(1);
 }
@@ -57,7 +65,7 @@ await until('installing', async () => {
 animations(true);
 launch();
 await sleep(9000);
-shot('opening');
+await shot('opening');
 await until('the opening screen staying up', () => front().includes(ID), 10);
 // Android can only list what's on the screen while nothing moves, and the opening screen's boat never stops.
 animations(false);
@@ -68,16 +76,16 @@ await tap(/^Next logo$/);
 await see(/^2\/10$/);
 await enter();
 await sleep(1500);
-shot('today');
+await shot('today');
 ok('opens on the opening screen, and Start goes to Today');
 
 await tap(/^Lessons$/);
 await see(/^(Start|Continue)$/);
-shot('lessons');
+await shot('lessons');
 await tap(/^(Start|Continue)$/);
 await see(/^Close$/);
 await sleep(800);
-shot('lesson');
+await shot('lesson');
 back();
 await see(/^(Start|Continue)$/);
 ok('back closes a lesson');
@@ -98,9 +106,9 @@ await tap(/^Practice$/);
 await tap(/Translate/);
 await see(/^Stop$/);
 await sleep(800);
-shot('quiz-offline');
+await shot('quiz-offline');
 const field = screen().find((n) => /Vietnamese|English|answer/i.test(n.text));
-if (field) { sh(`input tap ${Math.round(field.x)} ${Math.round(field.y)}`); await sleep(2000); shot('keyboard'); }
+if (field) { sh(`input tap ${Math.round(field.x)} ${Math.round(field.y)}`); await sleep(2000); await shot('keyboard'); }
 if (/mInputShown=true/.test(sh('dumpsys input_method'))) { back(); await sleep(1000); }
 back();
 await until('Practice after stopping a quiz', () => !screen().some((n) => n.text === 'Stop'));
@@ -108,12 +116,12 @@ ok('a quiz works offline, and back stops it');
 
 await tap(/^Stories$/);
 await see(/^Con mèo của bà/);
-shot('stories');
+await shot('stories');
 await tap(/^Con mèo của bà/);
 await tap(/^mèo$/);
 await see(/^cat$/);
 await sleep(800);
-shot('story');
+await shot('story');
 back();
 await see(/^Con mèo của bà/);
 ok('a story opens offline, a word shows its meaning, and back returns to the shelf');
@@ -122,7 +130,7 @@ await tap(/^Settings$/);
 await tap(/^Export$/);
 await until('the share sheet', () => /chooser|resolver/i.test(front()), 20);
 await sleep(1500);
-shot('export');
+await shot('export');
 ok('Export opens the share sheet');
 back();
 await until('coming back from the share sheet', () => front().includes(ID), 15);
@@ -133,12 +141,12 @@ sh(`am force-stop ${ID}`);
 launch();
 await see(/^Bắt đầu$/);
 await sleep(1000);
-shot('opening-dark');
+await shot('opening-dark');
 await enter();
 await sleep(1500);
-shot('dark');
+await shot('dark');
 sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1');
 await sleep(3000);
-shot('sideways');
+await shot('sideways');
 if (/FATAL EXCEPTION/.test(adb('logcat', '-d', '-b', 'crash'))) { console.log('::error::Android: the app crashed.'); process.exit(1); }
 ok('dark mode, sideways, no crashes');
