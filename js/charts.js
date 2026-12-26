@@ -60,7 +60,10 @@ function showTip(x, y, value, label) {
 function hideTip() { if (tip) tip.hidden = true; }
 
 const parse = (ds) => new Date(`${ds}T12:00`);
-export const fmtDay = (ds) => parse(ds).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+// Made once: setting up a date format is slow, and the calendar needs over a hundred dates.
+const dayMonth = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
+const monthOnly = new Intl.DateTimeFormat('en-GB', { month: 'short' });
+export const fmtDay = (ds) => dayMonth.format(parse(ds));
 
 // Calendar of days, a column per week (Monday first), darker = more done.
 //   days: [{ date, level: 0–4, text }] oldest first, starting on a Monday.
@@ -69,7 +72,7 @@ export function calendar(days, label) {
   const months = [];
   for (let w = 0; w < weeks; w++) {
     const d = parse(days[w * 7].date);
-    const name = d.toLocaleDateString('en-GB', { month: 'short' });
+    const name = monthOnly.format(d);
     // Label a month at its first full week, if there's room for it.
     if (d.getDate() <= 7 && w < weeks - 1) months.push(el('span', { style: `grid-column:${w + 1} / span 2` }, name));
   }

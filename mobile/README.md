@@ -1,6 +1,6 @@
 # Phone apps (Android and iOS)
 
-The same app as the website, inside a native shell made with [Capacitor](https://capacitorjs.com). There's one copy of the code: `build.mjs` copies the site from the folder above into `www/`, and the apps carry it with them, so they open and work without a connection. The website doesn't use anything in here, and still has no build step.
+The same app as the website, inside a native shell made with [Capacitor](https://capacitorjs.com). There's one copy of the code: `build.mjs` copies the site from the folder above into `www/`, packing the scripts and lessons into a few files so the app opens quickly. The apps carry it all with them, so they open and work without a connection. The website doesn't use anything in here, and still has no build step.
 
 **Why Capacitor:** the app is already plain HTML, CSS and JavaScript that works well on a phone. React Native or Flutter would mean writing every page again and keeping two versions in step.
 

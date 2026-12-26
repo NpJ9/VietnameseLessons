@@ -16,6 +16,8 @@ export function nfcDeep(v) {
 }
 
 async function getJSON(url) {
+  const packed = globalThis.PACKED?.[url]; // the phone apps carry these with their code (mobile/build.mjs)
+  if (packed) return packed;
   const res = await fetch(url, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`${url} (${res.status})`);
   return res.json();

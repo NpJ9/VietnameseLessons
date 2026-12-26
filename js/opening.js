@@ -9,6 +9,9 @@ const BOAT = '<svg viewBox="0 0 120 60"><path d="M4 38C30 48 88 48 116 34C110 50
 const BIRDS = '<svg viewBox="0 0 120 50" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 24C12 16 18 17 22 23C27 16 33 15 39 20M48 12C52 6 57 7 60 11C64 6 69 5 73 9M62 36C67 29 72 30 75 35C79 29 85 28 90 32M92 18C95 14 99 14 101 17C104 13 108 13 111 15"/></svg>';
 const drawn = (cls, svg) => { const d = el('div', { class: cls }); d.innerHTML = svg; return d; };
 
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const frame = () => new Promise((done) => requestAnimationFrame(done));
+
 const HOME = /^#?\/?(today)?$/;
 let screen = null;
 
@@ -21,8 +24,11 @@ export function wearLogo() {
   if (tab) tab.href = favicon(logo);
 }
 
+// Resolves once the intro has played, or straight away if I leave it early.
 export function openCover() {
   if (screen) return;
+  let left;
+  const gone = new Promise((done) => { left = done; });
   const behind = [...document.querySelectorAll('.skip, .side, #app')];
   const art = el('div', { class: 'cover-logo' });
   const word = el('h1', { class: 'cover-word' });
@@ -63,6 +69,7 @@ export function openCover() {
     if (!screen) return;
     const old = screen;
     screen = null;
+    left();
     removeEventListener('keydown', onKey, true);
     removeEventListener('hashchange', onHash);
     for (const n of behind) n.inert = false;
@@ -80,7 +87,7 @@ export function openCover() {
     setTimeout(() => old.remove(), 560);
   }
 
-  screen = el('div', { class: 'cover', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Tiếng Việt Daily' },
+  screen = el('div', { class: 'cover hold', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Tiếng Việt Daily' },
     el('div', { class: 'cover-scene', 'aria-hidden': 'true' },
       el('div', { class: 'cover-moon' }),
       el('div', { class: 'cover-hill h1' }), drawn('cover-birds', BIRDS), el('div', { class: 'cover-hill h2' }),
@@ -107,11 +114,26 @@ export function openCover() {
   document.body.append(screen);
   addEventListener('keydown', onKey, true);
   addEventListener('hashchange', onHash);
+  return Promise.race([gone, play(screen)]);
+}
+
+// Nothing moves until the hills are ready to draw, or the first moments would be skipped.
+async function play(cover) {
+  const art = [...cover.querySelectorAll('.cover-scene > .cover-hill')].map((hill) => {
+    const img = new Image();
+    img.src = getComputedStyle(hill).backgroundImage.slice(5, -2); // url("…")
+    return img.decode();
+  });
+  await Promise.race([Promise.allSettled(art), wait(800)]);
+  await Promise.race([frame().then(frame), wait(100)]); // no frames come in a background tab
+  cover.classList.remove('hold');
+  const moves = cover.getAnimations({ subtree: true }).filter((a) => a.effect.getComputedTiming().iterations !== Infinity);
+  await Promise.race([Promise.allSettled(moves.map((a) => a.finished)), wait(4000)]);
 }
 
 // Opening the site at the front door shows the cover; a link to a lesson goes straight there.
 export function initOpening() {
   wearLogo();
   document.querySelector('.side a.brand').addEventListener('click', (e) => { e.preventDefault(); openCover(); });
-  if (HOME.test(location.hash)) openCover();
+  if (HOME.test(location.hash)) return openCover();
 }

@@ -1,5 +1,5 @@
-"""The site's own bits of brushwork, saved see-through (black ones are masks for CSS to colour):
-python tools/art/ui.py → img/ui/mist.webp (hills along the foot of every page), img/ui/stroke.webp (the current page),
+"""The site's own bits of brushwork, saved see-through (the stroke is black: a mask for CSS to colour):
+python tools/art/ui.py → img/ui/mist.webp (hills along the foot of every page; also -dark), img/ui/stroke.webp (the current page),
 img/ui/cover-1.webp and cover-2.webp (the opening screen's far and near peaks; also -dark)."""
 from pathlib import Path
 import numpy as np
@@ -29,7 +29,7 @@ def mist(W=2000, H=480):
         d = y - r[None]; m = np.clip(d / 2 + .5, 0, 1); ink = dark * np.exp(-np.clip(d, 0, None) / fall) * (.72 + .5 * noise((H, W), 160, rng))
         A = A * (1 - m * .82) + ink * m
     A *= 1 - .1 * noise((H, W), 5, rng, 1)
-    save(A, 'mist.webp')
+    save(A, 'mist.webp', (52, 74, 74)); save(A, 'mist-dark.webp', (150, 184, 178))
 
 
 def stroke(W=640, H=150):

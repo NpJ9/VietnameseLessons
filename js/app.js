@@ -73,7 +73,7 @@ async function route() {
   window.scrollTo(0, 0);
 }
 
-initOpening(); // before the wait for the database, so there's something to look at
+const introDone = initOpening(); // before the wait for the database, so there's something to look at
 
 // Restore from the database (if server.py is running) before anything reads localStorage.
 if ((await initSync()) === 'down') document.getElementById('sync-warning').hidden = false;
@@ -101,4 +101,5 @@ document.querySelector('.skip').addEventListener('click', (e) => {
   main.focus();
 });
 window.addEventListener('hashchange', route);
-route();
+await introDone; // building the page during the intro makes it stutter on phones
+if (!current) route();

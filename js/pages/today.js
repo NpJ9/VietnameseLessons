@@ -44,7 +44,7 @@ export async function render(container) {
   // ---------- Next lesson ----------
   const unit = nextLesson && units.find((u) => u.lessons.includes(nextLesson.id));
   const lessonCard = el('a', { class: 'card next-card', href: lessonHref },
-    el('img', { src: artURL(unitArt(unit?.n)), alt: '', width: '900', height: '1200' }),
+    el('img', { src: artURL(unitArt(unit?.n), true), srcset: `${artURL(unitArt(unit?.n), true)} 240w, ${artURL(unitArt(unit?.n))} 900w`, sizes: '92px', alt: '', width: '240', height: '320' }),
     el('span', { class: 'next-text' },
       el('span', { class: 'muted small' }, nextLesson ? 'Next lesson' : 'Lessons'),
       el('span', { class: 'next-title' }, nextLesson ? nextLesson.title : 'All done')),

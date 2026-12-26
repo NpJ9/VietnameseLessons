@@ -23,7 +23,7 @@
   --warn-bg: #f8e6bb;
   --danger: #ac2b22;
   --focus: #1f7a92;
-  --mist: rgb(52 74 74 / 0.42);
+  --mist: url(../img/ui/mist.webp); --mist-ink: 0.42;
   /* Logos (js/logos.js) */
   --l-ink: #22282a; --l-paper: #f3ecdd; --l-red: #b5352a; --l-jade: #1d6457; --l-gold: #d39a35; --l-bronze: #8a6424;
 
@@ -68,7 +68,7 @@
     --warn-bg: #3a311a;
     --danger: #ff9a8c;
     --focus: #86cfe2;
-    --mist: rgb(150 184 178 / 0.2);
+    --mist: url(../img/ui/mist-dark.webp); --mist-ink: 0.2;
     --l-ink: #f0e9d9; --l-paper: #121a1c; --l-red: #e8614b; --l-jade: #6fb8a3; --l-gold: #e6b04f; --l-bronze: #cf9d45;
     --seq-1: #2f6a5e; --seq-2: #4c9484; --seq-3: #7cc0ae; --seq-4: #bfe9dc;
     --t-ngang: #bfc3c0; --t-huyen: #8fbcf5; --t-sac: #ff9284;
@@ -91,7 +91,7 @@ body {
 /* Ink hills along the foot of every page, behind everything */
 body::before {
   content: ""; position: fixed; inset: auto 0 0; z-index: -1; height: min(34vh, 24vw); min-height: 150px; pointer-events: none;
-  background: var(--mist); -webkit-mask: url(../img/ui/mist.webp) 50% 100% / cover no-repeat; mask: url(../img/ui/mist.webp) 50% 100% / cover no-repeat;
+  background: var(--mist) 50% 100% / cover no-repeat; opacity: var(--mist-ink); /* saved in its colour: a mask is slow on phones */
 }
 h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5rem; font-family: var(--brush); font-weight: 600; text-wrap: balance; }
 h1 { font-size: clamp(1.7rem, 2.4vw, 2.2rem); letter-spacing: -0.01em; }
@@ -186,7 +186,8 @@ img { display: block; max-width: 100%; height: auto; background: var(--surface-2
   padding: calc(1.5rem + env(safe-area-inset-top)) 1rem calc(1.1rem + env(safe-area-inset-bottom));
 }
 .cover-scene, .cover-scene > div { position: absolute; }
-.cover-scene { inset: 0; background: linear-gradient(#f6f1e5, #f3ecdd 45%, #e6dfcc); color: #2b4a47; animation: fade 0.5s ease-out; }
+.cover-scene { inset: 0; background: linear-gradient(#f6f1e5, #f3ecdd 45%, #e6dfcc); color: #2b4a47; }
+.cover.hold *, .cover.hold { animation-play-state: paused !important; }
 .cover-moon {
   left: 50%; top: 37%; width: min(118vw, 74vh); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
   background: radial-gradient(closest-side, #fffdf6 0 58%, rgb(255 253 246 / 0.55) 66%, transparent); animation: cover-moon 2.4s var(--ease) backwards;
@@ -205,6 +206,12 @@ img { display: block; max-width: 100%; height: auto; background: var(--surface-2
 .cover-birds { left: 62%; top: 24%; width: clamp(64px, 9vw, 120px); opacity: 0.55; animation: cover-birds 70s linear -8s infinite; }
 .cover-boat { left: 16%; bottom: calc(var(--shore) - 3.2vh); width: clamp(54px, 6.5vw, 96px); opacity: 0.85; animation: cover-boat 80s ease-in-out -20s infinite alternate; }
 .cover-boat svg { fill: currentColor; animation: cover-bob 5s ease-in-out infinite alternate; }
+/* On a phone, each redraw costs the same however little moves, and smooth drifting means 60 to 120 a second.
+   These steps are about a pixel each. */
+@media (hover: none) {
+  .cover-birds { animation-timing-function: steps(700); } .cover-boat { animation-timing-function: steps(800); }
+  .cover-boat svg { animation-timing-function: steps(24); }
+}
 .cover-scene svg { display: block; width: 100%; }
 
 .cover-brand { position: relative; align-self: center; display: grid; justify-items: center; gap: clamp(0.9rem, 3vh, 1.8rem); padding-bottom: 8vh; }
@@ -281,7 +288,7 @@ img { display: block; max-width: 100%; height: auto; background: var(--surface-2
 /* Leaving: the picture fades, and the logo goes to the side bar (opening.js) */
 .cover.leaving { pointer-events: none; }
 .cover.leaving :is(.cover-scene, .cover-word, .cover-foot) { opacity: 0; transition: opacity 0.45s ease-out; }
-.cover.leaving :is(.cover-scene, .cover-foot) { animation: none; }
+.cover.leaving .cover-foot { animation: none; }
 
 /* ---------- Page ---------- */
 .wrap { max-width: 1680px; margin: 0 auto; padding: 1.25rem var(--gutter); }

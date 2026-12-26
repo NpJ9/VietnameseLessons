@@ -5,7 +5,9 @@ import { App } from '@capacitor/app';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import { SplashScreen } from '@capacitor/splash-screen';
+import packed from 'packed-data';
 
+globalThis.PACKED = packed; // every lesson, for js/content.js
 document.documentElement.classList.add('native', Capacitor.getPlatform());
 
 // ---------- Splash: stays up until the opening screen (or the first page) is drawn ----------
@@ -50,7 +52,7 @@ document.addEventListener('click', async (e) => {
     await Share.share({ title: a.download, files: [uri] });
   } catch (err) {
     if (/cancel/i.test(err?.message)) return; // closed the share sheet
-    const { toast } = await import(/* @vite-ignore */ new URL('js/ui.js', document.baseURI).href);
+    const { toast } = await import('../../js/ui.js');
     toast("Couldn't export.", 'error');
   }
 }, true);

@@ -8,6 +8,7 @@ import { after, before, test } from 'node:test';
 import { buildWeb } from '../build.mjs';
 
 let out;
+const scripts = async (dir) => (await readdir(dir, { recursive: true })).filter((f) => f.endsWith('.js'));
 before(async () => { out = await mkdtemp(join(tmpdir(), 'vd-www-')); await buildWeb({ out, sync: false }); });
 after(() => rm(out, { recursive: true, force: true }));
 
@@ -18,12 +19,22 @@ test('the native layer loads before the app', async () => {
 });
 
 test('a test build has no database', async () => {
-  assert.doesNotMatch(await readFile(join(out, 'js/config.js'), 'utf8'), /https?:|sb_/);
+  for (const f of await scripts(out)) assert.doesNotMatch(await readFile(join(out, f), 'utf8'), /supabase\.co|sb_publishable/, f);
+});
+
+test('the real app has the database', async () => {
+  const real = await mkdtemp(join(tmpdir(), 'vd-www-'));
+  await buildWeb({ out: real });
+  const text = (await Promise.all((await scripts(real)).map((f) => readFile(join(real, f), 'utf8')))).join('');
+  await rm(real, { recursive: true, force: true });
+  assert.match(text, /supabase\.co/);
+  assert.equal(text.split('sb_publishable').length, 2, 'one copy of the sync code, or changes would be sent twice');
 });
 
 test('every file the app asks for is inside it, so it works offline', async () => {
-  const { units } = JSON.parse(await readFile(join(out, 'data/units.json'), 'utf8'));
-  for (const id of units.flatMap((u) => u.lessons)) assert.ok(existsSync(join(out, `data/lessons/${id}.json`)), id);
+  const { units } = JSON.parse(await readFile(new URL('../../data/units.json', import.meta.url), 'utf8'));
+  const native = await readFile(join(out, 'native.js'), 'utf8');
+  for (const id of units.flatMap((u) => u.lessons)) assert.ok(native.includes(`data/lessons/${id}.json`), id);
   const words = (await readFile(join(out, 'data/words.txt'), 'utf8')).split('\n').filter((l) => l.split('|').length > 3);
   assert.ok(words.length >= 500);
   for (const l of words) assert.ok(existsSync(join(out, `img/${l.split('|')[2].trim()}.webp`)), l);
@@ -31,7 +42,7 @@ test('every file the app asks for is inside it, so it works offline', async () =
   const files = (await readdir(out, { recursive: true })).filter((f) => /\.(js|css|html)$/.test(f));
   for (const f of files) {
     const text = await readFile(join(out, f), 'utf8');
-    const links = f.endsWith('.js') ? [...text.matchAll(/(?:from|import)\s*\(?'(\.[^']+)'/g)] : [...text.matchAll(/(?:href|src)="([^"#:]+)"|url\(["']?([^"')#:]+)["']?\)/g)];
+    const links = f.endsWith('.js') ? [...text.matchAll(/(?:from|import)\s*\(?["'](\.[^"']+)["']/g)] : [...text.matchAll(/(?:href|src)="([^"#:]+)"|url\(["']?([^"')#:]+)["']?\)/g)];
     for (const m of links) assert.ok(existsSync(join(out, f, '..', m[1] ?? m[2])), `${f} → ${m[1] ?? m[2]}`);
     if (!f.startsWith('native')) assert.doesNotMatch(text.replace(/<svg[^]*?<\/svg>/g, ''), /(?:src|href)="https?:|url\(["']?https?:/, f);
   }
