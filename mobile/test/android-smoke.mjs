@@ -75,7 +75,8 @@ console.log('WebView', sh('dumpsys webviewupdate').match(/Current WebView packag
 await until('installing', async () => {
   try { return /Success/.test(adb('install', '-r', apk)); } catch (err) { console.log('install:', String(err.stderr || err.message).trim().slice(0, 300)); await sleep(4000); return false; }
 }, 240);
-animations(true);
+// STILL=1 leaves the moving intro out, for an emulator that can't draw it.
+animations(!process.env.STILL);
 launch();
 await sleep(9000);
 await shot('opening');

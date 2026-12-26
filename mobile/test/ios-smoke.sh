@@ -4,8 +4,9 @@
 set -euo pipefail
 APP="$1"; SHOTS="$2"; ID=app.vercel.vietnow
 mkdir -p "$SHOTS"
+limit() { perl -e 'alarm shift; exec @ARGV' "$@"; } # <seconds> <command>: simctl sometimes never comes back
 check() { # <device> <name>
-  local id log
+  local id log running
   id=$(xcrun simctl list devices available | grep -m1 -F "$1 (" | grep -oE '[0-9A-F-]{36}')
   xcrun simctl boot "$id"
   xcrun simctl bootstatus "$id" > /dev/null
@@ -19,10 +20,12 @@ check() { # <device> <name>
     grep -q 'SplashScreen hide' "$log" || { echo "::error::iOS: no page was drawn on $1"; xcrun simctl io "$id" screenshot "$SHOTS/$2-failed.png"; tail -40 "$log"; exit 1; }
     sleep 5 # the opening screen puts itself together
     xcrun simctl io "$id" screenshot "$SHOTS/$2-$look.png"
-    xcrun simctl spawn "$id" launchctl list | grep -q "$ID" || { echo "::error::iOS: the app isn't running on $1"; tail -40 "$log"; exit 1; }
+    running=$(limit 90 xcrun simctl spawn "$id" launchctl list) || { echo "::error::iOS: $1 stopped answering"; exit 1; }
+    grep -q "$ID" <<< "$running" || { echo "::error::iOS: the app isn't running on $1"; tail -40 "$log"; exit 1; }
   done
   if grep -iE 'JS Eval error|⚡️  \[error\]|Unhandled|SyntaxError|TypeError' "$SHOTS/$2"-*.log; then echo "::error::iOS: script errors on $1"; exit 1; fi
   echo "✔ opens on $1"
-  xcrun simctl shutdown "$id"
+  # Closing the simulator can hang, and this machine is thrown away afterwards anyway.
+  kill $(jobs -p) 2> /dev/null || true
 }
 check "$3" "$4"

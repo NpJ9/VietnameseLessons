@@ -76,7 +76,7 @@ jobs:
       fail-fast: false
       matrix:
         include: # an older web view and the newest: they handle the status bar differently
-          - { api: '34', target: default } # plain Android: the one with Google's apps freezes here
+          - { api: '34', target: default, still: 1 } # freezes while the intro moves, with no graphics card to draw it
           - { api: '37.0', target: google_apis }
     steps:
       - uses: actions/checkout@v7
@@ -96,7 +96,7 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           working-directory: mobile
-          script: node test/android-smoke.mjs dist/test.apk shots
+          script: STILL=${{ matrix.still }} node test/android-smoke.mjs dist/test.apk shots
       - uses: actions/upload-artifact@v7
         if: always()
         with: { name: 'shots-android-${{ matrix.api }}', path: mobile/shots }
