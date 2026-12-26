@@ -55,6 +55,17 @@ const back = () => sh('input keyevent KEYCODE_BACK');
 const launch = () => sh(`am start -W -n ${ID}/.MainActivity`);
 const animations = (on) => { for (const k of ['window_animation', 'transition_animation', 'animator_duration']) sh(`settings put global ${k}_scale ${on ? 1 : 0}`); };
 async function enter() { await tap(/^Bắt đầu$/); await see(/^Five/); }
+// Java crashes start with FATAL EXCEPTION and a Process line; native ones with *** and a ">>> name <<<" line.
+function findCrashes(log) {
+  const lines = log.split('\n').map((l) => l.replace(/^\w\/[^(]*\(\s*\d+\): ?/, '').trim());
+  return lines.flatMap((l, i) => {
+    if (!/FATAL EXCEPTION|^\*\*\* \*\*\*/.test(l)) return [];
+    const part = lines.slice(i + 1, i + 25);
+    const who = part.join('\n').match(/^Process: ([^\s,]+)|>>> (\S+) <<</m);
+    const name = who?.[1] ?? who?.[2] ?? 'something';
+    return [{ who: name, ours: name === 'something' || name.startsWith(ID) || /webview/i.test(name), why: part.slice(0, 9).join(' ').slice(0, 500) }];
+  });
+}
 const ok = (msg) => console.log(`✔ ${msg}`);
 
 console.log('WebView', sh('dumpsys webviewupdate').match(/Current WebView package.*/)?.[0]);
@@ -148,5 +159,8 @@ await shot('dark');
 sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1');
 await sleep(3000);
 await shot('sideways');
-if (/FATAL EXCEPTION/.test(adb('logcat', '-d', '-b', 'crash'))) { console.log('::error::Android: the app crashed.'); process.exit(1); }
+// Other programs on the emulator crash too, so say which one it was. Only the app, or the web view it runs in, fails the check.
+const crashes = findCrashes(adb('logcat', '-d', '-v', 'brief', '-b', 'crash'));
+for (const c of crashes) console.log(`::${c.ours ? 'error' : 'notice'}::Android: ${c.who} crashed. ${c.why}`);
+if (crashes.some((c) => c.ours)) process.exit(1);
 ok('dark mode, sideways, no crashes');
